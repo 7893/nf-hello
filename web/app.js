@@ -65,7 +65,7 @@
     balCat: "all",
     balQuery: "",
     zeroUserToggled: false,
-    zeroExpanded: false,
+    zeroExpanded: true,
     delTimers: { sub: null, bal: null }
   };
 
@@ -243,8 +243,15 @@
   }
 
   // --- Rendering: Header Badges & Overview ---
+  function isActiveWallet(b) {
+    if (b.balance !== null && b.balance !== undefined && Number(b.balance) > 0) return true;
+    if (b.granted_balance !== null && b.granted_balance !== undefined && Number(b.granted_balance) > 0) return true;
+    if (b.source === "api" && b.status === "ok" && (b.balance === null || b.balance === undefined)) return true;
+    return false;
+  }
+
   function getFundedAccounts(list) {
-    return (list || []).filter(b => b.balance !== null && b.balance !== undefined && Number(b.balance) > 0);
+    return (list || []).filter(isActiveWallet);
   }
 
   function renderNavCounts() {
@@ -258,7 +265,9 @@
     const s = state.subSummary || {};
     const b = state.balSummary || {};
     const funded = getFundedAccounts(state.bals);
-    const fundedFiatCount = funded.filter(x => (x.currency || "").toUpperCase() !== "CU").length;
+    const fundedFiatCount = (state.bals || []).filter(x =>
+      x.balance !== null && x.balance !== undefined && Number(x.balance) > 0 && (x.currency || "").toUpperCase() !== "CU"
+    ).length;
 
     // KPI 1: Auto-renew monthly
     $("kpiAutoUsd").textContent = "$" + fmtMoney(s.auto_renew_monthly_usd || 0);
@@ -380,16 +389,19 @@
       walEl.innerHTML = funded.map(it => {
         const cur = (it.currency || "USD").toUpperCase();
         const isCU = cur === "CU";
+        const hasBal = it.balance !== null && it.balance !== undefined && Number(it.balance) > 0;
+        const hasGrant = !hasBal && it.granted_balance !== null && it.granted_balance !== undefined && Number(it.granted_balance) > 0;
+        const isPromo = !hasBal && !hasGrant;
         const sym = CUR_SYM[cur] || (cur + " ");
-        const amtText = isCU
-          ? `${fmtMoney(it.balance)} CU`
-          : `${sym}${fmtMoney(it.balance)}`;
 
+        let amtText = "";
         let bottomHtml = "";
         if (isCU) {
+          amtText = `${fmtMoney(it.balance)} CU`;
           bottomHtml = `<span class="cu-tag">算力单元</span>
             ${it.detail ? `<span class="wm-detail">${esc(it.detail)}</span>` : ""}`;
-        } else {
+        } else if (hasBal) {
+          amtText = `${sym}${fmtMoney(it.balance)}`;
           const usdVal = Number(it.balance_usd || 0);
           const pct = totalUsd > 0 ? Math.max(3, Math.min(100, Math.round((usdVal / totalUsd) * 100))) : 0;
           const rightSub = cur !== "USD" && it.balance_usd !== null && it.balance_usd !== undefined
@@ -397,9 +409,17 @@
             : `${pct}%`;
           bottomHtml = `<div class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" style="width:${pct}%"></span></div>
             <span class="wm-sub">${esc(rightSub)}</span>`;
+        } else if (hasGrant) {
+          amtText = `${sym}${fmtMoney(it.granted_balance)} 配额`;
+          bottomHtml = `<span class="cu-tag">免费配额</span>
+            ${it.detail ? `<span class="wm-detail">${esc(it.detail)}</span>` : ""}`;
+        } else {
+          amtText = "赠金生效";
+          bottomHtml = `<span class="cu-tag">活跃赠金</span>
+            ${it.detail ? `<span class="wm-detail">${esc(it.detail)}</span>` : ""}`;
         }
 
-        return `<div class="wallet-mini-row${isCU ? " is-cu" : ""}" data-bal-id="${it.id}" role="button" tabindex="0">
+        return `<div class="wallet-mini-row${isCU || hasGrant || isPromo ? " is-cu" : ""}" data-bal-id="${it.id}" role="button" tabindex="0">
           <div class="wm-top">
             <span class="wm-name">${esc(it.display_name)}</span>
             <span class="wm-amt">${esc(amtText)}</span>
@@ -559,8 +579,8 @@
       return true;
     });
 
-    const funded = filtered.filter(b => b.balance !== null && b.balance !== undefined && Number(b.balance) > 0);
-    const zeroOrNull = filtered.filter(b => b.balance === null || b.balance === undefined || Number(b.balance) <= 0);
+    const funded = filtered.filter(isActiveWallet);
+    const zeroOrNull = filtered.filter(b => !isActiveWallet(b));
 
     $("balLastSync").textContent = "上次同步：" + fmtRelativeTime(state.balSummary.last_checked_at);
     $("fundedCount").textContent = funded.length;
@@ -577,6 +597,9 @@
 
         const cur = (b.currency || "USD").toUpperCase();
         const isCU = cur === "CU";
+        const hasBal = b.balance !== null && b.balance !== undefined && Number(b.balance) > 0;
+        const hasGrant = !hasBal && b.granted_balance !== null && b.granted_balance !== undefined && Number(b.granted_balance) > 0;
+        const isPromo = !hasBal && !hasGrant;
         const sym = CUR_SYM[cur] || (cur + " ");
 
         let srcCls = "is-manual";
@@ -589,16 +612,22 @@
         if (isCU) {
           figHtml = `<div class="wc-amt is-cu">${esc(fmtMoney(b.balance))}<span class="wc-unit">CU</span></div>
             <span class="wc-eq is-cu">算力单元</span>`;
-        } else {
+        } else if (hasBal) {
           const eqHtml = cur !== "USD" && b.balance_usd !== null && b.balance_usd !== undefined
             ? `<span class="wc-eq">≈ $${esc(fmtMoney(b.balance_usd))}</span>`
             : `<span class="wc-eq">${esc(cur)}</span>`;
           figHtml = `<div class="wc-amt">${esc(sym)}${esc(fmtMoney(b.balance))}</div>${eqHtml}`;
+        } else if (hasGrant) {
+          figHtml = `<div class="wc-amt is-cu">${esc(sym)}${esc(fmtMoney(b.granted_balance))}<span class="wc-unit">配额</span></div>
+            <span class="wc-eq is-cu">免费配额</span>`;
+        } else {
+          figHtml = `<div class="wc-amt is-promo">赠金生效中</div>
+            <span class="wc-eq is-cu">不计入现金</span>`;
         }
 
         const detailText = b.detail || (CAT_LBL[b.category] || b.category || "账户余额");
 
-        return `<article class="wallet-card${isCU ? " is-cu" : ""}" data-bal-id="${b.id}" role="button" tabindex="0">
+        return `<article class="wallet-card${isCU || hasGrant || isPromo ? " is-cu" : ""}" data-bal-id="${b.id}" role="button" tabindex="0">
           <div class="wc-top">
             <div class="wc-name-wrap">
               <span class="wc-name">${esc(b.display_name)}</span>
@@ -626,7 +655,7 @@
     box.style.display = "";
     $("zeroCount").textContent = zeroOrNull.length;
 
-    const shouldExpand = q.length > 0 || funded.length === 0 || (state.zeroUserToggled && state.zeroExpanded);
+    const shouldExpand = q.length > 0 || funded.length === 0 || state.zeroExpanded;
     box.classList.toggle("open", shouldExpand);
     $("zeroCollapseBtn").setAttribute("aria-expanded", String(shouldExpand));
 
@@ -638,14 +667,21 @@
       const cur = (b.currency || "USD").toUpperCase();
       const sym = CUR_SYM[cur] || (cur + " ");
       const isEmpty = b.balance === null || b.balance === undefined;
-      const stTxt = isEmpty
-        ? "待手动填写"
-        : (cur === "CU" ? `${fmtMoney(b.balance)} CU` : `${sym}${fmtMoney(b.balance)}`);
+      let stTxt = "";
+      if (isEmpty) {
+        stTxt = b.status === "unsupported" ? "无余额 API" : "待手动填写";
+      } else {
+        stTxt = cur === "CU" ? `${fmtMoney(b.balance)} CU` : `${sym}${fmtMoney(b.balance)}`;
+      }
+      const det = b.detail || "";
 
       return `<div class="compact-row" data-bal-id="${b.id}" role="button" tabindex="0">
-        <div class="cr-name">
-          <span class="cr-name-txt">${esc(b.display_name)}</span>
-          ${extLink}
+        <div class="cr-main">
+          <div class="cr-name">
+            <span class="cr-name-txt">${esc(b.display_name)}</span>
+            ${extLink}
+          </div>
+          ${det ? `<div class="cr-detail" title="${esc(det)}">${esc(det)}</div>` : ""}
         </div>
         <div class="cr-cat">${esc(CAT_LBL[b.category] || b.category || "其他")}</div>
         <div class="cr-status${isEmpty ? " is-empty" : ""}">${esc(stTxt)}</div>
@@ -888,14 +924,17 @@
   }
 
   // --- Data Sync ---
+  let lastFetchTs = 0;
   async function loadAll(showToast = false) {
     const dot = $("pgDot");
     try {
+      const fetchOpts = { cache: "no-store" };
       const [hRes, sRes, bRes] = await Promise.all([
-        fetch("/health"),
-        fetch("/api/subscriptions"),
-        fetch("/api/balances")
+        fetch("/health", fetchOpts),
+        fetch("/api/subscriptions", fetchOpts),
+        fetch("/api/balances", fetchOpts)
       ]);
+      lastFetchTs = Date.now();
 
       if (hRes.ok) {
         const h = await hRes.json();
@@ -1137,5 +1176,10 @@
   // --- Boot ---
   renderSkinMenu();
   bindEvents();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - lastFetchTs > 15000) {
+      loadAll(false);
+    }
+  });
   loadAll(false);
 })();
