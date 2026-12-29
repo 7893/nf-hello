@@ -8,55 +8,55 @@
   <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="CCBot" content="noindex, nofollow" />
   <meta name="tdm-reservation" content="1" />
-  <title>订阅手账 · SubTracker Editorial</title>
+  <title>SUBTRACKER-TUI // v7</title>
   <style>
     :root {
-      --desk: #ede7da;
-      --paper: #fbf8f1;
-      --paper-alt: #f4efe4;
-      --paper-hover: #f7f2e7;
-      --rule: #dcd3c2;
-      --rule-strong: #bfb39e;
-      --ink: #26211c;
-      --ink-soft: #5c5347;
-      --ink-faint: #8e8374;
+      --bg: #080c09;
+      --bg-pane: #0d130f;
+      --bg-bar: #121c15;
+      --bg-hover: #15241a;
+      --bg-input: #070a08;
+      --border: #203828;
+      --border-hi: #346344;
+      --fg: #d7f5e1;
+      --fg-dim: #7aa388;
+      --fg-faint: #4b6c56;
 
-      --vermilion: #b84a39;
-      --vermilion-hover: #9f3c2d;
-      --vermilion-tint: #f6e7e3;
-      --sage: #4c6e54;
-      --sage-tint: #e8efe9;
-      --ochre: #9f6b24;
-      --ochre-tint: #f5ecdc;
-
-      --shadow: 0 18px 46px rgba(54, 41, 24, 0.08), 0 1px 3px rgba(54, 41, 24, 0.05);
-      --mask: rgba(31, 25, 18, 0.44);
-      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --accent: #38f288;
+      --accent-dim: rgba(56, 242, 136, 0.14);
+      --cyan: #57d8ea;
+      --amber: #f5b841;
+      --amber-dim: rgba(245, 184, 65, 0.15);
+      --red: #ff5c5c;
+      --red-dim: rgba(255, 92, 92, 0.16);
+      --scanline: rgba(56, 242, 136, 0.025);
+      --glow: 0 0 10px rgba(56, 242, 136, 0.25);
+      --mask: rgba(3, 6, 4, 0.78);
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
     }
 
-    [data-theme="dark"] {
-      --desk: #161411;
-      --paper: #1f1c18;
-      --paper-alt: #27231e;
-      --paper-hover: #2a251f;
-      --rule: #38322a;
-      --rule-strong: #52493d;
-      --ink: #ece5d8;
-      --ink-soft: #b2a796;
-      --ink-faint: #7d7365;
+    [data-theme="amber"] {
+      --bg: #0e0a05;
+      --bg-pane: #150f08;
+      --bg-bar: #1e160b;
+      --bg-hover: #261b0d;
+      --bg-input: #0b0804;
+      --border: #422e14;
+      --border-hi: #734f21;
+      --fg: #ffe6bd;
+      --fg-dim: #b58d52;
+      --fg-faint: #755830;
 
-      --vermilion: #d26652;
-      --vermilion-hover: #df7764;
-      --vermilion-tint: rgba(210, 102, 82, 0.14);
-      --sage: #7fa686;
-      --sage-tint: rgba(127, 166, 134, 0.14);
-      --ochre: #d19b4d;
-      --ochre-tint: rgba(209, 155, 77, 0.14);
-
-      --shadow: 0 22px 54px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.35);
-      --mask: rgba(10, 8, 6, 0.68);
+      --accent: #ffb84d;
+      --accent-dim: rgba(255, 184, 77, 0.15);
+      --cyan: #ffd580;
+      --amber: #ff944d;
+      --amber-dim: rgba(255, 148, 77, 0.16);
+      --red: #ff5533;
+      --red-dim: rgba(255, 85, 51, 0.18);
+      --scanline: rgba(255, 184, 77, 0.028);
+      --glow: 0 0 10px rgba(255, 184, 77, 0.26);
+      --mask: rgba(8, 5, 2, 0.80);
     }
 
     * { box-sizing: border-box; }
@@ -64,532 +64,425 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: var(--desk);
-      background-image:
-        radial-gradient(rgba(120, 96, 68, 0.06) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 240px);
-      background-size: 24px 24px, 100% 100%;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 14px;
-      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
-    [data-theme="dark"] body {
-      background-image: radial-gradient(rgba(255, 240, 215, 0.035) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    .serif { font-family: var(--serif); }
-    .mono {
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .page-wrap {
-      max-width: 940px;
-      margin: 0 auto;
-      padding: 30px 18px 72px;
-    }
-
-    /* Archival Paper Sheet */
-    .folio {
-      position: relative;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      box-shadow: var(--shadow);
-      padding: 28px 36px 32px;
-    }
-    .folio::before {
+    /* Subtle CRT scanline sheen */
+    body::after {
       content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid var(--rule);
-      opacity: 0.45;
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        var(--scanline) 2px,
+        var(--scanline) 4px
+      );
       pointer-events: none;
-    }
-    @media (max-width: 680px) {
-      .page-wrap { padding: 14px 10px 48px; }
-      .folio { padding: 20px 18px 24px; }
-      .folio::before { inset: 4px; }
+      z-index: 999;
     }
 
-    /* Issue Meta Strip */
-    .issue-bar {
+    .term {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* tmux Top Status Bar */
+    .tmux-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--rule);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
+      gap: 8px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border-hi);
+      padding: 6px 10px;
+      font-size: 12px;
     }
-    .issue-right {
+    .tmux-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .dot-live {
-      display: inline-flex;
+    .sess-tag {
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 1px 7px;
+      letter-spacing: 0.04em;
+    }
+    .blink-cur {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: var(--accent);
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: blink 1.1s steps(2, start) infinite;
+    }
+    @keyframes blink { to { opacity: 0; } }
+
+    .tmux-meta {
+      color: var(--fg-dim);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-ok { color: var(--accent); }
+    .tmux-actions {
+      display: flex;
       align-items: center;
       gap: 6px;
-    }
-    .dot-live i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--sage);
-      display: inline-block;
+      flex-wrap: wrap;
     }
 
-    /* Masthead */
-    .masthead {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-      padding: 22px 0 20px;
-      border-bottom: 2px solid var(--ink);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-    .hanko {
-      width: 38px;
-      height: 38px;
-      border: 1.5px solid var(--vermilion);
-      border-radius: 2px;
-      color: var(--vermilion);
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      line-height: 1;
-      flex-shrink: 0;
-      background: var(--vermilion-tint);
-      letter-spacing: 0;
-    }
-    .brand-title {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      line-height: 1.15;
-    }
-    .brand-sub {
-      margin-top: 3px;
+    /* TUI Buttons */
+    .tbtn {
+      background: var(--bg-pane);
+      border: 1px solid var(--border-hi);
+      color: var(--fg);
+      font-family: var(--mono);
       font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--ink-soft);
-      font-style: italic;
-      font-family: var(--serif);
-    }
-
-    /* Quiet Editorial Buttons */
-    .mast-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      height: 34px;
-      padding: 0 13px;
-      border-radius: 2px;
-      border: 1px solid var(--rule-strong);
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 12.5px;
-      letter-spacing: 0.04em;
+      padding: 4px 9px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      gap: 5px;
+      transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease;
     }
-    .btn:hover {
-      background: var(--paper-alt);
-      border-color: var(--ink-soft);
+    .tbtn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
     }
-    .btn-primary {
-      background: var(--vermilion);
-      border-color: var(--vermilion);
-      color: #fdfbf7;
+    .tbtn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
     }
-    .btn-primary:hover {
-      background: var(--vermilion-hover);
-      border-color: var(--vermilion-hover);
-      color: #ffffff;
+    .tbtn.primary:hover { filter: brightness(1.1); color: var(--bg); }
+    .tbtn.danger {
+      background: var(--red-dim);
+      border-color: var(--red);
+      color: var(--red);
+      font-weight: 700;
     }
-    .btn-danger {
-      background: var(--vermilion);
-      border-color: var(--vermilion);
-      color: #fdfbf7;
+    .tbtn.danger:hover { background: var(--red); color: #fff; }
+    .kcap {
+      color: var(--accent);
+      font-weight: 700;
     }
-    .btn-danger:hover { background: var(--vermilion-hover); }
-    .lock-pip {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ink-faint);
-      display: inline-block;
-    }
-    .lock-pip.open { background: var(--sage); }
+    .tbtn.primary .kcap { color: var(--bg); }
 
-    /* Broadsheet Summary Band */
-    .almanac {
-      padding: 20px 0 18px;
-      border-bottom: 1px solid var(--rule);
+    /* Titled TUI Box Frame */
+    .pane {
+      position: relative;
+      background: var(--bg-pane);
+      border: 1px solid var(--border-hi);
+      padding: 14px 14px 12px;
     }
-    .almanac-grid {
+    .pane-title {
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      background: var(--bg-pane);
+      padding: 0 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .pane-badge {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      background: var(--bg-pane);
+      padding: 0 7px;
+      font-size: 11px;
+      color: var(--fg-faint);
+    }
+
+    /* Telemetry Grid */
+    .metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0;
+      gap: 10px;
+      margin-top: 2px;
     }
-    @media (max-width: 720px) {
-      .almanac-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 0; }
+    @media (max-width: 760px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .stat-col {
-      padding: 0 18px;
-      border-right: 1px solid var(--rule);
+    .metric-cell {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
       min-width: 0;
     }
-    .stat-col:first-child { padding-left: 0; }
-    .stat-col:last-child { border-right: none; padding-right: 0; }
-    @media (max-width: 720px) {
-      .stat-col:nth-child(2) { border-right: none; padding-right: 0; }
-      .stat-col:nth-child(3) { padding-left: 0; }
-    }
-    .stat-label {
+    .m-label {
       font-size: 11px;
-      letter-spacing: 0.1em;
-      color: var(--ink-faint);
-      text-transform: uppercase;
-      margin-bottom: 6px;
+      color: var(--fg-dim);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
     }
-    .stat-val {
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.15;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
+    .m-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .stat-val.accent { color: var(--vermilion); }
-    .stat-val.next-title {
-      font-size: 17px;
-      padding-top: 7px;
-      font-weight: 600;
-    }
-    .stat-sub {
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--ink-soft);
+    .m-val.accent { color: var(--accent); text-shadow: var(--glow); }
+    .m-val.amber { color: var(--amber); font-size: 15px; padding-top: 5px; }
+    .m-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--fg-faint);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Bookmark Thread Ratio */
-    .ribbon-row {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--rule);
+    /* ASCII Ratio Meter */
+    .ascii-meter {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--ink-soft);
-    }
-    .thread {
-      flex: 1;
-      min-width: 140px;
-      height: 4px;
-      background: var(--paper-alt);
-      border-radius: 2px;
-      overflow: hidden;
-      display: flex;
-    }
-    .thread-free { background: var(--sage); height: 100%; transition: width 0.3s ease; }
-    .thread-paid { background: var(--vermilion); height: 100%; transition: width 0.3s ease; }
-    .ribbon-legend {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 11.5px;
-      color: var(--ink-faint);
-    }
-    .legend-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-
-    /* Notebook Index Tabs & Filter Strip */
-    .index-bar {
-      display: flex;
-      align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 18px;
-      border-bottom: 1px solid var(--rule);
+      gap: 8px;
+      font-size: 12px;
+      color: var(--fg-dim);
     }
-    .tabs {
+    .ascii-bar {
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ascii-bar .paid-seg { color: var(--amber); }
+
+    /* CLI Prompt & Filter Pane */
+    .cli-row {
       display: flex;
-      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .flags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       flex-wrap: wrap;
     }
-    .tab {
+    .prompt-prefix {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 4px;
+      user-select: none;
+    }
+    .flag-btn {
       background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 8px 12px 10px;
-      margin-bottom: -1px;
-      color: var(--ink-soft);
-      font-family: var(--serif);
-      font-size: 14px;
-      letter-spacing: 0.05em;
+      border: 1px solid var(--border);
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 3px 8px;
       cursor: pointer;
-      transition: color 0.14s ease, border-color 0.14s ease;
     }
-    .tab:hover { color: var(--ink); }
-    .tab.active {
-      color: var(--vermilion);
-      border-bottom-color: var(--vermilion);
-      font-weight: 600;
-    }
-    .tools {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .pencil-input, .pencil-select {
-      height: 30px;
-      padding: 0 6px;
-      border: none;
-      border-bottom: 1px solid var(--rule-strong);
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 12.5px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-    .pencil-input:focus, .pencil-select:focus {
-      border-bottom-color: var(--vermilion);
-    }
-    .pencil-input::placeholder { color: var(--ink-faint); }
-    .pencil-select option {
-      background: var(--paper);
-      color: var(--ink);
+    .flag-btn:hover { border-color: var(--border-hi); color: var(--fg); }
+    .flag-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
     }
 
-    /* Ledger Table */
-    .ledger {
-      margin-top: 4px;
-    }
-    .ledger-head {
-      display: grid;
-      grid-template-columns: 44px minmax(0, 2.2fr) 150px 136px 92px;
-      gap: 12px;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--rule);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--ink-faint);
-      text-transform: uppercase;
-    }
-    @media (max-width: 720px) { .ledger-head { display: none; } }
-
-    .entry {
-      display: grid;
-      grid-template-columns: 44px minmax(0, 2.2fr) 150px 136px 92px;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 8px;
-      border-bottom: 1px dashed var(--rule);
-      transition: background-color 0.14s ease;
-    }
-    .entry:last-child { border-bottom: 1px solid var(--rule); }
-    .entry:hover { background: var(--paper-hover); }
-
-    @media (max-width: 720px) {
-      .entry {
-        grid-template-columns: 32px 1fr auto;
-        gap: 6px 10px;
-        padding: 14px 4px;
-      }
-      .col-due { grid-column: 2 / 3; }
-      .col-cost { grid-column: 3 / 4; grid-row: 1 / 2; }
-      .col-ops { grid-column: 3 / 4; grid-row: 2 / 3; }
-    }
-
-    .col-no {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
-      color: var(--ink-faint);
-    }
-    .ink-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .ink-dot.sage { background: var(--sage); }
-    .ink-dot.ochre { background: var(--ochre); }
-    .ink-dot.vermilion { background: var(--vermilion); }
-
-    .col-main { min-width: 0; }
-    .entry-top {
+    .cli-inputs {
       display: flex;
       align-items: center;
       gap: 8px;
-      min-width: 0;
+      flex-wrap: wrap;
     }
-    .entry-title {
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .term-input, .term-select {
+      height: 28px;
+      padding: 0 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hi);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
     }
-    a.entry-title:hover {
-      color: var(--vermilion);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-thickness: 1px;
+    .term-input:focus, .term-select:focus {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
     }
-    .paper-tag {
-      font-size: 10.5px;
-      letter-spacing: 0.05em;
-      color: var(--ink-soft);
-      background: var(--paper-alt);
-      border: 1px solid var(--rule);
-      border-radius: 2px;
-      padding: 1px 6px;
-      flex-shrink: 0;
-    }
-    .entry-note {
-      margin-top: 3px;
-      font-size: 12.5px;
-      color: var(--ink-soft);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .term-input::placeholder { color: var(--fg-faint); }
+    .term-select option { background: var(--bg); color: var(--fg); }
 
-    .col-due { font-size: 12.5px; }
-    .due-badge {
-      display: inline-block;
-      font-size: 11.5px;
-      padding: 1px 7px;
-      border-radius: 2px;
-      font-weight: 500;
+    /* Process / Resource Table */
+    .tbl-wrap {
+      padding: 10px 0 4px;
     }
-    .due-badge.free { color: var(--sage); background: var(--sage-tint); }
-    .due-badge.ok { color: var(--ink-soft); background: var(--paper-alt); }
-    .due-badge.warn { color: var(--ochre); background: var(--ochre-tint); }
-    .due-badge.due { color: var(--vermilion); background: var(--vermilion-tint); }
-    .due-date {
-      display: block;
-      margin-top: 3px;
-      font-size: 11.5px;
-      color: var(--ink-faint);
-    }
-
-    .col-cost { text-align: right; }
-    .cost-main {
-      font-family: var(--serif);
-      font-size: 16.5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-    .cost-main.free { color: var(--sage); font-size: 15px; }
-    .cost-sub {
-      margin-top: 2px;
+    .tbl-head {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 2.2fr) 82px 156px 136px 96px;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--bg-bar);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-hi);
       font-size: 11px;
-      color: var(--ink-faint);
+      font-weight: 700;
+      color: var(--fg-dim);
+      letter-spacing: 0.06em;
+    }
+    @media (max-width: 780px) { .tbl-head { display: none; } }
+
+    .trow {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 2.2fr) 82px 156px 136px 96px;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px dashed var(--border);
+      border-left: 2px solid transparent;
+      transition: background-color 0.08s ease, border-left-color 0.08s ease;
+    }
+    .trow:last-child { border-bottom: none; }
+    .trow:hover {
+      background: var(--bg-hover);
+      border-left-color: var(--accent);
+    }
+    @media (max-width: 780px) {
+      .trow {
+        grid-template-columns: 50px 1fr auto;
+        gap: 6px 10px;
+        padding: 10px 12px;
+      }
+      .c-cat { display: none; }
+      .c-due { grid-column: 2 / 3; }
+      .c-cost { grid-column: 3 / 4; grid-row: 1 / 2; }
+      .c-act { grid-column: 3 / 4; grid-row: 2 / 3; }
     }
 
-    .col-ops {
+    .c-pid {
+      color: var(--fg-faint);
+      font-size: 12px;
+    }
+    .trow:hover .c-pid { color: var(--accent); }
+
+    .c-main { min-width: 0; }
+    .c-name {
+      color: var(--fg);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    a.c-name { color: var(--cyan); }
+    a.c-name:hover { text-decoration: underline; color: var(--accent); }
+    .c-note {
+      font-size: 11.5px;
+      color: var(--fg-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .c-cat {
+      font-size: 11px;
+      color: var(--fg-dim);
+    }
+
+    .c-due { font-size: 12px; }
+    .st-ok { color: var(--accent); font-weight: 700; }
+    .st-warn { color: var(--amber); font-weight: 700; }
+    .st-due { color: var(--red); font-weight: 700; }
+    .due-ts {
+      display: block;
+      font-size: 11px;
+      color: var(--fg-faint);
+    }
+
+    .c-cost { text-align: right; }
+    .cost-v { font-weight: 700; color: var(--fg); }
+    .cost-v.free { color: var(--accent); }
+    .cost-s { font-size: 11px; color: var(--fg-faint); }
+
+    .c-act {
       display: flex;
       justify-content: flex-end;
-      gap: 10px;
-      opacity: 0.72;
-      transition: opacity 0.14s ease;
+      gap: 6px;
     }
-    .entry:hover .col-ops { opacity: 1; }
-    @media (max-width: 720px) { .col-ops { opacity: 1; } }
-    .text-op {
-      background: none;
-      border: none;
-      padding: 2px 0;
-      font-size: 12px;
-      color: var(--ink-soft);
+    .act-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 6px;
       cursor: pointer;
-      border-bottom: 1px solid transparent;
     }
-    .text-op:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink-soft);
-    }
-    .text-op.del:hover {
-      color: var(--vermilion);
-      border-bottom-color: var(--vermilion);
-    }
+    .act-link:hover { border-color: var(--accent); color: var(--accent); }
+    .act-link.rm:hover { border-color: var(--red); color: var(--red); background: var(--red-dim); }
 
     .empty {
-      padding: 52px 16px;
+      padding: 36px 14px;
       text-align: center;
-      font-family: var(--serif);
-      font-size: 15px;
-      color: var(--ink-faint);
-      letter-spacing: 0.06em;
-      border-bottom: 1px solid var(--rule);
+      color: var(--fg-faint);
     }
 
-    /* Colophon Footer */
-    .colophon {
-      margin-top: 20px;
+    /* Bottom htop Keybind Strip */
+    .keybar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--ink-faint);
+      background: var(--bg-bar);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      color: var(--fg-dim);
+    }
+    .key-hints {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kh b {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0 4px;
+      margin-right: 4px;
+      font-weight: 700;
     }
 
-    /* Archival Index Card Modal */
+    /* TUI Modals */
     .mask {
       position: fixed;
       inset: 0;
@@ -600,98 +493,87 @@
       z-index: 100;
     }
     .mask.open { display: grid; }
-    .card-dialog {
+    .dialog {
       width: 100%;
-      max-width: 500px;
-      background: var(--paper);
-      border: 1px solid var(--rule-strong);
-      border-radius: 3px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      max-width: 510px;
+      background: var(--bg-pane);
+      border: 2px solid var(--accent);
+      box-shadow: var(--glow), 0 24px 48px rgba(0,0,0,0.65);
     }
-    .card-dialog.sm { max-width: 380px; }
-    .card-head {
-      padding: 16px 22px 14px;
-      border-bottom: 2px solid var(--ink);
+    .dialog.sm { max-width: 390px; }
+    .dialog-head {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 6px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-    .card-head h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 12px;
       letter-spacing: 0.06em;
     }
-    .card-close {
-      background: none;
-      border: 1px solid var(--rule);
-      border-radius: 2px;
-      padding: 2px 8px;
-      color: var(--ink-soft);
+    .dialog-close {
+      background: var(--bg);
+      color: var(--accent);
+      border: none;
+      font-family: var(--mono);
       font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
       cursor: pointer;
     }
-    .card-close:hover { border-color: var(--vermilion); color: var(--vermilion); }
-
-    .card-body {
-      padding: 18px 22px;
+    .dialog-body {
+      padding: 14px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 11px;
     }
-    .card-body.one { grid-template-columns: 1fr; }
+    .dialog-body.one { grid-template-columns: 1fr; }
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
     .field.full { grid-column: 1 / -1; }
     .field label {
       font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
+      color: var(--fg-dim);
+      letter-spacing: 0.05em;
     }
     .field input, .field select {
-      height: 36px;
-      padding: 0 10px;
-      border: 1px solid var(--rule);
-      border-radius: 2px;
-      background: var(--paper-alt);
-      color: var(--ink);
-      font: inherit;
-      font-size: 13.5px;
+      height: 32px;
+      padding: 0 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hi);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12.5px;
       outline: none;
     }
     .field input:focus, .field select:focus {
-      border-color: var(--vermilion);
-      background: var(--paper);
+      border-color: var(--accent);
+      box-shadow: var(--glow);
     }
-    .card-foot {
-      padding: 14px 22px;
-      border-top: 1px solid var(--rule);
-      background: var(--paper-alt);
+    .dialog-foot {
+      padding: 10px 14px;
+      background: var(--bg-bar);
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
 
-    /* Paper Slip Toast */
+    /* Terminal Toast */
     .toast {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--rule-strong);
-      border-left: 3px solid var(--vermilion);
-      padding: 10px 16px;
-      border-radius: 2px;
-      font-family: var(--serif);
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      box-shadow: var(--shadow);
+      right: 16px;
+      bottom: 16px;
+      background: var(--bg-pane);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 8px 13px;
+      font-size: 12px;
+      box-shadow: var(--glow);
       display: none;
       z-index: 200;
     }
@@ -699,159 +581,153 @@
   </style>
 </head>
 <body>
-  <div class="page-wrap">
-    <main class="folio">
-      <!-- Editorial Issue Bar -->
-      <div class="issue-bar mono">
-        <span>ISSUE NO. 06 · WASHI EDITION</span>
-        <div class="issue-right">
-          <span id="todayDate">—</span>
-          <span class="dot-live"><i></i><span id="dbMeta">PG-18 在线</span></span>
+  <div class="term">
+    <!-- tmux Top Bar -->
+    <header class="tmux-bar">
+      <div class="tmux-left">
+        <span class="sess-tag">[0] SUBTRACKER-TUI</span>
+        <span>v7.0<span class="blink-cur"></span></span>
+        <div class="tmux-meta">
+          <span class="pill-ok" id="dbMeta">● PG18:SYNCING</span>
+          <span>NODE:US-CENTRAL</span>
+          <span id="clockTxt">--:--:--</span>
         </div>
       </div>
+      <div class="tmux-actions">
+        <button class="tbtn" id="themeBtn" onclick="toggleTheme()"><span class="kcap">[T]</span><span id="themeTxt">VT-AMBER</span></button>
+        <button class="tbtn" id="authBtn" onclick="openAuthModal()"><span class="kcap">[K]</span><span id="authTxt">AUTH:LOCKED</span></button>
+        <button class="tbtn primary" onclick="openCreateModal()"><span class="kcap">[N]</span>+ ADD</button>
+      </div>
+    </header>
 
-      <!-- Masthead -->
-      <header class="masthead">
-        <div class="brand">
-          <div class="hanko" aria-hidden="true">账</div>
-          <div>
-            <h1 class="brand-title">订阅手账</h1>
-            <div class="brand-sub">SubTracker Editorial · 个人云服务与周期支出录</div>
-          </div>
+    <!-- Telemetry Pane -->
+    <section class="pane">
+      <span class="pane-title">TELEMETRY // SUMMARY</span>
+      <span class="pane-badge" id="syncBadge">POLL:OK</span>
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <div class="m-label">MONTHLY_BURN</div>
+          <div class="m-val accent" id="mUsd">$0.00</div>
+          <div class="m-sub" id="mCny">~¥0.00 CNY / MO</div>
         </div>
-        <div class="mast-actions">
-          <button class="btn" id="themeBtn" onclick="toggleTheme()">
-            <span id="themeTxt">墨纸 · SUMI</span>
-          </button>
-          <button class="btn" id="authBtn" onclick="openAuthModal()">
-            <span class="lock-pip" id="authPip"></span>
-            <span id="authTxt">管理口令</span>
-          </button>
-          <button class="btn btn-primary" onclick="openCreateModal()">＋ 记一笔</button>
+        <div class="metric-cell">
+          <div class="m-label">ANNUAL_RUNRATE</div>
+          <div class="m-val" id="yUsd">$0.00</div>
+          <div class="m-sub">12X NORMALIZED</div>
         </div>
-      </header>
+        <div class="metric-cell">
+          <div class="m-label">ACTIVE_UNITS</div>
+          <div class="m-val" id="totalCnt">00</div>
+          <div class="m-sub" id="splitCnt">FREE:0 · PAID:0</div>
+        </div>
+        <div class="metric-cell">
+          <div class="m-label">NEXT_EXPIRY</div>
+          <div class="m-val amber" id="nextName">IDLE</div>
+          <div class="m-sub" id="nextSub">NO SCHEDULED DUE</div>
+        </div>
+      </div>
+      <div class="ascii-meter">
+        <span id="ratioTxt">ALLOCATION :: FREE 0% | PAID 0%</span>
+        <span class="ascii-bar" id="asciiBar">[░░░░░░░░░░░░░░░░░░░░]</span>
+      </div>
+    </section>
 
-      <!-- Almanac Summary Spread -->
-      <section class="almanac">
-        <div class="almanac-grid">
-          <div class="stat-col">
-            <div class="stat-label mono">月度合计 · MONTHLY</div>
-            <div class="stat-val accent" id="mUsd">$0.00</div>
-            <div class="stat-sub" id="mCny">约合 ¥0.00 / 月</div>
-          </div>
-          <div class="stat-col">
-            <div class="stat-label mono">年度折算 · ANNUAL</div>
-            <div class="stat-val" id="yUsd">$0.00</div>
-            <div class="stat-sub">按计费周期折算</div>
-          </div>
-          <div class="stat-col">
-            <div class="stat-label mono">收录条目 · ENTRIES</div>
-            <div class="stat-val" id="totalCnt">00</div>
-            <div class="stat-sub" id="splitCnt">免费 0 项 · 付费 0 项</div>
-          </div>
-          <div class="stat-col">
-            <div class="stat-label mono">近期续费 · NEXT DUE</div>
-            <div class="stat-val next-title" id="nextName">暂无待续费</div>
-            <div class="stat-sub" id="nextSub">当前均为长期或未设期限</div>
-          </div>
+    <!-- CLI Filter Pane -->
+    <section class="pane">
+      <span class="pane-title">QUERY // FILTER</span>
+      <div class="cli-row">
+        <div class="flags" id="catFlags">
+          <span class="prompt-prefix">$ ls</span>
+          <button class="flag-btn active" data-cat="all" onclick="setCat('all')">--all</button>
+          <button class="flag-btn" data-cat="cloud" onclick="setCat('cloud')">--cloud</button>
+          <button class="flag-btn" data-cat="vps" onclick="setCat('vps')">--vps</button>
+          <button class="flag-btn" data-cat="domain" onclick="setCat('domain')">--domain</button>
+          <button class="flag-btn" data-cat="ai" onclick="setCat('ai')">--ai</button>
+          <button class="flag-btn" data-cat="other" onclick="setCat('other')">--other</button>
         </div>
-
-        <div class="ribbon-row">
-          <span class="mono" id="ratioTxt">免费占比 0% · 付费占比 0%</span>
-          <div class="thread" aria-hidden="true">
-            <div class="thread-free" id="barFree" style="width:100%"></div>
-            <div class="thread-paid" id="barPaid" style="width:0%"></div>
-          </div>
-          <div class="ribbon-legend">
-            <span><i class="legend-dot" style="background:var(--sage)"></i>免费</span>
-            <span><i class="legend-dot" style="background:var(--vermilion)"></i>付费</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Notebook Index Tabs & Search -->
-      <section class="index-bar">
-        <nav class="tabs" id="catTabs" aria-label="分类索引">
-          <button class="tab active" data-cat="all" onclick="setCat('all')">全部</button>
-          <button class="tab" data-cat="cloud" onclick="setCat('cloud')">云平台</button>
-          <button class="tab" data-cat="vps" onclick="setCat('vps')">服务器</button>
-          <button class="tab" data-cat="domain" onclick="setCat('domain')">域名</button>
-          <button class="tab" data-cat="ai" onclick="setCat('ai')">AI</button>
-          <button class="tab" data-cat="other" onclick="setCat('other')">其他</button>
-        </nav>
-        <div class="tools">
-          <input class="pencil-input" id="searchInput" style="width:165px;" placeholder="检索名称或备忘…" oninput="renderList()" />
-          <select class="pencil-select" id="sortSelect" onchange="renderList()">
-            <option value="due">按到期时间</option>
-            <option value="price_desc">按月费从高到低</option>
-            <option value="newest">按最新收录</option>
+        <div class="cli-inputs">
+          <input class="term-input" id="searchInput" style="width:175px;" placeholder="/ grep name|note..." oninput="renderList()" />
+          <select class="term-select" id="sortSelect" onchange="renderList()">
+            <option value="due">--sort=due</option>
+            <option value="price_desc">--sort=cost</option>
+            <option value="newest">--sort=id_desc</option>
           </select>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Ruled Ledger List -->
-      <section class="ledger">
-        <div class="ledger-head mono">
-          <span>NO.</span>
-          <span>条目与备忘</span>
-          <span>续费节点</span>
-          <span style="text-align:right;">费用</span>
-          <span style="text-align:right;">操作</span>
-        </div>
-        <div id="listWrap">
-          <div class="empty">正在翻阅手账…</div>
-        </div>
-      </section>
+    <!-- Process Table Pane -->
+    <section class="pane tbl-wrap">
+      <span class="pane-title">TABLE // SUBSCRIPTIONS</span>
+      <span class="pane-badge" id="rowCountBadge">ROWS:0</span>
+      <div class="tbl-head">
+        <span>ID</span>
+        <span>SERVICE &amp; NOTE</span>
+        <span>TYPE</span>
+        <span>TTL / DUE</span>
+        <span style="text-align:right;">COST</span>
+        <span style="text-align:right;">OPS</span>
+      </div>
+      <div id="listWrap">
+        <div class="empty">bootstrapping stream from postgres...</div>
+      </div>
+    </section>
 
-      <!-- Colophon -->
-      <footer class="colophon mono">
-        <span>GO + POSTGRESQL 18 · NORTHFLANK US-CENTRAL</span>
-        <span>快捷键：按 N 记一笔 · ESC 合上卡片</span>
-      </footer>
-    </main>
+    <!-- Bottom Keybind Bar -->
+    <footer class="keybar">
+      <div class="key-hints">
+        <span class="kh"><b>N</b>New</span>
+        <span class="kh"><b>/</b>Grep</span>
+        <span class="kh"><b>T</b>Phosphor</span>
+        <span class="kh"><b>K</b>Auth</span>
+        <span class="kh"><b>R</b>Reload</span>
+        <span class="kh"><b>ESC</b>Close</span>
+      </div>
+      <span>GO+PG18 · ANTIBOT:4-LAYER · NOINDEX/NOAI</span>
+    </footer>
   </div>
 
-  <!-- Create / Edit Card -->
+  <!-- Write / Edit Dialog -->
   <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
-    <div class="card-dialog" role="dialog" aria-modal="true">
-      <div class="card-head">
-        <h3 id="modalTitle">记入新条目</h3>
-        <button class="card-close mono" onclick="closeMask('editMask')">ESC</button>
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <span id="modalTitle">WRITE_RECORD :: INSERT</span>
+        <button class="dialog-close" onclick="closeMask('editMask')">ESC</button>
       </div>
       <form id="subForm" onsubmit="submitForm(event)">
         <input type="hidden" id="editId" />
-        <div class="card-body">
+        <div class="dialog-body">
           <div class="field full">
-            <label>服务名称 *</label>
-            <input id="fName" required placeholder="例如：Fly.io / 域名续费 / ChatGPT" />
+            <label>--name *</label>
+            <input id="fName" required placeholder="Fly.io / Domain / OpenAI" />
           </div>
           <div class="field">
-            <label>分类</label>
+            <label>--category</label>
             <select id="fCat">
-              <option value="cloud">云平台</option>
-              <option value="vps">服务器</option>
-              <option value="domain">域名</option>
-              <option value="ai">AI 服务</option>
-              <option value="other">其他</option>
+              <option value="cloud">cloud (云平台)</option>
+              <option value="vps">vps (服务器)</option>
+              <option value="domain">domain (域名)</option>
+              <option value="ai">ai (AI 服务)</option>
+              <option value="other">other (其他)</option>
             </select>
           </div>
           <div class="field">
-            <label>计费周期</label>
+            <label>--cycle</label>
             <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
-              <option value="free">永久免费</option>
-              <option value="monthly">按月付费</option>
-              <option value="quarterly">按季付费</option>
-              <option value="yearly">按年付费</option>
-              <option value="one_time">一次性买断</option>
+              <option value="free">free (永久免费)</option>
+              <option value="monthly">monthly (月付)</option>
+              <option value="quarterly">quarterly (季付)</option>
+              <option value="yearly">yearly (年付)</option>
+              <option value="one_time">one_time (一次性)</option>
             </select>
           </div>
           <div class="field">
-            <label>金额</label>
-            <input id="fPrice" type="number" step="0.01" min="0" value="0" class="mono" />
+            <label>--price</label>
+            <input id="fPrice" type="number" step="0.01" min="0" value="0" />
           </div>
           <div class="field">
-            <label>币种</label>
-            <select id="fCur" class="mono">
+            <label>--currency</label>
+            <select id="fCur">
               <option value="USD">USD ($)</option>
               <option value="CNY">CNY (¥)</option>
               <option value="EUR">EUR (€)</option>
@@ -860,61 +736,61 @@
             </select>
           </div>
           <div class="field">
-            <label>下次续费日期</label>
-            <input id="fDue" type="date" class="mono" />
+            <label>--next-due</label>
+            <input id="fDue" type="date" />
           </div>
           <div class="field">
-            <label>控制台链接</label>
+            <label>--url</label>
             <input id="fUrl" placeholder="https://..." />
           </div>
           <div class="field full">
-            <label>手账备忘</label>
-            <input id="fNote" placeholder="配置规格、绑定账号或取消提醒" />
+            <label>--note</label>
+            <input id="fNote" placeholder="规格、账号或续费备忘" />
           </div>
         </div>
-        <div class="card-foot">
-          <button type="button" class="btn" onclick="closeMask('editMask')">取消</button>
-          <button type="submit" class="btn btn-primary">写入手账</button>
+        <div class="dialog-foot">
+          <button type="button" class="tbtn" onclick="closeMask('editMask')">ABORT</button>
+          <button type="submit" class="tbtn primary">COMMIT</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Auth Card -->
+  <!-- Auth Dialog -->
   <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
-    <div class="card-dialog sm" role="dialog" aria-modal="true">
-      <div class="card-head">
-        <h3>解锁管理口令</h3>
-        <button class="card-close mono" onclick="closeMask('authMask')">ESC</button>
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <span>AUTH_TOKEN :: X-ADMIN-PASS</span>
+        <button class="dialog-close" onclick="closeMask('authMask')">ESC</button>
       </div>
       <form onsubmit="saveAuth(event)">
-        <div class="card-body one">
+        <div class="dialog-body one">
           <div class="field">
-            <label>管理口令（仅保存在当前浏览器本地）</label>
-            <input id="authInput" type="password" autocomplete="current-password" placeholder="留空即清除本地口令" class="mono" />
+            <label>LOCAL_STORAGE_SECRET (EMPTY TO REVOKE)</label>
+            <input id="authInput" type="password" autocomplete="current-password" placeholder="enter ADMIN_PASS..." />
           </div>
         </div>
-        <div class="card-foot">
-          <button type="button" class="btn" onclick="closeMask('authMask')">取消</button>
-          <button type="submit" class="btn btn-primary">确认解锁</button>
+        <div class="dialog-foot">
+          <button type="button" class="tbtn" onclick="closeMask('authMask')">CANCEL</button>
+          <button type="submit" class="tbtn primary">APPLY</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Delete Confirm Card -->
+  <!-- Confirm Delete Dialog -->
   <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
-    <div class="card-dialog sm" role="dialog" aria-modal="true">
-      <div class="card-head">
-        <h3>确认移除条目</h3>
-        <button class="card-close mono" onclick="closeMask('delMask')">ESC</button>
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <span>CONFIRM_RM :: IRREVERSIBLE</span>
+        <button class="dialog-close" onclick="closeMask('delMask')">ESC</button>
       </div>
-      <div class="card-body one">
-        <div id="delDesc" style="font-size:13.5px;color:var(--ink-soft);line-height:1.7;">确定从手账中移除该记录？</div>
+      <div class="dialog-body one">
+        <div id="delDesc" style="color:var(--fg-dim);line-height:1.6;">rm target?</div>
       </div>
-      <div class="card-foot">
-        <button type="button" class="btn" onclick="closeMask('delMask')">保留</button>
-        <button type="button" class="btn btn-danger" onclick="confirmDelete()">确认移除</button>
+      <div class="dialog-foot">
+        <button type="button" class="tbtn" onclick="closeMask('delMask')">CANCEL</button>
+        <button type="button" class="tbtn danger" onclick="confirmDelete()">EXEC RM</button>
       </div>
     </div>
   </div>
@@ -926,37 +802,35 @@
     let activeCat = "all";
     let pendingDelId = null;
 
-    const CAT_LBL = { cloud: "云平台", vps: "服务器", domain: "域名", ai: "AI", other: "其他" };
-    const CYCLE_LBL = { free: "免费", monthly: "月付", quarterly: "季付", yearly: "年付", one_time: "买断" };
+    const CAT_TAG = { cloud: "CLOUD", vps: "VPS", domain: "DOMAIN", ai: "AI", other: "OTHER" };
+    const CYCLE_TAG = { free: "FREE", monthly: "MO", quarterly: "QTR", yearly: "YR", one_time: "ONCE" };
     const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
 
-    function renderDate() {
-      const d = new Date();
-      const wk = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      document.getElementById("todayDate").textContent = `${y}.${m}.${day} (${wk})`;
+    function tickClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("clockTxt").textContent =
+        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
     }
 
     function initTheme() {
-      const t = localStorage.getItem("subtracker_paper_theme") || "light";
+      const t = localStorage.getItem("subtracker_tui_theme") || "green";
       document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("themeTxt").textContent = t === "dark" ? "和纸 · WASHI" : "墨纸 · SUMI";
+      document.getElementById("themeTxt").textContent = t === "amber" ? "CRT-GREEN" : "VT-AMBER";
     }
     function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") || "light";
-      const next = cur === "dark" ? "light" : "dark";
+      const cur = document.documentElement.getAttribute("data-theme") || "green";
+      const next = cur === "amber" ? "green" : "amber";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("subtracker_paper_theme", next);
-      document.getElementById("themeTxt").textContent = next === "dark" ? "和纸 · WASHI" : "墨纸 · SUMI";
+      localStorage.setItem("subtracker_tui_theme", next);
+      document.getElementById("themeTxt").textContent = next === "amber" ? "CRT-GREEN" : "VT-AMBER";
+      toast("PHOSPHOR=" + (next === "amber" ? "VT-AMBER" : "CRT-GREEN"));
     }
 
     function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
     function updateAuthUI() {
       const ok = !!getPass();
-      document.getElementById("authTxt").textContent = ok ? "已解锁" : "管理口令";
-      document.getElementById("authPip").className = "lock-pip" + (ok ? " open" : "");
+      document.getElementById("authTxt").textContent = ok ? "AUTH:ARMED" : "AUTH:LOCKED";
     }
     function openAuthModal() {
       document.getElementById("authInput").value = getPass();
@@ -970,7 +844,7 @@
       else localStorage.removeItem("subtracker_pass");
       updateAuthUI();
       closeMask("authMask");
-      toast(v ? "手账写入权限已解锁" : "已清除本地管理口令");
+      toast(v ? "AUTH TOKEN ARMED" : "AUTH TOKEN REVOKED");
     }
 
     function esc(s) {
@@ -982,10 +856,10 @@
     }
     function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
+      el.textContent = "[SYS] " + msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2400);
+      el._t = setTimeout(() => el.classList.remove("show"), 2300);
     }
     function openMask(id) { document.getElementById(id).classList.add("open"); }
     function closeMask(id) { document.getElementById(id).classList.remove("open"); }
@@ -993,7 +867,7 @@
 
     function openCreateModal() {
       document.getElementById("editId").value = "";
-      document.getElementById("modalTitle").textContent = "记入新条目";
+      document.getElementById("modalTitle").textContent = "WRITE_RECORD :: INSERT";
       document.getElementById("subForm").reset();
       openMask("editMask");
       setTimeout(() => document.getElementById("fName").focus(), 30);
@@ -1002,7 +876,7 @@
       const it = allItems.find(x => x.id === id);
       if (!it) return;
       document.getElementById("editId").value = it.id;
-      document.getElementById("modalTitle").textContent = "修订条目 · No." + String(it.id).padStart(2, "0");
+      document.getElementById("modalTitle").textContent = "WRITE_RECORD :: UPDATE #" + it.id;
       document.getElementById("fName").value = it.name;
       document.getElementById("fCat").value = it.category || "cloud";
       document.getElementById("fCycle").value = it.cycle || "monthly";
@@ -1017,7 +891,7 @@
       const it = allItems.find(x => x.id === id);
       if (!it) return;
       pendingDelId = id;
-      document.getElementById("delDesc").textContent = `确认从 PostgreSQL 18 永久移除「${it.name}」吗？此操作无法撤销。`;
+      document.getElementById("delDesc").textContent = `$ rm -f sub#${it.id} ("${it.name}") // 从 PostgreSQL 18 永久删除？`;
       openMask("delMask");
     }
     async function confirmDelete() {
@@ -1030,11 +904,11 @@
       });
       const data = await res.json();
       if (!res.ok) {
-        toast("移除失败：" + (data.error || res.status));
+        toast("ERR " + res.status + ": " + (data.error || "denied"));
         if (res.status === 401) openAuthModal();
         return;
       }
-      toast("已从手账中移除");
+      toast("DELETED #" + id);
       loadAll();
     }
     async function submitForm(e) {
@@ -1057,59 +931,48 @@
       });
       const data = await res.json();
       if (!res.ok) {
-        toast("保存失败：" + (data.error || res.status));
+        toast("ERR " + res.status + ": " + (data.error || "failed"));
         if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
         return;
       }
       closeMask("editMask");
-      toast(id ? "条目已修订并同步" : "新条目已记入手账");
+      toast(id ? "COMMITTED UPDATE #" + id : "COMMITTED NEW RECORD");
       loadAll();
     }
 
     function setCat(cat) {
       activeCat = cat;
-      document.querySelectorAll("#catTabs .tab").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      document.querySelectorAll("#catFlags .flag-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
       renderList();
     }
 
-    function renderRibbon(freeCnt, paidCnt) {
+    function renderAsciiBar(freeCnt, paidCnt) {
       const total = freeCnt + paidCnt;
+      const width = 20;
       const paidPct = total ? Math.round((paidCnt / total) * 100) : 0;
       const freePct = total ? (100 - paidPct) : 0;
-      document.getElementById("barFree").style.width = (total ? freePct : 100) + "%";
-      document.getElementById("barPaid").style.width = paidPct + "%";
-      document.getElementById("ratioTxt").textContent = `免费占比 ${freePct}% · 付费占比 ${paidPct}%`;
+      const paidBlocks = total ? Math.round((paidCnt / total) * width) : 0;
+      const freeBlocks = total ? (width - paidBlocks) : 0;
+      const emptyBlocks = total ? 0 : width;
+      document.getElementById("ratioTxt").textContent = `ALLOCATION :: FREE ${freePct}% | PAID ${paidPct}%`;
+      document.getElementById("asciiBar").innerHTML =
+        `[${"█".repeat(freeBlocks)}<span class="paid-seg">${"▓".repeat(paidBlocks)}</span>${"░".repeat(emptyBlocks)}]`;
     }
 
-    function statusFor(it) {
+    function ttlHtml(it) {
       if (!it.next_due_date) {
-        return {
-          dot: "sage",
-          html: `<span class="due-badge free">长期有效</span><span class="due-date mono">无到期日</span>`
-        };
+        return `<span class="st-ok">[ALWAYS-ON]</span><span class="due-ts">NO EXPIRY</span>`;
       }
       if (it.days_left < 0) {
-        return {
-          dot: "vermilion",
-          html: `<span class="due-badge due">已逾期 ${Math.abs(it.days_left)} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
-        };
+        return `<span class="st-due">[OVERDUE +${Math.abs(it.days_left)}D]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
       }
       if (it.days_left === 0) {
-        return {
-          dot: "vermilion",
-          html: `<span class="due-badge due">今日到期</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
-        };
+        return `<span class="st-due">[DUE TODAY]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
       }
       if (it.days_left <= 7) {
-        return {
-          dot: "ochre",
-          html: `<span class="due-badge warn">余 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
-        };
+        return `<span class="st-warn">[WARN T-${it.days_left}D]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
       }
-      return {
-        dot: "sage",
-        html: `<span class="due-badge ok">余 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
-      };
+      return `<span class="st-ok">[T-${it.days_left}D]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
     }
 
     function renderList() {
@@ -1128,101 +991,106 @@
         return da - db || b.id - a.id;
       });
 
+      document.getElementById("rowCountBadge").textContent = `ROWS:${list.length}/${allItems.length}`;
       const wrap = document.getElementById("listWrap");
       if (!list.length) {
-        wrap.innerHTML = `<div class="empty">此分类下暂无手账条目</div>`;
+        wrap.innerHTML = `<div class="empty">(0 rows matched query)</div>`;
         return;
       }
 
-      wrap.innerHTML = list.map((it, i) => {
+      wrap.innerHTML = list.map((it) => {
         const isFree = it.price === 0 || it.cycle === "free";
         const sym = CUR_SYM[it.currency] || (it.currency + " ");
-        const st = statusFor(it);
         const href = safeUrl(it.url);
         const nameEl = href
-          ? `<a class="entry-title" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)} ↗</a>`
-          : `<span class="entry-title">${esc(it.name)}</span>`;
-        const costMain = isFree
-          ? `<div class="cost-main free">免费</div>`
-          : `<div class="cost-main">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
-        const costSub = isFree
-          ? `<div class="cost-sub mono">FREE TIER</div>`
-          : `<div class="cost-sub mono">${esc(CYCLE_LBL[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · 约 $${it.monthly_usd.toFixed(2)}/月` : ""}</div>`;
+          ? `<a class="c-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)} ↗</a>`
+          : `<span class="c-name">${esc(it.name)}</span>`;
+        const costV = isFree
+          ? `<div class="cost-v free">$0.00</div>`
+          : `<div class="cost-v">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
+        const costS = isFree
+          ? `<div class="cost-s">FREE</div>`
+          : `<div class="cost-s">/${esc(CYCLE_TAG[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` (~$${it.monthly_usd.toFixed(2)}/m)` : ""}</div>`;
 
-        return `<article class="entry">
-          <div class="col-no mono">
-            <span class="ink-dot ${st.dot}"></span>
-            <span>${String(i + 1).padStart(2, "0")}</span>
+        return `<div class="trow">
+          <div class="c-pid">#${String(it.id).padStart(3, "0")}</div>
+          <div class="c-main">
+            ${nameEl}
+            ${it.note ? `<div class="c-note">${esc(it.note)}</div>` : ""}
           </div>
-          <div class="col-main">
-            <div class="entry-top">
-              ${nameEl}
-              <span class="paper-tag">${esc(CAT_LBL[it.category] || "其他")}</span>
-            </div>
-            ${it.note ? `<div class="entry-note">${esc(it.note)}</div>` : ""}
+          <div class="c-cat">${esc(CAT_TAG[it.category] || "OTHER")}</div>
+          <div class="c-due">${ttlHtml(it)}</div>
+          <div class="c-cost">${costV}${costS}</div>
+          <div class="c-act">
+            <button class="act-link" onclick="openEditModal(${it.id})">EDIT</button>
+            <button class="act-link rm" onclick="askDelete(${it.id})">RM</button>
           </div>
-          <div class="col-due">${st.html}</div>
-          <div class="col-cost">${costMain}${costSub}</div>
-          <div class="col-ops">
-            <button class="text-op" onclick="openEditModal(${it.id})">编辑</button>
-            <button class="text-op del" onclick="askDelete(${it.id})">移除</button>
-          </div>
-        </article>`;
+        </div>`;
       }).join("");
     }
 
-    async function loadAll() {
+    async function loadAll(silent = true) {
       try {
+        const t0 = performance.now();
         const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/api/subscriptions")]);
+        const ms = Math.round(performance.now() - t0);
+        document.getElementById("syncBadge").textContent = `RTT:${ms}MS`;
         if (hRes.ok) {
           const h = await hRes.json();
           const ver = (h.postgres_version || "18").split(" ")[0];
-          document.getElementById("dbMeta").textContent = "PG-" + ver + " 在线";
+          document.getElementById("dbMeta").textContent = `● PG-${ver}:OK`;
         }
         const data = await lRes.json();
         allItems = data.items || [];
         const s = data.summary || {};
         document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
-        document.getElementById("mCny").textContent = "约合 ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / 月";
+        document.getElementById("mCny").textContent = "~¥" + (s.monthly_cny_est || 0).toFixed(2) + " CNY / MO";
         document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
         document.getElementById("totalCnt").textContent = String(s.count || 0).padStart(2, "0");
-        document.getElementById("splitCnt").textContent = `免费 ${s.free_count || 0} 项 · 付费 ${s.paid_count || 0} 项`;
-        renderRibbon(s.free_count || 0, s.paid_count || 0);
+        document.getElementById("splitCnt").textContent = `FREE:${s.free_count || 0} · PAID:${s.paid_count || 0}`;
+        renderAsciiBar(s.free_count || 0, s.paid_count || 0);
 
         const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
         if (withDue.length) {
           const f = withDue[0];
           document.getElementById("nextName").textContent = f.name;
-          const lbl = f.days_left < 0 ? `已逾期 ${Math.abs(f.days_left)} 天` : (f.days_left === 0 ? "今日到期" : `余 ${f.days_left} 天`);
-          document.getElementById("nextSub").textContent = `${f.next_due_date} · ${lbl}`;
+          const lbl = f.days_left < 0 ? `OVERDUE +${Math.abs(f.days_left)}D` : (f.days_left === 0 ? "DUE TODAY" : `T-${f.days_left}D`);
+          document.getElementById("nextSub").textContent = `${f.next_due_date} :: ${lbl}`;
         } else {
-          document.getElementById("nextName").textContent = "暂无待续费";
-          document.getElementById("nextSub").textContent = "当前均为长期或未设期限";
+          document.getElementById("nextName").textContent = "IDLE";
+          document.getElementById("nextSub").textContent = "NO SCHEDULED DUE";
         }
         renderList();
+        if (!silent) toast("RELOADED (" + ms + "ms)");
       } catch (err) {
-        toast("数据同步失败，请稍后重试");
+        toast("ERR: SYNC FAILED");
       }
     }
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         ["editMask", "authMask", "delMask"].forEach(closeMask);
+        if (document.activeElement === document.getElementById("searchInput")) {
+          document.getElementById("searchInput").blur();
+        }
         return;
       }
-      if (e.key.toLowerCase() === "n" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const tag = (document.activeElement?.tagName || "").toLowerCase();
-        if (!["input", "textarea", "select"].includes(tag) && !document.querySelector(".mask.open")) {
-          e.preventDefault();
-          openCreateModal();
-        }
-      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (["input", "textarea", "select"].includes(tag) || document.querySelector(".mask.open")) return;
+      const k = e.key.toLowerCase();
+      if (k === "n") { e.preventDefault(); openCreateModal(); }
+      else if (k === "/") { e.preventDefault(); document.getElementById("searchInput").focus(); }
+      else if (k === "t") { e.preventDefault(); toggleTheme(); }
+      else if (k === "k") { e.preventDefault(); openAuthModal(); }
+      else if (k === "r") { e.preventDefault(); loadAll(false); }
     });
 
-    renderDate();
+    tickClock();
+    setInterval(tickClock, 1000);
     initTheme();
     updateAuthUI();
-    loadAll();
+    loadAll(true);
   </script>
 </body>
 </html>
