@@ -8,72 +8,55 @@
   <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="CCBot" content="noindex, nofollow" />
   <meta name="tdm-reservation" content="1" />
-  <title>SUBTRACKER // MODEL-05</title>
+  <title>订阅手账 · SubTracker Editorial</title>
   <style>
     :root {
-      --desk: #d6d6d0;
-      --desk-dot: rgba(24, 24, 22, 0.12);
-      --chassis: #ecece7;
-      --chassis-hi: #ffffff;
-      --chassis-lo: #b8b8b0;
-      --panel: #e3e3dd;
-      --recess: #d8d8d0;
-      --line: #c9c9c0;
-      --line-dark: #9c9c92;
-      --ink: #181816;
-      --ink-dim: #5e5e56;
-      --ink-faint: #86867c;
+      --desk: #ede7da;
+      --paper: #fbf8f1;
+      --paper-alt: #f4efe4;
+      --paper-hover: #f7f2e7;
+      --rule: #dcd3c2;
+      --rule-strong: #bfb39e;
+      --ink: #26211c;
+      --ink-soft: #5c5347;
+      --ink-faint: #8e8374;
 
-      --screen-bg: #151715;
-      --screen-line: #272b27;
-      --screen-ink: #f0f2ec;
-      --screen-dim: #7f877d;
-      --screen-amber: #ffb020;
+      --vermilion: #b84a39;
+      --vermilion-hover: #9f3c2d;
+      --vermilion-tint: #f6e7e3;
+      --sage: #4c6e54;
+      --sage-tint: #e8efe9;
+      --ochre: #9f6b24;
+      --ochre-tint: #f5ecdc;
 
-      --key-bg: #f5f5f1;
-      --key-top: #ffffff;
-      --key-side: #b6b6ad;
-      --key-active: #e2e2da;
-
-      --orange: #ff4d00;
-      --orange-side: #b83700;
-      --orange-hi: #ff7033;
-
-      --led-green: #16c76c;
-      --led-amber: #f59e0b;
-      --led-red: #ef4444;
-      --led-off: #a8a89f;
-
-      --mask: rgba(18, 18, 16, 0.52);
+      --shadow: 0 18px 46px rgba(54, 41, 24, 0.08), 0 1px 3px rgba(54, 41, 24, 0.05);
+      --mask: rgba(31, 25, 18, 0.44);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      --desk: #111211;
-      --desk-dot: rgba(255, 255, 255, 0.06);
-      --chassis: #1e201e;
-      --chassis-hi: #2d302d;
-      --chassis-lo: #0a0b0a;
-      --panel: #252725;
-      --recess: #161816;
-      --line: #313431;
-      --line-dark: #484c48;
-      --ink: #eceee8;
-      --ink-dim: #9aa097;
-      --ink-faint: #676d65;
+      --desk: #161411;
+      --paper: #1f1c18;
+      --paper-alt: #27231e;
+      --paper-hover: #2a251f;
+      --rule: #38322a;
+      --rule-strong: #52493d;
+      --ink: #ece5d8;
+      --ink-soft: #b2a796;
+      --ink-faint: #7d7365;
 
-      --screen-bg: #0c0e0c;
-      --screen-line: #1f241f;
-      --screen-ink: #eff5e8;
-      --screen-dim: #6f7a6d;
-      --screen-amber: #ffb020;
+      --vermilion: #d26652;
+      --vermilion-hover: #df7764;
+      --vermilion-tint: rgba(210, 102, 82, 0.14);
+      --sage: #7fa686;
+      --sage-tint: rgba(127, 166, 134, 0.14);
+      --ochre: #d19b4d;
+      --ochre-tint: rgba(209, 155, 77, 0.14);
 
-      --key-bg: #2a2d2a;
-      --key-top: #383c38;
-      --key-side: #111311;
-      --key-active: #191b19;
-
-      --led-off: #3f433f;
-      --mask: rgba(0, 0, 0, 0.72);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.35);
+      --mask: rgba(10, 8, 6, 0.68);
     }
 
     * { box-sizing: border-box; }
@@ -82,492 +65,531 @@
       padding: 0;
       min-height: 100%;
       background-color: var(--desk);
-      background-image: radial-gradient(var(--desk-dot) 1px, transparent 1px);
-      background-size: 16px 16px;
+      background-image:
+        radial-gradient(rgba(120, 96, 68, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 240px);
+      background-size: 24px 24px, 100% 100%;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: var(--sans);
       font-size: 14px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    [data-theme="dark"] body {
+      background-image: radial-gradient(rgba(255, 240, 215, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
 
+    .serif { font-family: var(--serif); }
     .mono {
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-family: var(--mono);
       font-variant-numeric: tabular-nums;
     }
 
-    .shell {
-      max-width: 960px;
+    .page-wrap {
+      max-width: 940px;
       margin: 0 auto;
-      padding: 26px 16px 64px;
+      padding: 30px 18px 72px;
     }
 
-    /* Hardware Chassis */
-    .unit {
+    /* Archival Paper Sheet */
+    .folio {
       position: relative;
-      background: var(--chassis);
-      border: 1px solid var(--line-dark);
-      border-radius: 12px;
-      box-shadow:
-        inset 0 1px 0 var(--chassis-hi),
-        0 4px 0 var(--chassis-lo),
-        0 18px 36px rgba(0, 0, 0, 0.14);
-      padding: 22px 24px 20px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      box-shadow: var(--shadow);
+      padding: 28px 36px 32px;
     }
-    @media (max-width: 640px) {
-      .unit { padding: 16px 14px 18px; border-radius: 10px; }
-    }
-
-    /* Corner Screws */
-    .screw {
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--recess);
-      border: 1px solid var(--line-dark);
-      box-shadow: inset 0 1px 1px rgba(0,0,0,0.22);
-    }
-    .screw::after {
+    .folio::before {
       content: "";
       position: absolute;
-      left: 1px; right: 1px; top: 3px;
-      height: 1px;
-      background: var(--line-dark);
-      transform: rotate(-30deg);
+      inset: 6px;
+      border: 1px solid var(--rule);
+      opacity: 0.45;
+      pointer-events: none;
     }
-    .screw.tl { top: 9px; left: 9px; }
-    .screw.tr { top: 9px; right: 9px; }
-    .screw.bl { bottom: 9px; left: 9px; }
-    .screw.br { bottom: 9px; right: 9px; }
-
-    /* Top Plate */
-    .head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-    }
-    .plate {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .model-tag {
-      background: var(--ink);
-      color: var(--chassis);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 4px 8px;
-      border-radius: 3px;
-    }
-    .title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .unit-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-    .unit-sub {
-      font-size: 11px;
-      color: var(--ink-dim);
-      letter-spacing: 0.05em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    @media (max-width: 680px) {
+      .page-wrap { padding: 14px 10px 48px; }
+      .folio { padding: 20px 18px 24px; }
+      .folio::before { inset: 4px; }
     }
 
-    /* Hardware LED */
-    .led {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--led-off);
-      box-shadow: inset 0 1px 1px rgba(0,0,0,0.35);
-      flex-shrink: 0;
-    }
-    .led.green { background: var(--led-green); box-shadow: 0 0 6px rgba(22, 199, 108, 0.7); }
-    .led.amber { background: var(--led-amber); box-shadow: 0 0 6px rgba(245, 158, 11, 0.7); }
-    .led.red   { background: var(--led-red);   box-shadow: 0 0 6px rgba(239, 68, 68, 0.75); }
-    .led.orange { background: var(--orange);   box-shadow: 0 0 6px rgba(255, 77, 0, 0.75); }
-
-    /* Tactile Keys */
-    .head-keys {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .key {
-      position: relative;
-      height: 34px;
-      padding: 0 13px;
-      border-radius: 5px;
-      border: 1px solid var(--line-dark);
-      border-bottom: 3px solid var(--key-side);
-      background: var(--key-bg);
-      box-shadow: inset 0 1px 0 var(--key-top);
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      user-select: none;
-      transition: transform 0.06s ease, border-bottom-width 0.06s ease, background-color 0.1s ease;
-    }
-    .key:hover { filter: brightness(1.02); }
-    .key:active {
-      transform: translateY(2px);
-      border-bottom-width: 1px;
-      background: var(--key-active);
-    }
-    .key-orange {
-      background: var(--orange);
-      color: #ffffff;
-      border-color: var(--orange-side);
-      border-bottom: 3px solid var(--orange-side);
-      box-shadow: inset 0 1px 0 var(--orange-hi);
-    }
-    .key-orange:active { background: #e64500; }
-    .key-red {
-      background: var(--led-red);
-      color: #ffffff;
-      border-color: #991b1b;
-      border-bottom: 3px solid #991b1b;
-      box-shadow: inset 0 1px 0 #f87171;
-    }
-
-    /* Recessed OLED Instrument Display */
-    .screen {
-      margin-top: 16px;
-      background: var(--screen-bg);
-      border: 2px solid #0b0c0b;
-      border-radius: 7px;
-      box-shadow:
-        inset 0 3px 10px rgba(0, 0, 0, 0.65),
-        0 1px 0 var(--chassis-hi);
-      color: var(--screen-ink);
-      padding: 16px 18px;
-    }
-    .screen-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 720px) {
-      .screen-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .meter {
-      border-right: 1px dashed var(--screen-line);
-      padding-right: 12px;
-      min-width: 0;
-    }
-    .meter:last-child { border-right: none; padding-right: 0; }
-    @media (max-width: 720px) {
-      .meter:nth-child(2) { border-right: none; }
-    }
-    .meter-k {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--screen-dim);
-      margin-bottom: 6px;
-    }
-    .meter-v {
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--screen-ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .meter-v.orange { color: var(--orange); }
-    .meter-v.amber  { color: var(--screen-amber); }
-    .meter-sub {
-      font-size: 11px;
-      color: var(--screen-dim);
-      margin-top: 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Hardware Scale Bar inside OLED */
-    .scale-row {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--screen-line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 11px;
-      color: var(--screen-dim);
-    }
-    .seg-meter {
-      display: flex;
-      gap: 3px;
-      align-items: center;
-    }
-    .seg-cell {
-      width: 10px;
-      height: 6px;
-      border-radius: 1px;
-      background: #252925;
-    }
-    .seg-cell.on-green { background: var(--led-green); }
-    .seg-cell.on-orange { background: var(--orange); }
-
-    /* Hardware Selector Bank & Filter Well */
-    .deck {
-      margin-top: 16px;
-      padding: 12px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+    /* Issue Meta Strip */
+    .issue-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
     }
-    .bank {
+    .issue-right {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .sel-key {
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 4px;
-      border: 1px solid var(--line-dark);
-      border-bottom: 2px solid var(--key-side);
-      background: var(--key-bg);
-      color: var(--ink-dim);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
+    .dot-live {
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .sel-key .kled {
-      width: 5px;
-      height: 5px;
+    .dot-live i {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--led-off);
-    }
-    .sel-key.active {
-      background: var(--key-active);
-      color: var(--ink);
-      border-bottom-width: 1px;
-      transform: translateY(1px);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
-    }
-    .sel-key.active .kled {
-      background: var(--orange);
-      box-shadow: 0 0 5px var(--orange);
+      background: var(--sage);
+      display: inline-block;
     }
 
-    .deck-right {
+    /* Masthead */
+    .masthead {
       display: flex;
-      gap: 8px;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 22px 0 20px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand {
+      display: flex;
       align-items: center;
+      gap: 15px;
+    }
+    .hanko {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--vermilion);
+      border-radius: 2px;
+      color: var(--vermilion);
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      flex-shrink: 0;
+      background: var(--vermilion-tint);
+      letter-spacing: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      font-style: italic;
+      font-family: var(--serif);
+    }
+
+    /* Quiet Editorial Buttons */
+    .mast-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .slot-input, .slot-select {
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 4px;
-      border: 1px solid var(--line-dark);
-      background: var(--recess);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.10);
+    .btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 2px;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
       color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      outline: none;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .slot-input:focus, .slot-select:focus {
-      border-color: var(--orange);
-      background: var(--key-bg);
+    .btn:hover {
+      background: var(--paper-alt);
+      border-color: var(--ink-soft);
     }
-    .slot-input::placeholder { color: var(--ink-faint); }
+    .btn-primary {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fdfbf7;
+    }
+    .btn-primary:hover {
+      background: var(--vermilion-hover);
+      border-color: var(--vermilion-hover);
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fdfbf7;
+    }
+    .btn-danger:hover { background: var(--vermilion-hover); }
+    .lock-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-faint);
+      display: inline-block;
+    }
+    .lock-pip.open { background: var(--sage); }
 
-    /* Channel Rack Rows */
-    .rack {
-      margin-top: 14px;
-      border: 1px solid var(--line-dark);
-      border-radius: 7px;
-      background: var(--panel);
-      overflow: hidden;
+    /* Broadsheet Summary Band */
+    .almanac {
+      padding: 20px 0 18px;
+      border-bottom: 1px solid var(--rule);
     }
-    .rack-head {
+    .almanac-grid {
       display: grid;
-      grid-template-columns: 42px minmax(0, 2fr) 155px 140px 104px;
-      gap: 12px;
-      padding: 8px 14px;
-      background: var(--recess);
-      border-bottom: 1px solid var(--line-dark);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    @media (max-width: 720px) {
+      .almanac-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 0; }
+    }
+    .stat-col {
+      padding: 0 18px;
+      border-right: 1px solid var(--rule);
+      min-width: 0;
+    }
+    .stat-col:first-child { padding-left: 0; }
+    .stat-col:last-child { border-right: none; padding-right: 0; }
+    @media (max-width: 720px) {
+      .stat-col:nth-child(2) { border-right: none; padding-right: 0; }
+      .stat-col:nth-child(3) { padding-left: 0; }
+    }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
       text-transform: uppercase;
-      color: var(--ink-dim);
+      margin-bottom: 6px;
     }
-    @media (max-width: 720px) { .rack-head { display: none; } }
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-val.accent { color: var(--vermilion); }
+    .stat-val.next-title {
+      font-size: 17px;
+      padding-top: 7px;
+      font-weight: 600;
+    }
+    .stat-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .ch-row {
-      display: grid;
-      grid-template-columns: 42px minmax(0, 2fr) 155px 140px 104px;
+    /* Bookmark Thread Ratio */
+    .ribbon-row {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+    .thread {
+      flex: 1;
+      min-width: 140px;
+      height: 4px;
+      background: var(--paper-alt);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+    }
+    .thread-free { background: var(--sage); height: 100%; transition: width 0.3s ease; }
+    .thread-paid { background: var(--vermilion); height: 100%; transition: width 0.3s ease; }
+    .ribbon-legend {
+      display: flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 14px;
-      background: var(--chassis);
-      border-bottom: 1px solid var(--line);
-      transition: background-color 0.1s ease;
+      font-size: 11.5px;
+      color: var(--ink-faint);
     }
-    .ch-row:last-child { border-bottom: none; }
-    .ch-row:hover { background: var(--key-bg); }
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Notebook Index Tabs & Filter Strip */
+    .index-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 12px 10px;
+      margin-bottom: -1px;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active {
+      color: var(--vermilion);
+      border-bottom-color: var(--vermilion);
+      font-weight: 600;
+    }
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .pencil-input, .pencil-select {
+      height: 30px;
+      padding: 0 6px;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .pencil-input:focus, .pencil-select:focus {
+      border-bottom-color: var(--vermilion);
+    }
+    .pencil-input::placeholder { color: var(--ink-faint); }
+    .pencil-select option {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    /* Ledger Table */
+    .ledger {
+      margin-top: 4px;
+    }
+    .ledger-head {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 2.2fr) 150px 136px 92px;
+      gap: 12px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+    @media (max-width: 720px) { .ledger-head { display: none; } }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 2.2fr) 150px 136px 92px;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 8px;
+      border-bottom: 1px dashed var(--rule);
+      transition: background-color 0.14s ease;
+    }
+    .entry:last-child { border-bottom: 1px solid var(--rule); }
+    .entry:hover { background: var(--paper-hover); }
 
     @media (max-width: 720px) {
-      .ch-row {
-        grid-template-columns: 34px 1fr auto;
-        gap: 8px 10px;
-        padding: 12px;
+      .entry {
+        grid-template-columns: 32px 1fr auto;
+        gap: 6px 10px;
+        padding: 14px 4px;
       }
-      .ch-due { grid-column: 2 / 3; }
-      .ch-price { grid-column: 3 / 4; grid-row: 1 / 2; }
-      .ch-ops { grid-column: 3 / 4; grid-row: 2 / 3; }
+      .col-due { grid-column: 2 / 3; }
+      .col-cost { grid-column: 3 / 4; grid-row: 1 / 2; }
+      .col-ops { grid-column: 3 / 4; grid-row: 2 / 3; }
     }
 
-    .ch-idx {
+    .col-no {
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 11.5px;
       color: var(--ink-faint);
     }
-    .ch-main { min-width: 0; }
-    .ch-top {
+    .ink-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ink-dot.sage { background: var(--sage); }
+    .ink-dot.ochre { background: var(--ochre); }
+    .ink-dot.vermilion { background: var(--vermilion); }
+
+    .col-main { min-width: 0; }
+    .entry-top {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
     }
-    .ch-name {
-      font-size: 14px;
-      font-weight: 700;
+    .entry-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
       color: var(--ink);
       text-decoration: none;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    a.ch-name:hover { color: var(--orange); }
-    .ch-cat {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      background: var(--recess);
-      border: 1px solid var(--line);
-      border-radius: 3px;
+    a.entry-title:hover {
+      color: var(--vermilion);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    .paper-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
       padding: 1px 6px;
       flex-shrink: 0;
     }
-    .ch-note {
-      font-size: 12px;
-      color: var(--ink-dim);
+    .entry-note {
       margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .ch-due { font-size: 12px; }
-    .due-main { font-weight: 700; }
-    .due-main.free  { color: var(--led-green); }
-    .due-main.warn  { color: var(--led-amber); }
-    .due-main.due   { color: var(--led-red); }
+    .col-due { font-size: 12.5px; }
+    .due-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .due-badge.free { color: var(--sage); background: var(--sage-tint); }
+    .due-badge.ok { color: var(--ink-soft); background: var(--paper-alt); }
+    .due-badge.warn { color: var(--ochre); background: var(--ochre-tint); }
+    .due-badge.due { color: var(--vermilion); background: var(--vermilion-tint); }
     .due-date {
       display: block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+
+    .col-cost { text-align: right; }
+    .cost-main {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .cost-main.free { color: var(--sage); font-size: 15px; }
+    .cost-sub {
+      margin-top: 2px;
       font-size: 11px;
       color: var(--ink-faint);
-      margin-top: 2px;
     }
 
-    .ch-price { text-align: right; }
-    .p-val { font-size: 14.5px; font-weight: 700; }
-    .p-val.free { color: var(--led-green); }
-    .p-sub { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
-
-    .ch-ops {
+    .col-ops {
       display: flex;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 10px;
+      opacity: 0.72;
+      transition: opacity 0.14s ease;
     }
-    .mini-key {
-      height: 26px;
-      padding: 0 8px;
-      border-radius: 4px;
-      border: 1px solid var(--line-dark);
-      border-bottom: 2px solid var(--key-side);
-      background: var(--key-bg);
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
+    .entry:hover .col-ops { opacity: 1; }
+    @media (max-width: 720px) { .col-ops { opacity: 1; } }
+    .text-op {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-size: 12px;
+      color: var(--ink-soft);
       cursor: pointer;
+      border-bottom: 1px solid transparent;
     }
-    .mini-key:active { transform: translateY(1px); border-bottom-width: 1px; }
-    .mini-key.del:hover { background: var(--led-red); color: #fff; border-color: #991b1b; }
+    .text-op:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-soft);
+    }
+    .text-op.del:hover {
+      color: var(--vermilion);
+      border-bottom-color: var(--vermilion);
+    }
 
     .empty {
-      padding: 44px 16px;
+      padding: 52px 16px;
       text-align: center;
-      color: var(--ink-dim);
-      background: var(--chassis);
-      font-size: 13px;
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--ink-faint);
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--rule);
     }
 
-    /* Bottom Plate Spec Silkscreen */
-    .bottom-plate {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+    /* Colophon Footer */
+    .colophon {
+      margin-top: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       color: var(--ink-faint);
     }
 
-    /* Calibration Modal */
+    /* Archival Index Card Modal */
     .mask {
       position: fixed;
       inset: 0;
@@ -578,48 +600,48 @@
       z-index: 100;
     }
     .mask.open { display: grid; }
-    .dialog {
+    .card-dialog {
       width: 100%;
-      max-width: 490px;
-      background: var(--chassis);
-      border: 1px solid var(--line-dark);
-      border-radius: 9px;
-      box-shadow: inset 0 1px 0 var(--chassis-hi), 0 6px 0 var(--chassis-lo), 0 24px 48px rgba(0,0,0,0.35);
+      max-width: 500px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      box-shadow: var(--shadow);
       overflow: hidden;
     }
-    .dialog.sm { max-width: 370px; }
-    .dialog-head {
-      padding: 12px 18px;
-      background: var(--screen-bg);
-      color: var(--screen-ink);
+    .card-dialog.sm { max-width: 380px; }
+    .card-head {
+      padding: 16px 22px 14px;
+      border-bottom: 2px solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 2px solid var(--orange);
     }
-    .dialog-head h3 {
+    .card-head h3 {
       margin: 0;
-      font-size: 12.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
     }
-    .dialog-close {
-      background: transparent;
-      border: 1px solid var(--screen-line);
-      color: var(--screen-dim);
-      border-radius: 3px;
-      padding: 3px 8px;
+    .card-close {
+      background: none;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 2px 8px;
+      color: var(--ink-soft);
       font-size: 11px;
       cursor: pointer;
     }
-    .dialog-close:hover { color: #fff; border-color: var(--orange); }
-    .dialog-body {
-      padding: 16px 18px;
+    .card-close:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+    .card-body {
+      padding: 18px 22px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }
-    .dialog-body.one { grid-template-columns: 1fr; }
+    .card-body.one { grid-template-columns: 1fr; }
     .field {
       display: flex;
       flex-direction: column;
@@ -627,197 +649,208 @@
     }
     .field.full { grid-column: 1 / -1; }
     .field label {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
     }
     .field input, .field select {
-      height: 34px;
+      height: 36px;
       padding: 0 10px;
-      border-radius: 4px;
-      border: 1px solid var(--line-dark);
-      background: var(--recess);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: var(--paper-alt);
       color: var(--ink);
       font: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       outline: none;
     }
     .field input:focus, .field select:focus {
-      border-color: var(--orange);
-      background: var(--key-bg);
+      border-color: var(--vermilion);
+      background: var(--paper);
     }
-    .dialog-foot {
-      padding: 12px 18px;
-      background: var(--panel);
-      border-top: 1px solid var(--line);
+    .card-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--rule);
+      background: var(--paper-alt);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
 
-    /* Hardware Toast */
+    /* Paper Slip Toast */
     .toast {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: var(--screen-bg);
-      color: var(--screen-ink);
-      border: 1px solid var(--orange);
-      padding: 10px 14px;
-      border-radius: 5px;
-      font-size: 12px;
-      letter-spacing: 0.03em;
+      right: 22px;
+      bottom: 22px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--vermilion);
+      padding: 10px 16px;
+      border-radius: 2px;
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow);
       display: none;
       z-index: 200;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="unit">
-      <span class="screw tl"></span><span class="screw tr"></span>
-      <span class="screw bl"></span><span class="screw br"></span>
+  <div class="page-wrap">
+    <main class="folio">
+      <!-- Editorial Issue Bar -->
+      <div class="issue-bar mono">
+        <span>ISSUE NO. 06 · WASHI EDITION</span>
+        <div class="issue-right">
+          <span id="todayDate">—</span>
+          <span class="dot-live"><i></i><span id="dbMeta">PG-18 在线</span></span>
+        </div>
+      </div>
 
-      <header class="head">
-        <div class="plate">
-          <span class="model-tag mono">OP-05</span>
-          <div class="title-wrap">
-            <div class="unit-title mono">SUBTRACKER</div>
-            <div class="unit-sub mono">
-              <span class="led green"></span>
-              <span id="dbMeta">SYS // PG-18 LINKED</span>
-            </div>
+      <!-- Masthead -->
+      <header class="masthead">
+        <div class="brand">
+          <div class="hanko" aria-hidden="true">账</div>
+          <div>
+            <h1 class="brand-title">订阅手账</h1>
+            <div class="brand-sub">SubTracker Editorial · 个人云服务与周期支出录</div>
           </div>
         </div>
-        <div class="head-keys">
-          <button class="key" id="themeBtn" onclick="toggleTheme()">
-            <span class="led orange" id="themeLed"></span>
-            <span id="themeTxt">STEALTH</span>
+        <div class="mast-actions">
+          <button class="btn" id="themeBtn" onclick="toggleTheme()">
+            <span id="themeTxt">墨纸 · SUMI</span>
           </button>
-          <button class="key" id="authBtn" onclick="openAuthModal()">
-            <span class="led" id="authLed"></span>
-            <span id="authTxt">LOCK</span>
+          <button class="btn" id="authBtn" onclick="openAuthModal()">
+            <span class="lock-pip" id="authPip"></span>
+            <span id="authTxt">管理口令</span>
           </button>
-          <button class="key key-orange" onclick="openCreateModal()">+ NEW [N]</button>
+          <button class="btn btn-primary" onclick="openCreateModal()">＋ 记一笔</button>
         </div>
       </header>
 
-      <!-- Recessed Instrument OLED Display -->
-      <section class="screen mono">
-        <div class="screen-grid">
-          <div class="meter">
-            <div class="meter-k">01 // MONTHLY BURN</div>
-            <div class="meter-v orange" id="mUsd">$0.00</div>
-            <div class="meter-sub" id="mCny">EST ¥0.00 / MO</div>
+      <!-- Almanac Summary Spread -->
+      <section class="almanac">
+        <div class="almanac-grid">
+          <div class="stat-col">
+            <div class="stat-label mono">月度合计 · MONTHLY</div>
+            <div class="stat-val accent" id="mUsd">$0.00</div>
+            <div class="stat-sub" id="mCny">约合 ¥0.00 / 月</div>
           </div>
-          <div class="meter">
-            <div class="meter-k">02 // ANNUALIZED</div>
-            <div class="meter-v" id="yUsd">$0.00</div>
-            <div class="meter-sub">CYCLE NORMALIZED</div>
+          <div class="stat-col">
+            <div class="stat-label mono">年度折算 · ANNUAL</div>
+            <div class="stat-val" id="yUsd">$0.00</div>
+            <div class="stat-sub">按计费周期折算</div>
           </div>
-          <div class="meter">
-            <div class="meter-k">03 // CHANNELS</div>
-            <div class="meter-v" id="totalCnt">00</div>
-            <div class="meter-sub" id="splitCnt">FREE 0 · PAID 0</div>
+          <div class="stat-col">
+            <div class="stat-label mono">收录条目 · ENTRIES</div>
+            <div class="stat-val" id="totalCnt">00</div>
+            <div class="stat-sub" id="splitCnt">免费 0 项 · 付费 0 项</div>
           </div>
-          <div class="meter">
-            <div class="meter-k">04 // NEXT DUE</div>
-            <div class="meter-v amber" id="nextName" style="font-size:16px;padding-top:6px;">STANDBY</div>
-            <div class="meter-sub" id="nextSub">NO PENDING RENEWAL</div>
+          <div class="stat-col">
+            <div class="stat-label mono">近期续费 · NEXT DUE</div>
+            <div class="stat-val next-title" id="nextName">暂无待续费</div>
+            <div class="stat-sub" id="nextSub">当前均为长期或未设期限</div>
           </div>
         </div>
-        <div class="scale-row">
-          <span id="scaleLabel">LOAD RATIO // 0% PAID</span>
-          <div class="seg-meter" id="segMeter"></div>
+
+        <div class="ribbon-row">
+          <span class="mono" id="ratioTxt">免费占比 0% · 付费占比 0%</span>
+          <div class="thread" aria-hidden="true">
+            <div class="thread-free" id="barFree" style="width:100%"></div>
+            <div class="thread-paid" id="barPaid" style="width:0%"></div>
+          </div>
+          <div class="ribbon-legend">
+            <span><i class="legend-dot" style="background:var(--sage)"></i>免费</span>
+            <span><i class="legend-dot" style="background:var(--vermilion)"></i>付费</span>
+          </div>
         </div>
       </section>
 
-      <!-- Tactile Selector Bank -->
-      <section class="deck">
-        <div class="bank" id="catBank">
-          <button class="sel-key active" data-cat="all" onclick="setCat('all')"><span class="kled"></span>ALL</button>
-          <button class="sel-key" data-cat="cloud" onclick="setCat('cloud')"><span class="kled"></span>CLOUD</button>
-          <button class="sel-key" data-cat="vps" onclick="setCat('vps')"><span class="kled"></span>VPS</button>
-          <button class="sel-key" data-cat="domain" onclick="setCat('domain')"><span class="kled"></span>DOMAIN</button>
-          <button class="sel-key" data-cat="ai" onclick="setCat('ai')"><span class="kled"></span>AI</button>
-          <button class="sel-key" data-cat="other" onclick="setCat('other')"><span class="kled"></span>OTHER</button>
-        </div>
-        <div class="deck-right">
-          <input class="slot-input" id="searchInput" style="width:170px;" placeholder="FILTER..." oninput="renderList()" />
-          <select class="slot-select" id="sortSelect" onchange="renderList()">
-            <option value="due">SORT: DUE DATE</option>
-            <option value="price_desc">SORT: COST DESC</option>
-            <option value="newest">SORT: NEWEST</option>
+      <!-- Notebook Index Tabs & Search -->
+      <section class="index-bar">
+        <nav class="tabs" id="catTabs" aria-label="分类索引">
+          <button class="tab active" data-cat="all" onclick="setCat('all')">全部</button>
+          <button class="tab" data-cat="cloud" onclick="setCat('cloud')">云平台</button>
+          <button class="tab" data-cat="vps" onclick="setCat('vps')">服务器</button>
+          <button class="tab" data-cat="domain" onclick="setCat('domain')">域名</button>
+          <button class="tab" data-cat="ai" onclick="setCat('ai')">AI</button>
+          <button class="tab" data-cat="other" onclick="setCat('other')">其他</button>
+        </nav>
+        <div class="tools">
+          <input class="pencil-input" id="searchInput" style="width:165px;" placeholder="检索名称或备忘…" oninput="renderList()" />
+          <select class="pencil-select" id="sortSelect" onchange="renderList()">
+            <option value="due">按到期时间</option>
+            <option value="price_desc">按月费从高到低</option>
+            <option value="newest">按最新收录</option>
           </select>
         </div>
       </section>
 
-      <!-- Channel Rack -->
-      <section class="rack">
-        <div class="rack-head mono">
-          <span>CH</span>
-          <span>MODULE / NOTES</span>
-          <span>TIMER</span>
-          <span style="text-align:right;">RATE</span>
-          <span style="text-align:right;">CTRL</span>
+      <!-- Ruled Ledger List -->
+      <section class="ledger">
+        <div class="ledger-head mono">
+          <span>NO.</span>
+          <span>条目与备忘</span>
+          <span>续费节点</span>
+          <span style="text-align:right;">费用</span>
+          <span style="text-align:right;">操作</span>
         </div>
         <div id="listWrap">
-          <div class="empty mono">INITIALIZING...</div>
+          <div class="empty">正在翻阅手账…</div>
         </div>
       </section>
 
-      <footer class="bottom-plate mono">
-        <span>GO + POSTGRESQL 18 // NORTHFLANK US-CENTRAL</span>
-        <span>KEYS: [N] NEW · [ESC] CLOSE</span>
+      <!-- Colophon -->
+      <footer class="colophon mono">
+        <span>GO + POSTGRESQL 18 · NORTHFLANK US-CENTRAL</span>
+        <span>快捷键：按 N 记一笔 · ESC 合上卡片</span>
       </footer>
-    </div>
+    </main>
   </div>
 
-  <!-- Create / Edit Calibration Box -->
+  <!-- Create / Edit Card -->
   <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
-    <div class="dialog" role="dialog" aria-modal="true">
-      <div class="dialog-head mono">
-        <h3 id="modalTitle">CALIBRATE // NEW ENTRY</h3>
-        <button class="dialog-close mono" onclick="closeMask('editMask')">ESC</button>
+    <div class="card-dialog" role="dialog" aria-modal="true">
+      <div class="card-head">
+        <h3 id="modalTitle">记入新条目</h3>
+        <button class="card-close mono" onclick="closeMask('editMask')">ESC</button>
       </div>
       <form id="subForm" onsubmit="submitForm(event)">
         <input type="hidden" id="editId" />
-        <div class="dialog-body">
+        <div class="card-body">
           <div class="field full">
-            <label class="mono">NAME *</label>
-            <input id="fName" required placeholder="Fly.io / Domain / ChatGPT" />
+            <label>服务名称 *</label>
+            <input id="fName" required placeholder="例如：Fly.io / 域名续费 / ChatGPT" />
           </div>
           <div class="field">
-            <label class="mono">CATEGORY</label>
+            <label>分类</label>
             <select id="fCat">
-              <option value="cloud">云平台 (CLOUD)</option>
-              <option value="vps">服务器 (VPS)</option>
-              <option value="domain">域名 (DOMAIN)</option>
-              <option value="ai">AI 服务 (AI)</option>
-              <option value="other">其他 (OTHER)</option>
+              <option value="cloud">云平台</option>
+              <option value="vps">服务器</option>
+              <option value="domain">域名</option>
+              <option value="ai">AI 服务</option>
+              <option value="other">其他</option>
             </select>
           </div>
           <div class="field">
-            <label class="mono">CYCLE</label>
+            <label>计费周期</label>
             <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
-              <option value="free">永久免费 (FREE)</option>
-              <option value="monthly">月付 (MONTHLY)</option>
-              <option value="quarterly">季付 (QUARTERLY)</option>
-              <option value="yearly">年付 (YEARLY)</option>
-              <option value="one_time">一次性 (ONE-TIME)</option>
+              <option value="free">永久免费</option>
+              <option value="monthly">按月付费</option>
+              <option value="quarterly">按季付费</option>
+              <option value="yearly">按年付费</option>
+              <option value="one_time">一次性买断</option>
             </select>
           </div>
           <div class="field">
-            <label class="mono">AMOUNT</label>
+            <label>金额</label>
             <input id="fPrice" type="number" step="0.01" min="0" value="0" class="mono" />
           </div>
           <div class="field">
-            <label class="mono">CURRENCY</label>
+            <label>币种</label>
             <select id="fCur" class="mono">
               <option value="USD">USD ($)</option>
               <option value="CNY">CNY (¥)</option>
@@ -827,94 +860,103 @@
             </select>
           </div>
           <div class="field">
-            <label class="mono">NEXT DUE DATE</label>
+            <label>下次续费日期</label>
             <input id="fDue" type="date" class="mono" />
           </div>
           <div class="field">
-            <label class="mono">CONSOLE URL</label>
+            <label>控制台链接</label>
             <input id="fUrl" placeholder="https://..." />
           </div>
           <div class="field full">
-            <label class="mono">REMARKS</label>
-            <input id="fNote" placeholder="配置、账号或续费备忘" />
+            <label>手账备忘</label>
+            <input id="fNote" placeholder="配置规格、绑定账号或取消提醒" />
           </div>
         </div>
-        <div class="dialog-foot">
-          <button type="button" class="key" onclick="closeMask('editMask')">CANCEL</button>
-          <button type="submit" class="key key-orange">WRITE TO PG18</button>
+        <div class="card-foot">
+          <button type="button" class="btn" onclick="closeMask('editMask')">取消</button>
+          <button type="submit" class="btn btn-primary">写入手账</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Auth Box -->
+  <!-- Auth Card -->
   <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
-    <div class="dialog sm" role="dialog" aria-modal="true">
-      <div class="dialog-head mono">
-        <h3>ACCESS KEY // AUTH</h3>
-        <button class="dialog-close mono" onclick="closeMask('authMask')">ESC</button>
+    <div class="card-dialog sm" role="dialog" aria-modal="true">
+      <div class="card-head">
+        <h3>解锁管理口令</h3>
+        <button class="card-close mono" onclick="closeMask('authMask')">ESC</button>
       </div>
       <form onsubmit="saveAuth(event)">
-        <div class="dialog-body one">
+        <div class="card-body one">
           <div class="field">
-            <label class="mono">ADMIN_PASS (LOCAL BROWSER STORAGE)</label>
-            <input id="authInput" type="password" autocomplete="current-password" placeholder="留空清除口令" class="mono" />
+            <label>管理口令（仅保存在当前浏览器本地）</label>
+            <input id="authInput" type="password" autocomplete="current-password" placeholder="留空即清除本地口令" class="mono" />
           </div>
         </div>
-        <div class="dialog-foot">
-          <button type="button" class="key" onclick="closeMask('authMask')">CANCEL</button>
-          <button type="submit" class="key key-orange">UNLOCK</button>
+        <div class="card-foot">
+          <button type="button" class="btn" onclick="closeMask('authMask')">取消</button>
+          <button type="submit" class="btn btn-primary">确认解锁</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Delete Box -->
+  <!-- Delete Confirm Card -->
   <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
-    <div class="dialog sm" role="dialog" aria-modal="true">
-      <div class="dialog-head mono">
-        <h3>CONFIRM PURGE</h3>
-        <button class="dialog-close mono" onclick="closeMask('delMask')">ESC</button>
+    <div class="card-dialog sm" role="dialog" aria-modal="true">
+      <div class="card-head">
+        <h3>确认移除条目</h3>
+        <button class="card-close mono" onclick="closeMask('delMask')">ESC</button>
       </div>
-      <div class="dialog-body one">
-        <div id="delDesc" style="font-size:13px;color:var(--ink-dim);line-height:1.6;">确定删除该条目？</div>
+      <div class="card-body one">
+        <div id="delDesc" style="font-size:13.5px;color:var(--ink-soft);line-height:1.7;">确定从手账中移除该记录？</div>
       </div>
-      <div class="dialog-foot">
-        <button type="button" class="key" onclick="closeMask('delMask')">ABORT</button>
-        <button type="button" class="key key-red" onclick="confirmDelete()">PURGE</button>
+      <div class="card-foot">
+        <button type="button" class="btn" onclick="closeMask('delMask')">保留</button>
+        <button type="button" class="btn btn-danger" onclick="confirmDelete()">确认移除</button>
       </div>
     </div>
   </div>
 
-  <div class="toast mono" id="toast"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
     let allItems = [];
     let activeCat = "all";
     let pendingDelId = null;
 
-    const CAT_TAG = { cloud: "CLOUD", vps: "VPS", domain: "DOMAIN", ai: "AI", other: "OTHER" };
-    const CYCLE_TAG = { free: "FREE", monthly: "MO", quarterly: "QTR", yearly: "YR", one_time: "ONCE" };
+    const CAT_LBL = { cloud: "云平台", vps: "服务器", domain: "域名", ai: "AI", other: "其他" };
+    const CYCLE_LBL = { free: "免费", monthly: "月付", quarterly: "季付", yearly: "年付", one_time: "买断" };
     const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
 
+    function renderDate() {
+      const d = new Date();
+      const wk = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      document.getElementById("todayDate").textContent = `${y}.${m}.${day} (${wk})`;
+    }
+
     function initTheme() {
-      const t = localStorage.getItem("subtracker_hw_theme") || "light";
+      const t = localStorage.getItem("subtracker_paper_theme") || "light";
       document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("themeTxt").textContent = t === "dark" ? "ALUMINUM" : "STEALTH";
+      document.getElementById("themeTxt").textContent = t === "dark" ? "和纸 · WASHI" : "墨纸 · SUMI";
     }
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("subtracker_hw_theme", next);
-      document.getElementById("themeTxt").textContent = next === "dark" ? "ALUMINUM" : "STEALTH";
+      localStorage.setItem("subtracker_paper_theme", next);
+      document.getElementById("themeTxt").textContent = next === "dark" ? "和纸 · WASHI" : "墨纸 · SUMI";
     }
 
     function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
     function updateAuthUI() {
       const ok = !!getPass();
-      document.getElementById("authTxt").textContent = ok ? "ARMED" : "LOCK";
-      document.getElementById("authLed").className = "led" + (ok ? " green" : "");
+      document.getElementById("authTxt").textContent = ok ? "已解锁" : "管理口令";
+      document.getElementById("authPip").className = "lock-pip" + (ok ? " open" : "");
     }
     function openAuthModal() {
       document.getElementById("authInput").value = getPass();
@@ -928,18 +970,22 @@
       else localStorage.removeItem("subtracker_pass");
       updateAuthUI();
       closeMask("authMask");
-      toast(v ? "KEY ARMED" : "KEY CLEARED");
+      toast(v ? "手账写入权限已解锁" : "已清除本地管理口令");
     }
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
+    function safeUrl(u) {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
+    }
     function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = "▸ " + msg;
+      el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2300);
+      el._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
     function openMask(id) { document.getElementById(id).classList.add("open"); }
     function closeMask(id) { document.getElementById(id).classList.remove("open"); }
@@ -947,7 +993,7 @@
 
     function openCreateModal() {
       document.getElementById("editId").value = "";
-      document.getElementById("modalTitle").textContent = "CALIBRATE // NEW ENTRY";
+      document.getElementById("modalTitle").textContent = "记入新条目";
       document.getElementById("subForm").reset();
       openMask("editMask");
       setTimeout(() => document.getElementById("fName").focus(), 30);
@@ -956,7 +1002,7 @@
       const it = allItems.find(x => x.id === id);
       if (!it) return;
       document.getElementById("editId").value = it.id;
-      document.getElementById("modalTitle").textContent = "EDIT // CH-" + String(it.id).padStart(2, "0");
+      document.getElementById("modalTitle").textContent = "修订条目 · No." + String(it.id).padStart(2, "0");
       document.getElementById("fName").value = it.name;
       document.getElementById("fCat").value = it.category || "cloud";
       document.getElementById("fCycle").value = it.cycle || "monthly";
@@ -971,7 +1017,7 @@
       const it = allItems.find(x => x.id === id);
       if (!it) return;
       pendingDelId = id;
-      document.getElementById("delDesc").textContent = `确认从 PostgreSQL 18 永久移除「${it.name}」？`;
+      document.getElementById("delDesc").textContent = `确认从 PostgreSQL 18 永久移除「${it.name}」吗？此操作无法撤销。`;
       openMask("delMask");
     }
     async function confirmDelete() {
@@ -984,11 +1030,11 @@
       });
       const data = await res.json();
       if (!res.ok) {
-        toast("ERR: " + (data.error || res.status));
+        toast("移除失败：" + (data.error || res.status));
         if (res.status === 401) openAuthModal();
         return;
       }
-      toast("ENTRY PURGED");
+      toast("已从手账中移除");
       loadAll();
     }
     async function submitForm(e) {
@@ -1011,53 +1057,59 @@
       });
       const data = await res.json();
       if (!res.ok) {
-        toast("ERR: " + (data.error || res.status));
+        toast("保存失败：" + (data.error || res.status));
         if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
         return;
       }
       closeMask("editMask");
-      toast(id ? "ENTRY UPDATED" : "WRITTEN TO PG18");
+      toast(id ? "条目已修订并同步" : "新条目已记入手账");
       loadAll();
     }
 
     function setCat(cat) {
       activeCat = cat;
-      document.querySelectorAll("#catBank .sel-key").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      document.querySelectorAll("#catTabs .tab").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
       renderList();
     }
 
-    function renderSegMeter(freeCnt, paidCnt) {
+    function renderRibbon(freeCnt, paidCnt) {
       const total = freeCnt + paidCnt;
-      const cells = 18;
-      const paidRatio = total ? paidCnt / total : 0;
-      const paidCells = Math.round(paidRatio * cells);
-      const freeCells = total ? (cells - paidCells) : 0;
-      let html = "";
-      for (let i = 0; i < cells; i++) {
-        let cls = "seg-cell";
-        if (i < freeCells) cls += " on-green";
-        else if (i < freeCells + paidCells) cls += " on-orange";
-        html += `<span class="${cls}"></span>`;
-      }
-      document.getElementById("segMeter").innerHTML = html;
-      const pct = total ? Math.round(paidRatio * 100) : 0;
-      document.getElementById("scaleLabel").textContent = `SIGNAL // FREE ${100 - pct}% · PAID ${pct}%`;
+      const paidPct = total ? Math.round((paidCnt / total) * 100) : 0;
+      const freePct = total ? (100 - paidPct) : 0;
+      document.getElementById("barFree").style.width = (total ? freePct : 100) + "%";
+      document.getElementById("barPaid").style.width = paidPct + "%";
+      document.getElementById("ratioTxt").textContent = `免费占比 ${freePct}% · 付费占比 ${paidPct}%`;
     }
 
-    function ledAndDue(it) {
+    function statusFor(it) {
       if (!it.next_due_date) {
-        return { led: "green", html: `<span class="due-main free mono">ALWAYS-ON</span><span class="due-date mono">NO EXPIRY</span>` };
+        return {
+          dot: "sage",
+          html: `<span class="due-badge free">长期有效</span><span class="due-date mono">无到期日</span>`
+        };
       }
       if (it.days_left < 0) {
-        return { led: "red", html: `<span class="due-main due mono">OVERDUE +${Math.abs(it.days_left)}D</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+        return {
+          dot: "vermilion",
+          html: `<span class="due-badge due">已逾期 ${Math.abs(it.days_left)} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
+        };
       }
       if (it.days_left === 0) {
-        return { led: "red", html: `<span class="due-main due mono">DUE TODAY</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+        return {
+          dot: "vermilion",
+          html: `<span class="due-badge due">今日到期</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
+        };
       }
       if (it.days_left <= 7) {
-        return { led: "amber", html: `<span class="due-main warn mono">T-${it.days_left}D</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+        return {
+          dot: "ochre",
+          html: `<span class="due-badge warn">余 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
+        };
       }
-      return { led: "green", html: `<span class="due-main mono">T-${it.days_left}D</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+      return {
+        dot: "sage",
+        html: `<span class="due-badge ok">余 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`
+      };
     }
 
     function renderList() {
@@ -1078,43 +1130,44 @@
 
       const wrap = document.getElementById("listWrap");
       if (!list.length) {
-        wrap.innerHTML = `<div class="empty mono">NO ACTIVE CHANNELS MATCH FILTER</div>`;
+        wrap.innerHTML = `<div class="empty">此分类下暂无手账条目</div>`;
         return;
       }
 
       wrap.innerHTML = list.map((it, i) => {
         const isFree = it.price === 0 || it.cycle === "free";
         const sym = CUR_SYM[it.currency] || (it.currency + " ");
-        const st = ledAndDue(it);
-        const nameEl = it.url
-          ? `<a class="ch-name" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>`
-          : `<span class="ch-name">${esc(it.name)}</span>`;
-        const pVal = isFree
-          ? `<div class="p-val free mono">$0.00</div>`
-          : `<div class="p-val mono">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
-        const pSub = isFree
-          ? `<div class="p-sub mono">FREE TIER</div>`
-          : `<div class="p-sub mono">/${esc(CYCLE_TAG[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · ~$${it.monthly_usd.toFixed(2)}/MO` : ""}</div>`;
+        const st = statusFor(it);
+        const href = safeUrl(it.url);
+        const nameEl = href
+          ? `<a class="entry-title" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)} ↗</a>`
+          : `<span class="entry-title">${esc(it.name)}</span>`;
+        const costMain = isFree
+          ? `<div class="cost-main free">免费</div>`
+          : `<div class="cost-main">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
+        const costSub = isFree
+          ? `<div class="cost-sub mono">FREE TIER</div>`
+          : `<div class="cost-sub mono">${esc(CYCLE_LBL[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · 约 $${it.monthly_usd.toFixed(2)}/月` : ""}</div>`;
 
-        return `<div class="ch-row">
-          <div class="ch-idx mono">
-            <span class="led ${st.led}"></span>
+        return `<article class="entry">
+          <div class="col-no mono">
+            <span class="ink-dot ${st.dot}"></span>
             <span>${String(i + 1).padStart(2, "0")}</span>
           </div>
-          <div class="ch-main">
-            <div class="ch-top">
+          <div class="col-main">
+            <div class="entry-top">
               ${nameEl}
-              <span class="ch-cat mono">${esc(CAT_TAG[it.category] || "OTHER")}</span>
+              <span class="paper-tag">${esc(CAT_LBL[it.category] || "其他")}</span>
             </div>
-            ${it.note ? `<div class="ch-note">${esc(it.note)}</div>` : ""}
+            ${it.note ? `<div class="entry-note">${esc(it.note)}</div>` : ""}
           </div>
-          <div class="ch-due">${st.html}</div>
-          <div class="ch-price">${pVal}${pSub}</div>
-          <div class="ch-ops">
-            <button class="mini-key" onclick="openEditModal(${it.id})">EDIT</button>
-            <button class="mini-key del" onclick="askDelete(${it.id})">DEL</button>
+          <div class="col-due">${st.html}</div>
+          <div class="col-cost">${costMain}${costSub}</div>
+          <div class="col-ops">
+            <button class="text-op" onclick="openEditModal(${it.id})">编辑</button>
+            <button class="text-op del" onclick="askDelete(${it.id})">移除</button>
           </div>
-        </div>`;
+        </article>`;
       }).join("");
     }
 
@@ -1124,31 +1177,31 @@
         if (hRes.ok) {
           const h = await hRes.json();
           const ver = (h.postgres_version || "18").split(" ")[0];
-          document.getElementById("dbMeta").textContent = "SYS // PG-" + ver + " LINKED";
+          document.getElementById("dbMeta").textContent = "PG-" + ver + " 在线";
         }
         const data = await lRes.json();
         allItems = data.items || [];
         const s = data.summary || {};
         document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
-        document.getElementById("mCny").textContent = "EST ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / MO";
+        document.getElementById("mCny").textContent = "约合 ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / 月";
         document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
         document.getElementById("totalCnt").textContent = String(s.count || 0).padStart(2, "0");
-        document.getElementById("splitCnt").textContent = `FREE ${s.free_count || 0} · PAID ${s.paid_count || 0}`;
-        renderSegMeter(s.free_count || 0, s.paid_count || 0);
+        document.getElementById("splitCnt").textContent = `免费 ${s.free_count || 0} 项 · 付费 ${s.paid_count || 0} 项`;
+        renderRibbon(s.free_count || 0, s.paid_count || 0);
 
         const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
         if (withDue.length) {
           const f = withDue[0];
           document.getElementById("nextName").textContent = f.name;
-          const lbl = f.days_left < 0 ? `OVERDUE +${Math.abs(f.days_left)}D` : (f.days_left === 0 ? "DUE TODAY" : `T-${f.days_left}D`);
-          document.getElementById("nextSub").textContent = `${f.next_due_date} // ${lbl}`;
+          const lbl = f.days_left < 0 ? `已逾期 ${Math.abs(f.days_left)} 天` : (f.days_left === 0 ? "今日到期" : `余 ${f.days_left} 天`);
+          document.getElementById("nextSub").textContent = `${f.next_due_date} · ${lbl}`;
         } else {
-          document.getElementById("nextName").textContent = "STANDBY";
-          document.getElementById("nextSub").textContent = "NO PENDING RENEWAL";
+          document.getElementById("nextName").textContent = "暂无待续费";
+          document.getElementById("nextSub").textContent = "当前均为长期或未设期限";
         }
         renderList();
       } catch (err) {
-        toast("SYNC ERROR");
+        toast("数据同步失败，请稍后重试");
       }
     }
 
@@ -1166,6 +1219,7 @@
       }
     });
 
+    renderDate();
     initTheme();
     updateAuthUI();
     loadAll();
