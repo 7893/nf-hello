@@ -4,7 +4,7 @@
 !.env.example
 
 # Build artifacts
-subledger
+/subledger
 *.exe
 *.out
 coverage.out

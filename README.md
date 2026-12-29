@@ -1,43 +1,59 @@
-# SubLedger
+# SubLedger v2.0.0
 
-A lightweight, single-binary **Go 1.27 + PostgreSQL 18** personal subscription & prepaid cloud balance ledger — featuring **11 built-in switchable UI themes** with a zero-conflict Shadow DOM theme switcher, normalized recurring-cost analytics, non-fiat compute-unit tracking (e.g. `CU`), and built-in 4-layer anti-crawler / AI bot protection.
+A lightweight, single-binary **Go 1.27 + PostgreSQL 18** personal subscription & prepaid cloud balance ledger — featuring a modular Go backend, **11 built-in switchable pure-CSS skins** (`01` ~ `11`), normalized recurring-cost analytics, non-fiat compute-unit tracking (e.g. `CU`), and built-in 4-layer anti-crawler / AI bot protection.
 
 ---
 
 ## Highlights
 
-- **Ultra-lightweight Go 1.27 single binary**: Compiles with `//go:embed themes/*.html` into a ~15 MB Alpine container running comfortably on ~15 MiB RAM (ideal for 256 MiB micro containers or self-hosted VPS).
+- **Modular Go 1.27 single binary**: Cleanly structured under `cmd/subledger`, `internal/{model,store,api,middleware}`, and `web/` (`//go:embed index.html base.css app.js themes/skins.css`), compiling into a ~15 MB Alpine container running comfortably on low-memory instances.
 - **Zero external frontend dependencies**: Pure HTML/CSS/JS with native system typography — zero CDN font leaks and instant page loads anywhere.
 - **Normalized Subscription Ledger (`subscriptions`)**:
-  - Tracks `category`, `region`, `plan_tier`, `status` (`auto_renew` / `expiring` / `inactive`), `billing_day` (auto-rolls forward monthly due dates), `start_date`, `next_due_date`, `payment_method`, `bundle_group` (avoids double-counting bundled memberships), `url`, and `note`.
+  - Tracks `category`, `region`, `plan_tier`, `status` (`auto_renew` / `expiring` / `inactive`), `billing_day` (auto-rolls forward monthly due dates in CST UTC+8), `start_date`, `next_due_date`, `payment_method`, `bundle_group`, `url`, and `note`.
   - Automatically separates active recurring monthly burn from cancelled/archived subscriptions.
 - **Prepaid Balance & Resource Tracker (`account_balances`)**:
-  - Tracks fiat prepaid wallets (`USD`, `CNY`, `EUR`, `JPY`, `HKD`, `GBP`) alongside non-fiat compute resources (`CU`) without mixing compute units into cash totals.
+  - Tracks fiat prepaid wallets (`USD`, `CNY`, `EUR`, `JPY`, `HKD`, `GBP`) alongside non-fiat compute resources (`CU`) while strictly excluding non-fiat units from `balance_usd` and `total_usd`.
   - **Zero third-party keys on the web server**: Designed so a local trusted sync script probes read-only provider APIs locally and pushes only sanitized numeric snapshots into PostgreSQL.
-- **11 Built-in Switchable Themes (`01` ~ `11`)**:
-  - Switch instantly via the floating bottom-left **Shadow DOM** theme dock, `/?style=01`..`11`, or keyboard shortcuts `[` / `]` (persisted via `subledger_style` cookie).
+- **11 Built-in Switchable Skins (`01` ~ `11`)**:
+  - Instant skin & light/dark mode switching powered by `/api/styles` and `/assets/skins.css`, with `/?style=01`..`11` and `subledger_style` cookie persistence.
 - **4-Layer Search Engine & AI Bot Blocking**:
   - Global `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
-  - Middleware returning `403 Forbidden` to 45+ search engine and AI crawler user agents.
-  - Explicit `/robots.txt` disallow rules + HTML `<meta>` noindex/TDM reservation tags across all themes.
+  - Middleware returning `403 Forbidden` to 45+ search engine and AI crawler user agents (while keeping `/robots.txt` and `/health` accessible).
+  - Explicit `/robots.txt` disallow rules + HTML `<meta>` noindex/TDM reservation tags.
 
 ---
 
-## Built-in Themes (`01` ~ `11`)
+## Project Layout
 
-| ID | Theme | Scope |
+```text
+cmd/subledger/main.go        # Entrypoint & graceful HTTP shutdown
+internal/
+  model/types.go             # Domain models, FlexInt/FlexFloat, FX & CST date math, 11-skin catalog
+  store/                     # PostgreSQL pool, idempotent schema migrations, CRUD queries
+  api/                       # REST API router, handlers, embedded static asset serving
+  middleware/antibot.go      # 4-layer anti-crawler & AI bot blocking middleware
+web/
+  embed.go                   # //go:embed index.html base.css app.js themes/skins.css
+  index.html, base.css, app.js, themes/skins.css
+```
+
+---
+
+## Built-in Skins (`01` ~ `11`)
+
+| ID | Skin | Default Mode |
 |---|---|---|
-| `01` | **Swiss Flat Minimalist (Default)** | Full (Subscriptions + Balances & CU) |
-| `02` | Airy Borderless Minimalist | Full (Subscriptions + Balances & CU) |
-| `03` | Apple Soft Bento Editorial | Full (Subscriptions + Balances & CU) |
-| `04` | Industrial Hardware (`OP-05`) | Full (Subscriptions + Balances & CU) |
-| `05` | Japanese Warm Paper Editorial (`Washi / Sumi`) | Full (Subscriptions + Balances & CU) |
-| `06` | Hardcore Terminal Telemetry (`CRT-Green / VT-Amber`) | Full (Subscriptions + Balances & CU) |
-| `07` | Neo-Brutalism Poster (`Pop-Day / Zine-Night`) | Full (Subscriptions + Balances & CU) |
-| `08` | Apple Liquid Glass (`Daylight / Midnight Aurora`) | Full (Subscriptions + Balances & CU) |
-| `09` | Linear Deep-Space Obsidian | Full (Subscriptions + Balances & CU) |
-| `10` | Retro 90s Desktop OS (`Win95 / Mac OS 9`) | Full (Subscriptions + Balances & CU) |
-| `11` | Modern Fintech Console (`Stripe / Mercury`) | Full (Subscriptions + Balances & CU) |
+| `01` | 瑞士扁平极简 (Default) | `light` |
+| `02` | 无框留白极简 | `light` |
+| `03` | Apple Bento 卡片 | `light` |
+| `04` | 工业硬件 OP-05 | `light` |
+| `05` | 日系暖纸手账 | `light` |
+| `06` | 硬核终端 TUI | `dark` |
+| `07` | 新粗野主义 | `light` |
+| `08` | 苹果毛玻璃流光 | `light` |
+| `09` | Linear 深空极客 | `dark` |
+| `10` | 复古 90s 桌面 | `light` |
+| `11` | Stripe 现代金融 | `light` |
 
 ---
 
@@ -50,24 +66,13 @@ docker compose up --build
 # Open http://localhost:8080
 ```
 
-### 2. Run Prebuilt Container Image (GHCR)
-
-```bash
-docker run -d --name subledger \
-  -p 8080:8080 \
-  -e PORT=8080 \
-  -e DATABASE_URL="postgres://user:pass@host:5432/subledger?sslmode=require" \
-  -e ADMIN_PASS="change-me-in-production" \
-  ghcr.io/7893/subledger:latest
-```
-
-### 3. Local Development (`Go 1.27+`)
+### 2. Local Development (`Go 1.27+`)
 
 ```bash
 cp .env.example .env
 # Edit DATABASE_URL in .env
 set -a && source .env && set +a
-go run .
+go run ./cmd/subledger
 ```
 
 ---
@@ -82,23 +87,17 @@ go run .
 
 ---
 
-## REST API
+## REST API & Routes
 
+- `GET /` — Embedded SPA shell (supports `/?style=01`..`11` cookie setter)
+- `GET /assets/base.css` · `GET /assets/app.js` · `GET /assets/skins.css` — Embedded frontend assets
 - `GET /health` — PostgreSQL connectivity & server version check
-- `GET /api/styles` — Built-in 11-theme catalog & active cookie state
+- `GET /api/styles` — Built-in 11-skin catalog & active cookie state
 - `GET /api/subscriptions` — Normalized subscriptions + recurring/annualized financial summary
-- `POST /api/subscriptions` · `PUT /api/subscriptions/{id}` · `DELETE /api/subscriptions/{id}`
-- `GET /api/balances` — Prepaid wallets + compute resources + fiat USD/CNY summary
-- `POST /api/balances` · `PUT /api/balances/{id}` · `DELETE /api/balances/{id}`
+- `POST /api/subscriptions` · `GET /api/subscriptions/{id}` · `PUT /api/subscriptions/{id}` · `DELETE /api/subscriptions/{id}`
+- `GET /api/balances` — Prepaid wallets + compute resources + fiat-only USD/CNY summary
+- `POST /api/balances` · `GET /api/balances/{id}` · `PUT /api/balances/{id}` · `DELETE /api/balances/{id}`
 - `GET /robots.txt` — Search engine & AI crawler disallow rules
-
----
-
-## Security & Privacy Notes
-
-- Never commit `.env`, database credentials, or personal billing spreadsheets.
-- For prepaid balance polling, keep third-party provider API keys strictly on a trusted local machine and write only numeric snapshots to `account_balances`.
-- When deploying on a public URL with real personal data, set a strong `ADMIN_PASS` (or place the instance behind your preferred reverse-proxy authentication).
 
 ---
 

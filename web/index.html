@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="01" data-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="CCBot" content="noindex, nofollow" />
+  <meta name="tdm-reservation" content="1" />
+  <title>SubLedger</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23111111'/%3E%3Crect x='6' y='7' width='16' height='3.5' rx='1' fill='%23ffffff'/%3E%3Crect x='6' y='12.5' width='11' height='3.5' rx='1' fill='%23ffffff' opacity='0.78'/%3E%3Crect x='6' y='18' width='16' height='3.5' rx='1' fill='%23ffffff' opacity='0.45'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var VALID = { "01":1,"02":1,"03":1,"04":1,"05":1,"06":1,"07":1,"08":1,"09":1,"10":1,"11":1 };
+      var DARK_DEFAULT = { "06":1,"09":1 };
+      function norm(v) {
+        var s = String(v || "").trim();
+        if (/^[1-9]$/.test(s)) s = "0" + s;
+        return VALID[s] ? s : "";
+      }
+      var params = new URLSearchParams(location.search);
+      var qSkin = norm(params.get("style"));
+      var lsSkin = "";
+      var lsMode = "";
+      try {
+        lsSkin = norm(localStorage.getItem("subledger_skin"));
+        lsMode = localStorage.getItem("subledger_mode") || "";
+      } catch (e) {}
+      var ckMatch = document.cookie.match(/(?:^|;\s*)subledger_style=([^;]+)/);
+      var ckSkin = ckMatch ? norm(decodeURIComponent(ckMatch[1])) : "";
+      var skin = qSkin || lsSkin || ckSkin || "01";
+      var mode = (qSkin && qSkin !== lsSkin)
+        ? (DARK_DEFAULT[skin] ? "dark" : "light")
+        : ((lsMode === "light" || lsMode === "dark") ? lsMode : (DARK_DEFAULT[skin] ? "dark" : "light"));
+      document.documentElement.dataset.skin = skin;
+      document.documentElement.dataset.mode = mode;
+      if (qSkin) {
+        try {
+          localStorage.setItem("subledger_skin", skin);
+          localStorage.setItem("subledger_mode", mode);
+        } catch (e) {}
+        document.cookie = "subledger_style=" + encodeURIComponent(skin) + "; path=/; max-age=31536000; SameSite=Lax";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/base.css" />
+  <link rel="stylesheet" href="/assets/skins.css" />
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <button type="button" class="brand" id="brandHomeBtn" title="返回总览 (1)">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <rect class="bm-bg" x="1" y="1" width="24" height="24" rx="5.5" />
+            <rect class="bm-bar-1" x="6" y="6.5" width="14" height="3" rx="1" />
+            <rect class="bm-bar-2" x="6" y="11.5" width="9.5" height="3" rx="1" />
+            <rect class="bm-bar-3" x="6" y="16.5" width="14" height="3" rx="1" />
+          </svg>
+          <span class="brand-name">SubLedger</span>
+          <span class="pg-dot" id="pgDot" title="正在检测数据库状态…" aria-label="数据库健康状态"></span>
+        </button>
+
+        <nav class="main-nav" role="tablist" aria-label="主导航">
+          <button type="button" class="nav-tab active" data-page="overview" role="tab" aria-selected="true">
+            <span>总览</span>
+          </button>
+          <button type="button" class="nav-tab" data-page="subs" role="tab" aria-selected="false">
+            <span>订阅</span>
+            <span class="nav-cnt" id="navSubCnt">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-page="wallets" role="tab" aria-selected="false">
+            <span>钱包</span>
+            <span class="nav-cnt" id="navWalCnt">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="top-actions">
+        <div class="skin-wrap" id="skinWrap">
+          <button type="button" class="skin-btn" id="skinBtn" aria-haspopup="menu" aria-expanded="false" title="切换界面皮肤 ([ / ])">
+            <span class="skin-dot" id="skinDot" aria-hidden="true"></span>
+            <span class="skin-lbl" id="skinLbl">01 瑞士扁平</span>
+            <span class="skin-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="skin-menu" id="skinMenu" role="menu" aria-label="选择界面皮肤">
+            <div class="skin-menu-head">
+              <span>界面皮肤 (11)</span>
+              <span class="kbd-group"><kbd>[</kbd> <kbd>]</kbd></span>
+            </div>
+            <div class="skin-list" id="skinList"></div>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn" id="modeBtn" title="切换浅色 / 深色 (T)" aria-label="切换浅色或深色模式">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-ghost auth-btn" id="authBtn" style="display:none" title="管理口令">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="authTxt">口令</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="primaryAddBtn" title="新增记录 (N)">+ 新增订阅</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Page 1: Overview -->
+    <section class="page active" id="page-overview" aria-label="总览看板">
+      <div class="kpi-grid">
+        <article class="kpi-card" data-kpi="auto">
+          <div class="kpi-head">
+            <span class="kpi-label">自动续费 / 月</span>
+          </div>
+          <div class="kpi-value mono" id="kpiAutoUsd">$0.00</div>
+          <div class="kpi-sub" id="kpiAutoSub">≈ ¥0.00/月 · 0 项自动扣费</div>
+        </article>
+
+        <article class="kpi-card" data-kpi="active">
+          <div class="kpi-head">
+            <span class="kpi-label">有效订阅月均</span>
+          </div>
+          <div class="kpi-value mono" id="kpiActiveUsd">$0.00</div>
+          <div class="kpi-sub" id="kpiActiveSub">年化 $0 · 0 项生效</div>
+        </article>
+
+        <article class="kpi-card is-clickable" id="kpiBalCard" data-kpi="balance" role="button" tabindex="0">
+          <div class="kpi-head">
+            <span class="kpi-label">现金余额总计</span>
+            <span class="kpi-arrow" aria-hidden="true">›</span>
+          </div>
+          <div class="kpi-value mono" id="kpiBalUsd">$0.00</div>
+          <div class="kpi-sub" id="kpiBalSub">≈ ¥0.00 · 0 个有余额账户</div>
+        </article>
+
+        <article class="kpi-card is-cu is-clickable" id="kpiCuCard" data-kpi="cu" role="button" tabindex="0">
+          <div class="kpi-head">
+            <span class="kpi-label" id="kpiCuLabel">算力资源 (CU)</span>
+            <span class="kpi-arrow" aria-hidden="true">›</span>
+          </div>
+          <div class="kpi-value mono" id="kpiCuVal">—</div>
+          <div class="kpi-sub" id="kpiCuSub">加载中…</div>
+        </article>
+      </div>
+
+      <div class="overview-grid">
+        <section class="panel" id="ovTimelinePanel">
+          <div class="panel-head">
+            <h2 class="panel-title">近期续费时间线</h2>
+            <button type="button" class="link-btn" data-goto="subs">全部订阅 →</button>
+          </div>
+          <div class="timeline-list" id="ovTimelineList">
+            <div class="empty-state compact">正在加载订阅数据…</div>
+          </div>
+        </section>
+
+        <section class="panel" id="ovWalletsPanel">
+          <div class="panel-head">
+            <h2 class="panel-title">有余额账户与算力</h2>
+            <button type="button" class="link-btn" data-goto="wallets">全部钱包 →</button>
+          </div>
+          <div class="wallet-mini-list" id="ovWalletList">
+            <div class="empty-state compact">正在加载账户数据…</div>
+          </div>
+          <div class="panel-foot">
+            <span class="sync-note" id="ovLastSync">上次同步：—</span>
+            <button type="button" class="link-btn subtle" id="ovRefreshBtn">刷新</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Page 2: Subscriptions -->
+    <section class="page" id="page-subs" aria-label="周期订阅">
+      <div class="filter-bar">
+        <div class="status-tabs" id="subStatusTabs" role="tablist" aria-label="订阅状态筛选">
+          <button type="button" class="seg-btn active" data-sub-status="active" role="tab" aria-selected="true">生效中</button>
+          <button type="button" class="seg-btn" data-sub-status="auto_renew" role="tab" aria-selected="false">自动续费</button>
+          <button type="button" class="seg-btn" data-sub-status="expiring" role="tab" aria-selected="false">有效期内</button>
+          <button type="button" class="seg-btn" data-sub-status="inactive" role="tab" aria-selected="false">已停订</button>
+          <button type="button" class="seg-btn" data-sub-status="all" role="tab" aria-selected="false">全部</button>
+        </div>
+
+        <div class="filter-controls">
+          <select class="select" id="subCatFilter" aria-label="按分类筛选">
+            <option value="all">全部分类</option>
+            <option value="ai">AI</option>
+            <option value="cloud_vps">云 / VPS</option>
+            <option value="domain">域名</option>
+            <option value="media">影音</option>
+            <option value="member">会员</option>
+            <option value="other">其他</option>
+          </select>
+
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="input search-input" id="subSearch" placeholder="搜索服务、付款方式…" autocomplete="off" />
+          </div>
+
+          <select class="select" id="subSort" aria-label="排序方式">
+            <option value="due">按到期日</option>
+            <option value="price_desc">按月费</option>
+            <option value="newest">按最新</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel flush">
+        <div class="ledger-table" id="subLedgerTable">
+          <div class="ledger-head" aria-hidden="true">
+            <div>服务与说明</div>
+            <div>付款与状态</div>
+            <div>下次续费</div>
+            <div class="align-right">费用</div>
+            <div></div>
+          </div>
+          <div class="ledger-body" id="subLedgerBody">
+            <div class="empty-state">正在加载订阅列表…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Wallets & Compute -->
+    <section class="page" id="page-wallets" aria-label="钱包与算力">
+      <div class="filter-bar">
+        <div class="status-tabs" id="balCatTabs" role="tablist" aria-label="钱包分类筛选">
+          <button type="button" class="seg-btn active" data-bal-cat="all" role="tab" aria-selected="true">全部</button>
+          <button type="button" class="seg-btn" data-bal-cat="ai" role="tab" aria-selected="false">AI</button>
+          <button type="button" class="seg-btn" data-bal-cat="gpu" role="tab" aria-selected="false">GPU / 算力</button>
+          <button type="button" class="seg-btn" data-bal-cat="cloud" role="tab" aria-selected="false">云平台</button>
+          <button type="button" class="seg-btn" data-bal-cat="other" role="tab" aria-selected="false">其他</button>
+        </div>
+
+        <div class="filter-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="input search-input" id="balSearch" placeholder="搜索平台、说明…" autocomplete="off" />
+          </div>
+          <button type="button" class="btn btn-ghost" id="balRefreshBtn">刷新</button>
+        </div>
+      </div>
+
+      <section class="wallet-section" id="fundedSection">
+        <div class="section-head">
+          <h2 class="section-title">有余额账户与算力资源 <span class="section-cnt" id="fundedCount">0</span></h2>
+          <span class="sync-note" id="balLastSync">上次同步：—</span>
+        </div>
+        <div class="wallet-grid" id="fundedGrid"></div>
+      </section>
+
+      <section class="collapse-box" id="zeroCollapseBox" style="display:none">
+        <button type="button" class="collapse-head" id="zeroCollapseBtn" aria-expanded="false">
+          <span class="collapse-title">零余额与待登记平台 <span class="section-cnt" id="zeroCount">0</span></span>
+          <span class="collapse-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="collapse-body" id="zeroList"></div>
+      </section>
+
+      <footer class="privacy-note">
+        密钥仅留存本地受信任主机只读探测，线上服务不存储任何第三方凭据
+      </footer>
+    </section>
+  </main>
+
+  <!-- Subscription Slide-Over Drawer -->
+  <div class="drawer-mask" id="subDrawerMask" aria-hidden="true">
+    <aside class="drawer" id="subDrawer" role="dialog" aria-modal="true" aria-labelledby="subDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title" id="subDrawerTitle">新增订阅</h3>
+          <div class="drawer-sub mono" id="subDrawerSub"></div>
+        </div>
+        <button type="button" class="icon-btn drawer-close" data-close-drawer aria-label="关闭抽屉" title="关闭 (ESC)">✕</button>
+      </div>
+
+      <form class="drawer-body" id="subForm">
+        <input type="hidden" id="sEditId" />
+
+        <div class="form-section">
+          <div class="form-section-title">基础信息</div>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="sName">服务名称 <span class="req">*</span></label>
+              <input class="input" id="sName" required maxlength="120" placeholder="例如 Cloud Compute / AI Pro" />
+            </div>
+
+            <div class="field">
+              <label for="sCat">分类</label>
+              <select class="select" id="sCat">
+                <option value="ai">AI</option>
+                <option value="cloud">云平台</option>
+                <option value="vps">VPS</option>
+                <option value="domain">域名</option>
+                <option value="media">影音</option>
+                <option value="member">会员</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sStatus">状态</label>
+              <select class="select" id="sStatus">
+                <option value="auto_renew">自动续费</option>
+                <option value="expiring">有效期内（不续费）</option>
+                <option value="inactive">已停订</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sRegion">区域 / 节点</label>
+              <input class="input" id="sRegion" placeholder="例如 新加坡 / 美区 / 日本" />
+            </div>
+
+            <div class="field">
+              <label for="sTier">套餐规格</label>
+              <input class="input" id="sTier" placeholder="例如 Pro / Standard / 2C4G" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">周期与费用</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sPrice">金额</label>
+              <input class="input mono" id="sPrice" type="number" step="0.01" min="0" value="0" />
+            </div>
+
+            <div class="field">
+              <label for="sCur">币种</label>
+              <select class="select mono" id="sCur">
+                <option value="USD">USD ($)</option>
+                <option value="CNY">CNY (¥)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="HKD">HKD (HK$)</option>
+                <option value="JPY">JPY (¥)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sCycle">计费周期</label>
+              <select class="select" id="sCycle">
+                <option value="monthly">按月</option>
+                <option value="yearly">按年</option>
+                <option value="quarterly">按季</option>
+                <option value="one_time">买断</option>
+                <option value="free">免费</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sBday">每月扣费日</label>
+              <input class="input mono" id="sBday" type="number" min="1" max="31" placeholder="1 ~ 31（可选）" />
+            </div>
+
+            <div class="field">
+              <label for="sStart">开始日期</label>
+              <input class="input mono" id="sStart" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="sDue">下次续费 / 到期日</label>
+              <input class="input mono" id="sDue" type="date" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">付款与备忘</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sPay">付款方式</label>
+              <input class="input" id="sPay" placeholder="例如 信用卡 / PayPal / 支付宝" />
+            </div>
+
+            <div class="field">
+              <label for="sBundle">所属合购 / 打包组</label>
+              <input class="input" id="sBundle" placeholder="例如 联合会员 / 家庭组" />
+            </div>
+
+            <div class="field span-2">
+              <label for="sUrl">管理网址</label>
+              <input class="input mono" id="sUrl" type="url" placeholder="https://example.com/billing" />
+            </div>
+
+            <div class="field span-2">
+              <label for="sNote">备注</label>
+              <textarea class="textarea" id="sNote" rows="2" placeholder="账号归属、续费提醒等可选信息"></textarea>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="drawer-foot">
+        <div class="drawer-foot-left">
+          <button type="button" class="btn btn-danger-ghost" id="subDelBtn" style="display:none">删除</button>
+        </div>
+        <div class="drawer-foot-right">
+          <button type="button" class="btn btn-ghost" data-close-drawer>取消</button>
+          <button type="submit" class="btn btn-primary" form="subForm" id="subSaveBtn">保存</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Balance Slide-Over Drawer -->
+  <div class="drawer-mask" id="balDrawerMask" aria-hidden="true">
+    <aside class="drawer" id="balDrawer" role="dialog" aria-modal="true" aria-labelledby="balDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title" id="balDrawerTitle">新增钱包</h3>
+          <div class="drawer-sub mono" id="balDrawerSub"></div>
+        </div>
+        <button type="button" class="icon-btn drawer-close" data-close-drawer aria-label="关闭抽屉" title="关闭 (ESC)">✕</button>
+      </div>
+
+      <form class="drawer-body" id="balForm">
+        <input type="hidden" id="bEditId" />
+
+        <div class="form-section">
+          <div class="form-section-title">平台信息</div>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="bName">平台显示名称 <span class="req">*</span></label>
+              <input class="input" id="bName" required maxlength="120" placeholder="例如 DeepSeek / OpenRouter / Colab" />
+            </div>
+
+            <div class="field">
+              <label for="bProv">唯一标识 (provider)</label>
+              <input class="input mono" id="bProv" maxlength="80" placeholder="留空自动生成" />
+            </div>
+
+            <div class="field">
+              <label for="bCat">分类</label>
+              <select class="select" id="bCat">
+                <option value="ai">AI</option>
+                <option value="gpu">GPU / 算力</option>
+                <option value="cloud">云平台</option>
+                <option value="vps">VPS</option>
+                <option value="domain">域名</option>
+                <option value="media">影音</option>
+                <option value="member">会员</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">余额与来源</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bAmt">当前余额</label>
+              <input class="input mono" id="bAmt" type="number" step="any" placeholder="留空表示待填写" />
+            </div>
+
+            <div class="field">
+              <label for="bCur">币种 / 单位</label>
+              <select class="select mono" id="bCur">
+                <option value="USD">USD ($)</option>
+                <option value="CNY">CNY (¥)</option>
+                <option value="CU">CU (Colab 算力单元)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="HKD">HKD (HK$)</option>
+                <option value="JPY">JPY (¥)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bSrc">数据来源</label>
+              <select class="select" id="bSrc">
+                <option value="manual">手动维护</option>
+                <option value="api">API 实时同步</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bUrl">控制台网址</label>
+              <input class="input mono" id="bUrl" type="url" placeholder="https://example.com/console" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">补充说明</div>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="bDetail">说明 / 赠金明细</label>
+              <textarea class="textarea" id="bDetail" rows="2" placeholder="可选：赠金、待扣费或账户备注"></textarea>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="drawer-foot">
+        <div class="drawer-foot-left">
+          <button type="button" class="btn btn-danger-ghost" id="balDelBtn" style="display:none">删除</button>
+        </div>
+        <div class="drawer-foot-right">
+          <button type="button" class="btn btn-ghost" data-close-drawer>取消</button>
+          <button type="submit" class="btn btn-primary" form="balForm" id="balSaveBtn">保存</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Auth Modal (only shown when auth_required === true or 401) -->
+  <div class="modal-mask" id="authMask" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="authTitle">管理口令</h3>
+        <button type="button" class="icon-btn" id="authCloseBtn" aria-label="关闭">✕</button>
+      </div>
+      <form id="authForm">
+        <div class="modal-body">
+          <div class="field">
+            <label for="authInput">ADMIN_PASS（仅保存在当前浏览器本地）</label>
+            <input class="input mono" id="authInput" type="password" autocomplete="current-password" placeholder="输入口令；留空则清除" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="authCancelBtn">取消</button>
+          <button type="submit" class="btn btn-primary">确认</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
