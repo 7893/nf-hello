@@ -27,17 +27,17 @@ A lightweight, single-binary **Go 1.27 + PostgreSQL 18** personal subscription &
 
 | ID | Theme | Scope |
 |---|---|---|
-| `01` | **Swiss Flat Minimalist 2.0 (Default)** | Subscriptions + Balances & CU |
-| `02` | Swiss Flat Minimalist (Classic Light) | Subscriptions |
-| `03` | Apple / Linear Bento Editorial | Subscriptions |
-| `04` | Industrial Hardware (`OP-05`) | Subscriptions |
-| `05` | Japanese Warm Paper Editorial (`Washi / Sumi`) | Subscriptions |
-| `06` | Hardcore Terminal Telemetry (`CRT-Green / VT-Amber`) | Subscriptions |
-| `07` | Neo-Brutalism Poster | Subscriptions |
-| `08` | Apple Liquid Glass (`Daylight / Midnight Aurora`) | Subscriptions + Balances & CU |
-| `09` | Linear Deep-Space Obsidian | Subscriptions + Balances & CU |
-| `10` | Retro 90s Desktop OS (`Win95 / Mac OS 9`) | Subscriptions + Balances & CU |
-| `11` | Modern Fintech Console (`Stripe / Mercury`) | Subscriptions + Balances & CU |
+| `01` | **Swiss Flat Minimalist (Default)** | Full (Subscriptions + Balances & CU) |
+| `02` | Airy Borderless Minimalist | Full (Subscriptions + Balances & CU) |
+| `03` | Apple Soft Bento Editorial | Full (Subscriptions + Balances & CU) |
+| `04` | Industrial Hardware (`OP-05`) | Full (Subscriptions + Balances & CU) |
+| `05` | Japanese Warm Paper Editorial (`Washi / Sumi`) | Full (Subscriptions + Balances & CU) |
+| `06` | Hardcore Terminal Telemetry (`CRT-Green / VT-Amber`) | Full (Subscriptions + Balances & CU) |
+| `07` | Neo-Brutalism Poster (`Pop-Day / Zine-Night`) | Full (Subscriptions + Balances & CU) |
+| `08` | Apple Liquid Glass (`Daylight / Midnight Aurora`) | Full (Subscriptions + Balances & CU) |
+| `09` | Linear Deep-Space Obsidian | Full (Subscriptions + Balances & CU) |
+| `10` | Retro 90s Desktop OS (`Win95 / Mac OS 9`) | Full (Subscriptions + Balances & CU) |
+| `11` | Modern Fintech Console (`Stripe / Mercury`) | Full (Subscriptions + Balances & CU) |
 
 ---
 

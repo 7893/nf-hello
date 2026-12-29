@@ -2202,19 +2202,19 @@
       document.getElementById("startLbl").textContent = isMac ? "Finder" : "Start";
     }
     function initTheme() {
-      const saved = localStorage.getItem("subtracker_retro_theme");
+      const saved = localStorage.getItem("subledger_retro_theme");
       const t = saved === "mac9" ? "mac9" : "win95";
       applyThemeUI(t);
     }
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "win95";
       const next = cur === "mac9" ? "win95" : "mac9";
-      localStorage.setItem("subtracker_retro_theme", next);
+      localStorage.setItem("subledger_retro_theme", next);
       applyThemeUI(next);
       toast(next === "mac9" ? "已切换至 Mac OS 9 Platinum" : "已切换至 Windows 95 Classic");
     }
 
-    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
+    function getPass() { return localStorage.getItem("subledger_pass") || ""; }
     function updateAuthUI() {
       const req = !!(subSummary.auth_required || balSummary.auth_required);
       const btn = document.getElementById("authBtn");
@@ -2231,8 +2231,8 @@
     function saveAuth(e) {
       e.preventDefault();
       const v = document.getElementById("authInput").value.trim();
-      if (v) localStorage.setItem("subtracker_pass", v);
-      else localStorage.removeItem("subtracker_pass");
+      if (v) localStorage.setItem("subledger_pass", v);
+      else localStorage.removeItem("subledger_pass");
       updateAuthUI();
       closeMask("authMask");
       toast(v ? "管理口令已保存" : "已清除本地口令");

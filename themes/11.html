@@ -1854,17 +1854,17 @@
       document.getElementById("themeIcon").innerHTML = isDark ? ICON_SUN : ICON_MOON;
     }
     function initTheme() {
-      const t = localStorage.getItem("subtracker_stripe_theme") || "light";
+      const t = localStorage.getItem("subledger_stripe_theme") || "light";
       applyThemeUI(t === "dark" ? "dark" : "light");
     }
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       const next = cur === "dark" ? "light" : "dark";
-      localStorage.setItem("subtracker_stripe_theme", next);
+      localStorage.setItem("subledger_stripe_theme", next);
       applyThemeUI(next);
     }
 
-    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
+    function getPass() { return localStorage.getItem("subledger_pass") || ""; }
     function updateAuthUI() {
       const req = !!(subSummary.auth_required || balSummary.auth_required);
       const btn = document.getElementById("authBtn");
@@ -1879,8 +1879,8 @@
     function saveAuth(e) {
       e.preventDefault();
       const v = document.getElementById("authInput").value.trim();
-      if (v) localStorage.setItem("subtracker_pass", v);
-      else localStorage.removeItem("subtracker_pass");
+      if (v) localStorage.setItem("subledger_pass", v);
+      else localStorage.removeItem("subledger_pass");
       updateAuthUI();
       closeMask("authMask");
       toast(v ? "管理口令已保存" : "已清除本地口令");

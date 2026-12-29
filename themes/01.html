@@ -1521,7 +1521,7 @@
     function maskClose(e, id) { if (e.target.id === id) closeMask(id); }
 
     function initTheme() {
-      const t = localStorage.getItem("subtracker_flat2_theme") || "light";
+      const t = localStorage.getItem("subledger_flat2_theme") || "light";
       document.documentElement.setAttribute("data-theme", t);
       document.getElementById("themeTxt").textContent = t === "dark" ? "浅色" : "暗色";
     }
@@ -1529,11 +1529,11 @@
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("subtracker_flat2_theme", next);
+      localStorage.setItem("subledger_flat2_theme", next);
       document.getElementById("themeTxt").textContent = next === "dark" ? "浅色" : "暗色";
     }
 
-    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
+    function getPass() { return localStorage.getItem("subledger_pass") || ""; }
     function updateAuthUI() {
       const req = !!(subSummary.auth_required || balSummary.auth_required);
       const btn = document.getElementById("authBtn");
@@ -1548,8 +1548,8 @@
     function saveAuth(e) {
       e.preventDefault();
       const v = document.getElementById("authInput").value.trim();
-      if (v) localStorage.setItem("subtracker_pass", v);
-      else localStorage.removeItem("subtracker_pass");
+      if (v) localStorage.setItem("subledger_pass", v);
+      else localStorage.removeItem("subledger_pass");
       updateAuthUI();
       closeMask("authMask");
       toast(v ? "管理口令已保存" : "已清除本地口令");

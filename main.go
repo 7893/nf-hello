@@ -153,17 +153,17 @@ type StyleInfo struct {
 const defaultStyleID = "01"
 
 var stylesCatalog = []StyleInfo{
-	{ID: "01", Name: "纯平极简瑞士网格 2.0 (默认)", Group: "含余额+CU", Full: true},
-	{ID: "02", Name: "最早纯平极简 · 轻量版", Group: "单表", Full: false},
-	{ID: "03", Name: "Apple/Linear Bento 卡片风", Group: "单表", Full: false},
-	{ID: "04", Name: "工业硬件风 (OP-05)", Group: "单表", Full: false},
-	{ID: "05", Name: "日系暖纸手账 / 杂志风", Group: "单表", Full: false},
-	{ID: "06", Name: "硬核终端 / 监控台风", Group: "单表", Full: false},
-	{ID: "07", Name: "新粗野主义 (Neo-Brutalism)", Group: "单表", Full: false},
-	{ID: "08", Name: "苹果毛玻璃 / 柔和流光风", Group: "含余额+CU", Full: true},
-	{ID: "09", Name: "Linear 深空极客风", Group: "含余额+CU", Full: true},
-	{ID: "10", Name: "复古 90s 桌面系统风", Group: "含余额+CU", Full: true},
-	{ID: "11", Name: "Stripe 现代金融控制台风", Group: "含余额+CU", Full: true},
+	{ID: "01", Name: "纯平极简瑞士网格 (默认)", Group: "瑞士极简", Full: true},
+	{ID: "02", Name: "无框留白极简风", Group: "极简留白", Full: true},
+	{ID: "03", Name: "Apple Bento 卡片风", Group: "柔和卡片", Full: true},
+	{ID: "04", Name: "工业硬件风 (OP-05)", Group: "硬件仪表", Full: true},
+	{ID: "05", Name: "日系暖纸手账 / 杂志风", Group: "和纸杂志", Full: true},
+	{ID: "06", Name: "硬核终端 / 监控台风", Group: "终端 TUI", Full: true},
+	{ID: "07", Name: "新粗野主义 (Neo-Brutalism)", Group: "波普粗野", Full: true},
+	{ID: "08", Name: "苹果毛玻璃 / 柔和流光风", Group: "流光玻璃", Full: true},
+	{ID: "09", Name: "Linear 深空极客风", Group: "深空极客", Full: true},
+	{ID: "10", Name: "复古 90s 桌面系统风", Group: "复古桌面", Full: true},
+	{ID: "11", Name: "Stripe 现代金融控制台风", Group: "现代金融", Full: true},
 }
 
 func normalizeStyleID(raw string) (string, bool) {

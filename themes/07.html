@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,14 +11,50 @@
   <title>SUBLEDGER // BRUTAL</title>
   <style>
     :root {
-      --bg: #fffdf4;
-      --grid: rgba(17, 17, 17, 0.065);
+      /* POP-DAY: Warm Studio Cream Graph Paper */
+      --bg: #fbf7eb;
+      --grid: rgba(17, 17, 17, 0.055);
       --card: #ffffff;
-      --card-alt: #f6f3e6;
+      --card-alt: #f4efe0;
+      --card-hover: #fffdf6;
+      --input-bg: #ffffff;
       --ink: #111111;
-      --ink-dim: #444444;
+      --ink-dim: #4c4b47;
+      --ink-mute: #757268;
       --border: #111111;
+      --border-soft: rgba(17, 17, 17, 0.16);
       --shadow: #111111;
+
+      /* Curated Studio Pastel-Punch Palette */
+      --yellow: #ffe500;
+      --mint: #7ef2a6;
+      --sky: #8cd4ff;
+      --lilac: #d9b8ff;
+      --peach: #ffbe7b;
+      --coral: #ff6b6b;
+
+      --on-color: #111111;
+      --ink-solid: #111111;
+      --mask: rgba(17, 17, 17, 0.56);
+
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      /* ZINE-NIGHT: Sleek Dark Print Zine */
+      --bg: #18181f;
+      --grid: rgba(244, 240, 228, 0.055);
+      --card: #22222c;
+      --card-alt: #2b2b37;
+      --card-hover: #282834;
+      --input-bg: #1b1b24;
+      --ink: #f5f2e8;
+      --ink-dim: #b5b2c2;
+      --ink-mute: #828094;
+      --border: #f0ece0;
+      --border-soft: rgba(240, 236, 224, 0.16);
+      --shadow: #08080c;
 
       --yellow: #ffe500;
       --mint: #7ef2a6;
@@ -28,33 +64,12 @@
       --coral: #ff6b6b;
 
       --on-color: #111111;
-      --mask: rgba(17, 17, 17, 0.58);
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    }
-
-    [data-theme="dark"] {
-      --bg: #141418;
-      --grid: rgba(255, 255, 255, 0.055);
-      --card: #1f1f26;
-      --card-alt: #282832;
-      --ink: #f7f7f0;
-      --ink-dim: #b5b5c0;
-      --border: #f5f5ee;
-      --shadow: #000000;
-
-      --yellow: #ffe500;
-      --mint: #5ce694;
-      --sky: #6bc4ff;
-      --lilac: #c79cff;
-      --peach: #ffa95c;
-      --coral: #ff6464;
-
-      --on-color: #111111;
-      --mask: rgba(0, 0, 0, 0.78);
+      --ink-solid: #111111;
+      --mask: rgba(6, 6, 10, 0.78);
     }
 
     * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -66,98 +81,111 @@
       background-size: 28px 28px;
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
+
     .mono {
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
     }
 
+    /* Main Studio Poster Container */
     .wrap {
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 26px 16px 68px;
+      padding: 24px 20px 68px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 52px; gap: 14px; }
     }
 
-    /* Brutal Box Base */
+    /* Disciplined Neo-Brutalism Container Base */
     .bbox {
       background: var(--card);
-      border: 2.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 6px;
-      box-shadow: 5px 5px 0 var(--shadow);
+      box-shadow: 4px 4px 0 var(--shadow);
     }
 
-    /* Header Poster */
+    /* Top Poster Header */
     .topbar {
-      padding: 16px 20px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 14px 18px;
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       flex-wrap: wrap;
     }
-    .logo-badge {
+    .logo-stamp {
       background: var(--yellow);
       color: var(--on-color);
-      border: 2.5px solid var(--border);
-      box-shadow: 3px 3px 0 var(--shadow);
-      padding: 4px 10px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      box-shadow: 2px 2px 0 var(--shadow);
+      padding: 3px 9px;
       font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      transform: rotate(-2deg);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      transform: rotate(-1.8deg);
+      line-height: 1.3;
+      white-space: nowrap;
     }
     .brand-h1 {
       margin: 0;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      letter-spacing: -0.03em;
+      line-height: 1;
       text-transform: uppercase;
+      color: var(--ink);
     }
-    .status-sticker {
+    .pg-sticker {
       background: var(--mint);
       color: var(--on-color);
       border: 2px solid var(--border);
-      padding: 2px 8px;
       border-radius: 4px;
+      padding: 2px 8px;
       font-size: 11px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      line-height: 1.3;
+      white-space: nowrap;
     }
-    .status-sticker i {
-      width: 7px;
-      height: 7px;
+    .pg-sticker i {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #111111;
+      background: var(--ink-solid);
       display: inline-block;
+      flex-shrink: 0;
     }
 
-    /* Pressable Brutal Buttons */
-    .actions {
+    /* Chunky Hard-Shadowed View Tabs */
+    .tab-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-    .btn {
-      height: 38px;
-      padding: 0 14px;
-      background: var(--card);
+    .tab-btn {
+      height: 36px;
+      padding: 0 13px;
+      background: var(--card-alt);
       color: var(--ink);
-      border: 2.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 5px;
       box-shadow: 3px 3px 0 var(--shadow);
       font-family: var(--sans);
@@ -166,8 +194,63 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+    }
+    .tab-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+    .tab-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+    .tab-btn.active {
+      background: var(--yellow);
+      color: var(--on-color);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+    .tab-cnt {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .tab-btn.active .tab-cnt {
+      background: var(--ink-solid);
+      border-color: var(--ink-solid);
+      color: #ffffff;
+    }
+
+    /* Tactile Header Actions */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      height: 36px;
+      padding: 0 12px;
+      background: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      box-shadow: 3px 3px 0 var(--shadow);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
     }
     .btn:hover {
       transform: translate(-1px, -1px);
@@ -185,141 +268,229 @@
       background: var(--mint);
       color: var(--on-color);
     }
+    .btn-sky {
+      background: var(--sky);
+      color: var(--on-color);
+    }
     .btn-coral {
       background: var(--coral);
       color: var(--on-color);
     }
+    .btn-sm {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+    .btn-sm:hover {
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+    .kbd {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1.5px solid currentColor;
+      opacity: 0.78;
+      line-height: 1.3;
+    }
 
-    /* 4 Color-Blocked Metric Cards */
-    .stats-grid {
+    @media (max-width: 900px) {
+      .topbar { gap: 12px; }
+      .tab-nav { order: 3; width: 100%; padding-top: 10px; border-top: 2px dashed var(--border-soft); }
+      .tab-btn { flex: 1; justify-content: center; }
+    }
+
+    /* 4 Color-Blocked Studio KPI Cards */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
-    @media (max-width: 760px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    .scard {
-      border: 2.5px solid var(--border);
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kcard {
+      border: 2px solid var(--border);
       border-radius: 6px;
-      box-shadow: 5px 5px 0 var(--shadow);
-      padding: 15px 16px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      padding: 16px 17px;
       color: var(--on-color);
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font: inherit;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .scard.c1 { background: var(--yellow); }
-    .scard.c2 { background: var(--sky); }
-    .scard.c3 { background: var(--lilac); }
-    .scard.c4 { background: var(--peach); }
-    .sk {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.8;
-      margin-bottom: 6px;
+    .kcard.c-yellow { background: var(--yellow); }
+    .kcard.c-lilac { background: var(--lilac); }
+    .kcard.c-mint { background: var(--mint); }
+    .kcard.c-peach { background: var(--peach); }
+    .kcard.c-coral { background: var(--coral); }
+
+    .kcard.clickable {
+      cursor: pointer;
     }
-    .sv {
-      font-size: 27px;
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .kcard.clickable:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5.5px 5.5px 0 var(--shadow);
     }
-    .sv.sm { font-size: 17px; padding-top: 6px; }
-    .ss {
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0.82;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .kcard.clickable:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--shadow);
     }
 
-    /* Ratio Strip */
-    .ratio-box {
-      padding: 12px 16px;
+    .k-head {
       display: flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .ratio-lbl {
-      font-size: 12px;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
-    .meter-track {
-      flex: 1;
-      min-width: 150px;
-      height: 16px;
-      border: 2.5px solid var(--border);
-      border-radius: 4px;
-      background: var(--card-alt);
-      overflow: hidden;
-      display: flex;
+    .k-idx {
+      opacity: 0.58;
+      margin-right: 4px;
     }
-    .meter-free {
-      background: var(--mint);
-      height: 100%;
-      transition: width 0.25s ease;
+    .k-pill {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1.5px solid var(--ink-solid);
+      background: #ffffff;
+      color: var(--ink-solid);
+      box-shadow: 2px 2px 0 var(--ink-solid);
+      white-space: nowrap;
+      line-height: 1.3;
     }
-    .meter-paid {
+    .k-pill.solid {
+      background: var(--ink-solid);
+      color: #ffffff;
+      box-shadow: none;
+    }
+    .k-pill.sky {
+      background: var(--sky);
+      color: var(--ink-solid);
+    }
+    .k-pill.coral {
       background: var(--coral);
-      height: 100%;
-      border-left: 2px solid var(--border);
-      transition: width 0.25s ease;
+      color: var(--ink-solid);
     }
-    .meter-paid.zero { border-left: none; }
+    .k-pill.yellow {
+      background: var(--yellow);
+      color: var(--ink-solid);
+    }
+    .k-pill.mint {
+      background: var(--mint);
+      color: var(--ink-solid);
+    }
 
-    /* Filter Deck */
+    .k-val {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .k-val.text-sm {
+      font-size: 17px;
+      line-height: 1.3;
+      padding-top: 4px;
+      letter-spacing: -0.015em;
+      font-family: var(--sans);
+    }
+    .k-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.84;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel.active { display: flex; }
+
+    /* Filter & Search Deck */
     .deck {
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 14px;
     }
     .pills {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .pill {
-      height: 32px;
-      padding: 0 11px;
+      height: 29px;
+      padding: 0 10px;
       background: var(--card-alt);
       color: var(--ink);
       border: 2px solid var(--border);
       border-radius: 4px;
       box-shadow: 2px 2px 0 var(--shadow);
+      font-family: var(--sans);
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.08s ease;
     }
-    .pill:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
+    .pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
     .pill.active {
       background: var(--yellow);
       color: var(--on-color);
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0 var(--shadow);
     }
+    .pill.status-pill.active {
+      background: var(--mint);
+      color: var(--on-color);
+    }
+    .pill-sep {
+      width: 2px;
+      height: 18px;
+      background: var(--border);
+      opacity: 0.25;
+      margin: 0 4px;
+      border-radius: 1px;
+    }
 
     .controls {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .b-input, .b-select {
-      height: 34px;
+      height: 32px;
       padding: 0 10px;
-      background: var(--card);
+      background: var(--input-bg);
       color: var(--ink);
       border: 2px solid var(--border);
       border-radius: 4px;
@@ -330,67 +501,119 @@
       outline: none;
     }
     .b-input:focus, .b-select:focus {
-      background: var(--card-alt);
+      transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 var(--shadow);
     }
-    .b-input::placeholder { color: var(--ink-dim); font-weight: 600; }
-    .b-select option { background: var(--card); color: var(--ink); }
+    .b-input::placeholder {
+      color: var(--ink-mute);
+      font-weight: 600;
+    }
+    .b-select option {
+      background: var(--card);
+      color: var(--ink);
+    }
 
-    /* Card Stack List */
+    /* Subscription Card Stack */
     .cards-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .item-card {
       background: var(--card);
-      border: 2.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 6px;
       box-shadow: 4px 4px 0 var(--shadow);
       padding: 14px 16px;
       display: grid;
-      grid-template-columns: 44px minmax(0, 2fr) 154px 136px 116px;
+      grid-template-columns: 60px minmax(0, 1fr) 172px 150px 112px;
       align-items: center;
-      gap: 12px;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      gap: 14px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
     }
     .item-card:hover {
+      background: var(--card-hover);
       transform: translate(-1px, -1px);
-      box-shadow: 6px 6px 0 var(--shadow);
+      box-shadow: 5px 5px 0 var(--shadow);
     }
-    @media (max-width: 760px) {
-      .item-card {
-        grid-template-columns: 38px 1fr auto;
-        gap: 8px 10px;
-        padding: 13px;
-      }
-      .ic-due { grid-column: 2 / 3; }
-      .ic-cost { grid-column: 3 / 4; grid-row: 1 / 2; }
-      .ic-ops { grid-column: 3 / 4; grid-row: 2 / 3; }
+    .item-card.is-inactive {
+      opacity: 0.58;
+      background: var(--card-alt);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+    .item-card.is-inactive:hover {
+      opacity: 0.78;
+      transform: none;
+      box-shadow: 2px 2px 0 var(--shadow);
     }
 
-    .idx-box {
-      width: 36px;
-      height: 36px;
+    @media (max-width: 880px) {
+      .item-card {
+        grid-template-columns: 54px minmax(0, 1fr) auto;
+        gap: 10px 12px;
+        padding: 13px 14px;
+      }
+      .ic-cost { grid-column: 3 / 4; grid-row: 1 / 2; }
+      .ic-due { grid-column: 1 / 3; grid-row: 2 / 3; }
+      .ic-ops { grid-column: 3 / 4; grid-row: 2 / 3; }
+    }
+    @media (max-width: 520px) {
+      .item-card {
+        grid-template-columns: 1fr auto;
+      }
+      .id-stamp { display: none; }
+      .ic-main { grid-column: 1 / 2; }
+      .ic-cost { grid-column: 2 / 3; }
+      .ic-due { grid-column: 1 / 2; grid-row: 2 / 3; }
+      .ic-ops { grid-column: 2 / 3; grid-row: 2 / 3; }
+    }
+
+    .id-stamp {
+      height: 38px;
       border: 2px solid var(--border);
       border-radius: 4px;
       background: var(--card-alt);
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
       font-weight: 900;
-      font-size: 12px;
+      font-size: 11px;
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
     }
+    .id-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .id-bar.auto { background: var(--mint); }
+    .id-bar.expiring { background: var(--yellow); }
+    .id-bar.inactive { background: var(--ink-mute); }
+    .id-stamp span { padding-top: 4px; }
 
-    .ic-main { min-width: 0; }
-    .ic-head {
+    .ic-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ic-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      min-width: 0;
     }
     .ic-name {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 900;
+      letter-spacing: -0.015em;
       color: var(--ink);
       text-decoration: none;
       max-width: 100%;
@@ -401,76 +624,147 @@
     a.ic-name:hover {
       background: var(--yellow);
       color: var(--on-color);
-      padding: 0 3px;
-      margin: 0 -3px;
+      padding: 0 4px;
+      margin: 0 -4px;
+      border-radius: 3px;
     }
-    .cat-tag {
-      font-size: 10.5px;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 1px 7px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      color: var(--on-color);
-      flex-shrink: 0;
+    .item-card.is-inactive .ic-name {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      color: var(--ink-dim);
     }
-    .cat-cloud { background: var(--sky); }
-    .cat-vps { background: var(--mint); }
-    .cat-domain { background: var(--lilac); }
-    .cat-ai { background: var(--yellow); }
-    .cat-other { background: var(--peach); }
 
-    .ic-note {
-      margin-top: 4px;
-      font-size: 12.5px;
+    /* Crisp Neo-Brutalist Stickers */
+    .stk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      background: var(--card-alt);
+      color: var(--ink);
+      white-space: nowrap;
+      line-height: 1.45;
+    }
+    .stk.st-auto { background: var(--mint); color: var(--on-color); }
+    .stk.st-expiring { background: var(--yellow); color: var(--on-color); }
+    .stk.st-inactive { background: var(--card-alt); color: var(--ink-mute); border-style: dashed; }
+    .stk.st-bundle { background: var(--sky); color: var(--on-color); }
+    .stk.st-tier { background: var(--lilac); color: var(--on-color); }
+    .stk.st-reg { background: var(--card); color: var(--ink); }
+
+    .stk.cat-ai { background: var(--yellow); color: var(--on-color); }
+    .stk.cat-gpu { background: var(--sky); color: var(--on-color); }
+    .stk.cat-cloud { background: var(--mint); color: var(--on-color); }
+    .stk.cat-vps { background: var(--mint); color: var(--on-color); }
+    .stk.cat-domain { background: var(--lilac); color: var(--on-color); }
+    .stk.cat-media { background: var(--peach); color: var(--on-color); }
+    .stk.cat-member { background: var(--lilac); color: var(--on-color); }
+    .stk.cat-other { background: var(--card-alt); color: var(--ink); }
+
+    .ic-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
       color: var(--ink-dim);
       font-weight: 600;
-      white-space: nowrap;
+    }
+    .ic-meta .pay-pill {
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .ic-meta .dot {
+      opacity: 0.4;
+      font-weight: 900;
+    }
+    .ic-note {
+      color: var(--ink-dim);
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 420px;
     }
 
-    .ic-due { font-size: 12px; }
-    .due-pill {
-      display: inline-block;
+    .ic-due {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .due-badge {
+      display: inline-flex;
+      align-items: center;
       padding: 2px 8px;
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 4px;
-      font-weight: 900;
       font-size: 11px;
+      font-weight: 900;
+      line-height: 1.35;
       color: var(--on-color);
     }
-    .due-pill.free { background: var(--mint); }
-    .due-pill.ok { background: var(--sky); }
-    .due-pill.warn { background: var(--yellow); }
-    .due-pill.due { background: var(--coral); }
-    .due-date {
-      display: block;
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: var(--ink-dim);
+    .due-badge.coral { background: var(--coral); }
+    .due-badge.yellow { background: var(--yellow); }
+    .due-badge.mint { background: var(--mint); }
+    .due-badge.sky { background: var(--sky); }
+    .due-badge.mute {
+      background: var(--card-alt);
+      color: var(--ink-mute);
+      border-style: dashed;
+    }
+    .due-sub {
+      font-size: 11px;
       font-weight: 700;
+      color: var(--ink-dim);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .bday-tag {
+      padding: 0 5px;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      background: var(--card-alt);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.45;
     }
 
     .ic-cost { text-align: right; }
     .cost-num {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    .cost-num.free {
+    .cost-cyc {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-dim);
+      margin-left: 2px;
+    }
+    .cost-badge {
       display: inline-block;
-      background: var(--mint);
-      color: var(--on-color);
-      border: 2px solid var(--border);
-      padding: 1px 8px;
+      border: 1.5px solid var(--border);
       border-radius: 4px;
-      font-size: 13px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--on-color);
     }
+    .cost-badge.free { background: var(--mint); }
+    .cost-badge.bundle { background: var(--sky); }
     .cost-sub {
       margin-top: 3px;
       font-size: 11px;
-      color: var(--ink-dim);
       font-weight: 700;
+      color: var(--ink-dim);
     }
 
     .ic-ops {
@@ -486,307 +780,736 @@
       background: var(--card-alt);
       color: var(--ink);
       box-shadow: 2px 2px 0 var(--shadow);
+      font-family: var(--sans);
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.08s ease;
     }
-    .op-btn:hover { background: var(--sky); color: var(--on-color); }
-    .op-btn.del:hover { background: var(--coral); color: var(--on-color); }
-    .op-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+    .op-btn:hover {
+      background: var(--sky);
+      color: var(--on-color);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+    .op-btn.del:hover {
+      background: var(--coral);
+      color: var(--on-color);
+    }
+    .op-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
 
-    .empty {
-      padding: 44px 16px;
-      text-align: center;
+    /* Balance Cards Grid (Studio Poster Tiles) */
+    .bal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .bal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .bal-grid { grid-template-columns: 1fr; }
+    }
+
+    .bcard {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .bcard:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5.5px 5.5px 0 var(--shadow);
+    }
+
+    .b-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .b-title-col { min-width: 0; }
+    .b-name {
+      font-size: 15.5px;
       font-weight: 900;
-      font-size: 15px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+    }
+    a.b-name:hover {
+      background: var(--yellow);
+      color: var(--on-color);
+      padding: 0 4px;
+      margin: 0 -4px;
+      border-radius: 3px;
+    }
+    .b-slug {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-mute);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .b-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .src-stk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: 1.45;
+    }
+    .src-stk i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .src-api { background: var(--mint); color: var(--on-color); }
+    .src-manual { background: var(--card-alt); color: var(--ink); }
+    .src-warn { background: var(--yellow); color: var(--on-color); }
+    .src-err { background: var(--coral); color: var(--on-color); }
+
+    .b-amt-box {
+      padding: 12px 13px;
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      background: var(--card-alt);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .b-amt-box.cu-highlight {
+      background: var(--sky);
+      color: var(--on-color);
+      border-color: var(--border);
+    }
+    .b-amt-box.empty-slot {
+      border-style: dashed;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 12px;
+      transition: background 0.1s ease, transform 0.06s ease;
+    }
+    .b-amt-box.empty-slot:hover {
+      background: var(--yellow);
+      color: var(--on-color);
+    }
+    .b-amt {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+    .b-amt-box.cu-highlight .b-amt,
+    .b-amt-box.cu-highlight .b-unit {
+      color: var(--on-color);
+    }
+    .b-unit {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-dim);
+      margin-left: 5px;
+    }
+    .b-eq {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .b-eq.cu {
+      background: #ffffff;
+      color: var(--ink-solid);
+      border-color: var(--ink-solid);
+      box-shadow: 2px 2px 0 var(--ink-solid);
+    }
+    .b-empty-cta {
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b-detail {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      line-height: 1.48;
+      min-height: 36px;
+      word-break: break-word;
+    }
+
+    .b-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 2px dashed var(--border-soft);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-mute);
+    }
+
+    .privacy-bar {
+      padding: 11px 15px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card-alt);
+    }
+
+    .empty-box {
+      padding: 48px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
       color: var(--ink-dim);
     }
+    .bal-empty { grid-column: 1 / -1; }
 
     /* Footer */
     .foot {
       padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 11.5px;
+      gap: 10px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--ink-dim);
     }
+    .keys-list {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-    /* Brutal Modals */
+    /* Tactile Neo-Brutalist Modals */
     .mask {
       position: fixed;
       inset: 0;
+      z-index: 100;
       background: var(--mask);
       display: none;
       place-items: center;
       padding: 16px;
-      z-index: 100;
     }
     .mask.open { display: grid; }
+
     .modal {
       width: 100%;
-      max-width: 510px;
+      max-width: 580px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
       background: var(--card);
-      border: 3px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 6px;
-      box-shadow: 8px 8px 0 var(--shadow);
+      box-shadow: 6px 6px 0 var(--shadow);
       overflow: hidden;
     }
-    .modal.sm { max-width: 390px; }
+    .modal.sm { max-width: 400px; }
+
     .modal-head {
       background: var(--yellow);
       color: var(--on-color);
-      padding: 12px 16px;
-      border-bottom: 2.5px solid var(--border);
+      padding: 13px 18px;
+      border-bottom: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
     }
+    .modal-head.mint { background: var(--mint); }
+    .modal-head.sky { background: var(--sky); }
     .modal-head.danger { background: var(--coral); }
     .modal-head h3 {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.01em;
     }
     .m-close {
-      background: var(--card);
-      color: var(--ink);
-      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-solid);
+      border: 2px solid var(--ink-solid);
       border-radius: 4px;
-      box-shadow: 2px 2px 0 var(--shadow);
+      box-shadow: 2px 2px 0 var(--ink-solid);
       padding: 2px 8px;
-      font-size: 11px;
+      font-family: var(--mono);
+      font-size: 10.5px;
       font-weight: 900;
       cursor: pointer;
     }
+    .m-close:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink-solid);
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+    }
     .modal-body {
-      padding: 16px;
+      padding: 18px;
+      overflow-y: auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 12px;
     }
     .modal-body.one { grid-template-columns: 1fr; }
+    @media (max-width: 540px) {
+      .modal-body { grid-template-columns: 1fr; }
+    }
+
     .field {
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
     .field.full { grid-column: 1 / -1; }
     .field label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+      color: var(--ink-dim);
     }
     .field input, .field select {
       height: 36px;
       padding: 0 10px;
       border: 2px solid var(--border);
       border-radius: 4px;
-      background: var(--card-alt);
+      background: var(--input-bg);
       color: var(--ink);
-      font: inherit;
+      font-family: var(--sans);
+      font-size: 13px;
       font-weight: 700;
       outline: none;
     }
     .field input:focus, .field select:focus {
-      background: var(--card);
       box-shadow: 3px 3px 0 var(--shadow);
+      transform: translate(-1px, -1px);
     }
+    .field select option {
+      background: var(--card);
+      color: var(--ink);
+    }
+
     .modal-foot {
-      padding: 12px 16px;
-      border-top: 2.5px solid var(--border);
+      padding: 12px 18px;
+      border-top: 2px solid var(--border);
       background: var(--card-alt);
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     /* Sticker Toast */
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      padding: 10px 16px;
       background: var(--yellow);
       color: var(--on-color);
-      border: 2.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 5px;
       box-shadow: 4px 4px 0 var(--shadow);
-      padding: 10px 15px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
       display: none;
-      z-index: 200;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- Top Poster Bar -->
+    <!-- Top Studio Poster Header -->
     <header class="bbox topbar">
       <div class="brand">
-        <span class="logo-badge mono">BRUTAL-08</span>
+        <span class="logo-stamp mono">07 · BRUTAL</span>
         <h1 class="brand-h1">SUBLEDGER</h1>
-        <span class="status-sticker mono"><i></i><span id="dbMeta">PG-18 ONLINE</span></span>
+        <span class="pg-sticker mono"><i></i><span id="pgVer">PG 18</span></span>
       </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="主视图">
+        <button type="button" class="tab-btn active" id="tabBtnSub" role="tab" aria-selected="true" onclick="switchTab('subs')">
+          <span>订阅账单</span>
+          <span class="tab-cnt mono" id="tabSubCount">0</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtnBal" role="tab" aria-selected="false" onclick="switchTab('balances')">
+          <span>充值余额</span>
+          <span class="tab-cnt mono" id="tabBalCount">0</span>
+        </button>
+      </nav>
+
       <div class="actions">
-        <button class="btn" id="themeBtn" onclick="toggleTheme()"><span id="themeTxt">ZINE-NIGHT</span></button>
-        <button class="btn" id="authBtn" onclick="openAuthModal()"><span id="authTxt">🔒 LOCK</span></button>
-        <button class="btn btn-yellow" onclick="openCreateModal()">+ 新增订阅 [N]</button>
+        <button type="button" class="btn" onclick="focusSearch()" title="快捷搜索 (/)">
+          <span>搜索</span>
+          <span class="kbd">/</span>
+        </button>
+        <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()" title="切换主题 (T)">
+          <span class="mono" id="themeTxt">ZINE-NIGHT</span>
+          <span class="kbd">T</span>
+        </button>
+        <button type="button" class="btn" id="authBtn" style="display:none" onclick="openAuthModal()">
+          <span id="authTxt">口令</span>
+        </button>
+        <button type="button" class="btn btn-yellow" id="primaryAddBtn" onclick="openPrimaryCreate()">
+          <span id="primaryAddLbl">+ 新增订阅</span>
+          <span class="kbd">N</span>
+        </button>
       </div>
     </header>
 
-    <!-- 4 Color-Blocked Metric Cards -->
-    <section class="stats-grid">
-      <div class="scard c1">
-        <div class="sk mono">MONTHLY BURN</div>
-        <div class="sv mono" id="mUsd">$0.00</div>
-        <div class="ss mono" id="mCny">≈ ¥0.00 / 月</div>
+    <!-- 4 Color-Blocked Studio KPI Cards -->
+    <section class="kpi-grid" aria-label="财务总览">
+      <div class="kcard c-yellow">
+        <div class="k-head">
+          <span><span class="k-idx mono">01</span>自动续费 / 月</span>
+          <span class="k-pill solid mono">AUTO</span>
+        </div>
+        <div class="k-val mono" id="kpiAutoUsd">$0.00</div>
+        <div class="k-sub mono" id="kpiAutoSub">≈ ¥0.00/月 · 0 项自动扣费</div>
       </div>
-      <div class="scard c2">
-        <div class="sk mono">ANNUALIZED</div>
-        <div class="sv mono" id="yUsd">$0.00</div>
-        <div class="ss">按周期折算年化</div>
+
+      <div class="kcard c-lilac">
+        <div class="k-head">
+          <span><span class="k-idx mono">02</span>有效月均 / 年化</span>
+          <span class="k-pill mono" id="kpiYearlyTag">年化 $0</span>
+        </div>
+        <div class="k-val mono" id="kpiActiveUsd">$0.00</div>
+        <div class="k-sub mono" id="kpiActiveSub">有效 0 项 · 已停订 0 项</div>
       </div>
-      <div class="scard c3">
-        <div class="sk mono">ACTIVE ITEMS</div>
-        <div class="sv mono" id="totalCnt">00</div>
-        <div class="ss" id="splitCnt">免费 0 · 付费 0</div>
-      </div>
-      <div class="scard c4">
-        <div class="sk mono">NEXT DUE</div>
-        <div class="sv sm" id="nextName">暂无待续费</div>
-        <div class="ss mono" id="nextSub">ALL CLEAR</div>
+
+      <button type="button" class="kcard c-mint clickable" onclick="switchTab('balances')">
+        <div class="k-head">
+          <span><span class="k-idx mono">03</span>充值钱包余额</span>
+          <span class="k-pill mono" id="kpiCuBadge">查看余额 ›</span>
+        </div>
+        <div class="k-val mono" id="kpiBalUsd">$0.00</div>
+        <div class="k-sub mono" id="kpiBalSub">≈ ¥0.00 · 0 个平台</div>
+      </button>
+
+      <div class="kcard c-peach" id="kpiNextCard">
+        <div class="k-head">
+          <span><span class="k-idx mono">04</span>最近到期提醒</span>
+          <span class="k-pill mono" id="kpiNextTag">CLEAR</span>
+        </div>
+        <div class="k-val text-sm" id="kpiNextName">暂无待续费</div>
+        <div class="k-sub mono" id="kpiNextSub">全部项目状态良好</div>
       </div>
     </section>
 
-    <!-- Striped Ratio Strip -->
-    <section class="bbox ratio-box">
-      <span class="ratio-lbl mono" id="ratioTxt">FREE 0% / PAID 0%</span>
-      <div class="meter-track" aria-hidden="true">
-        <div class="meter-free" id="barFree" style="width:100%"></div>
-        <div class="meter-paid zero" id="barPaid" style="width:0%"></div>
-      </div>
-      <span class="mono" style="font-size:11px;font-weight:900;">NEO-BRUTAL EDITION</span>
-    </section>
+    <!-- Panel 1: Subscriptions -->
+    <main class="panel active" id="panelSubs">
+      <section class="bbox deck">
+        <div class="pills" id="subCatGroup">
+          <button type="button" class="pill active" data-cat="all" onclick="setSubCat('all')">全部</button>
+          <button type="button" class="pill" data-cat="ai" onclick="setSubCat('ai')">AI</button>
+          <button type="button" class="pill" data-cat="cloud_vps" onclick="setSubCat('cloud_vps')">云/VPS</button>
+          <button type="button" class="pill" data-cat="domain" onclick="setSubCat('domain')">域名</button>
+          <button type="button" class="pill" data-cat="media" onclick="setSubCat('media')">影音</button>
+          <button type="button" class="pill" data-cat="member" onclick="setSubCat('member')">会员</button>
+          <button type="button" class="pill" data-cat="other" onclick="setSubCat('other')">其他</button>
+          <span class="pill-sep" aria-hidden="true"></span>
+          <button type="button" class="pill status-pill active" data-status="all" onclick="setSubStatus('all')">全状态</button>
+          <button type="button" class="pill status-pill" data-status="auto_renew" onclick="setSubStatus('auto_renew')">自动续费</button>
+          <button type="button" class="pill status-pill" data-status="expiring" onclick="setSubStatus('expiring')">有效期内</button>
+          <button type="button" class="pill status-pill" data-status="inactive" onclick="setSubStatus('inactive')">已停订</button>
+        </div>
+        <div class="controls">
+          <input class="b-input" id="subSearch" style="width:184px;" placeholder="过滤名称、付款方式、地区…" oninput="renderSubs()" />
+          <select class="b-select" id="subSort" onchange="renderSubs()">
+            <option value="due">按到期日</option>
+            <option value="price_desc">按月费从高到低</option>
+            <option value="newest">按最新创建</option>
+          </select>
+        </div>
+      </section>
 
-    <!-- Filter Deck -->
-    <section class="bbox deck">
-      <div class="pills" id="catPills">
-        <button class="pill active" data-cat="all" onclick="setCat('all')">全部</button>
-        <button class="pill" data-cat="cloud" onclick="setCat('cloud')">云平台</button>
-        <button class="pill" data-cat="vps" onclick="setCat('vps')">服务器</button>
-        <button class="pill" data-cat="domain" onclick="setCat('domain')">域名</button>
-        <button class="pill" data-cat="ai" onclick="setCat('ai')">AI</button>
-        <button class="pill" data-cat="other" onclick="setCat('other')">其他</button>
-      </div>
-      <div class="controls">
-        <input class="b-input" id="searchInput" style="width:170px;" placeholder="搜索名称或备注…" oninput="renderList()" />
-        <select class="b-select" id="sortSelect" onchange="renderList()">
-          <option value="due">按到期时间</option>
-          <option value="price_desc">按月费从高到低</option>
-          <option value="newest">按最新创建</option>
-        </select>
-      </div>
-    </section>
+      <section class="cards-list" id="subListWrap">
+        <div class="bbox empty-box">正在同步 PostgreSQL 18 数据…</div>
+      </section>
+    </main>
 
-    <!-- Card Stack Subscriptions -->
-    <section class="cards-list" id="listWrap">
-      <div class="bbox empty">LOADING...</div>
-    </section>
+    <!-- Panel 2: Prepaid Balances -->
+    <main class="panel" id="panelBalances">
+      <section class="bbox deck">
+        <div class="pills" id="balCatGroup">
+          <button type="button" class="pill active" data-bcat="all" onclick="setBalCat('all')">全部平台</button>
+          <button type="button" class="pill" data-bcat="ai" onclick="setBalCat('ai')">AI</button>
+          <button type="button" class="pill" data-bcat="gpu" onclick="setBalCat('gpu')">GPU / 算力</button>
+          <button type="button" class="pill" data-bcat="cloud" onclick="setBalCat('cloud')">云平台</button>
+          <button type="button" class="pill" data-bcat="other" onclick="setBalCat('other')">其他</button>
+          <span class="pill-sep" aria-hidden="true"></span>
+          <button type="button" class="pill status-pill active" data-bsrc="all" onclick="setBalSrc('all')">全来源</button>
+          <button type="button" class="pill status-pill" data-bsrc="api" onclick="setBalSrc('api')">API 实时</button>
+          <button type="button" class="pill status-pill" data-bsrc="manual" onclick="setBalSrc('manual')">手动登记</button>
+        </div>
+        <div class="controls">
+          <input class="b-input" id="balSearch" style="width:176px;" placeholder="过滤平台或明细…" oninput="renderBalances()" />
+          <button type="button" class="btn btn-sm btn-sky" onclick="loadAll(true)">刷新</button>
+        </div>
+      </section>
 
-    <!-- Footer -->
+      <section class="bal-grid" id="balGridWrap">
+        <div class="bbox empty-box bal-empty">正在加载充值余额…</div>
+      </section>
+
+      <div class="bbox privacy-bar mono">
+        <span>密钥仅留存本地受信任主机只读探测，线上容器不存储任何第三方凭据</span>
+        <span id="balLastSync">LAST SYNC: —</span>
+      </div>
+    </main>
+
+    <!-- Studio Footer -->
     <footer class="bbox foot mono">
-      <span>GO + POSTGRESQL 18 // SELF-HOSTED · PG18</span>
-      <span>KEYS: [N] NEW · [ESC] CLOSE · NOINDEX/NOAI</span>
+      <span>SUBLEDGER // POSTGRESQL 18 · SELF-HOSTED · NOINDEX/NOAI</span>
+      <div class="keys-list">
+        <span><span class="kbd">1</span>/<span class="kbd">2</span> 切视图</span>
+        <span><span class="kbd">N</span> 新增</span>
+        <span><span class="kbd">/</span> 搜索</span>
+        <span><span class="kbd">T</span> 换主题</span>
+        <span><span class="kbd">ESC</span> 关闭</span>
+      </div>
     </footer>
   </div>
 
-  <!-- Create / Edit Modal -->
-  <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
-    <div class="modal" role="dialog" aria-modal="true">
+  <!-- Subscription Modal (All 15 Normalized Fields) -->
+  <div class="mask" id="subMask" onclick="maskClose(event, 'subMask')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
       <div class="modal-head">
-        <h3 id="modalTitle">新增订阅条目</h3>
-        <button class="m-close mono" onclick="closeMask('editMask')">ESC</button>
+        <h3 id="subModalTitle">新增订阅条目</h3>
+        <button type="button" class="m-close" onclick="closeMask('subMask')">ESC</button>
       </div>
-      <form id="subForm" onsubmit="submitForm(event)">
-        <input type="hidden" id="editId" />
+      <form class="modal-form" id="subForm" onsubmit="submitSub(event)">
+        <input type="hidden" id="sEditId" />
         <div class="modal-body">
           <div class="field full">
-            <label>服务名称 *</label>
-            <input id="fName" required placeholder="Cloud App / Domain / AI Pro" />
+            <label for="sName">服务名称 *</label>
+            <input id="sName" required placeholder="例如：Cloud VPS / ChatGPT Plus / Streaming" />
           </div>
           <div class="field">
-            <label>分类</label>
-            <select id="fCat">
-              <option value="cloud">云平台 (CLOUD)</option>
+            <label for="sCat">分类</label>
+            <select id="sCat">
+              <option value="ai">AI 服务</option>
+              <option value="cloud">云平台</option>
               <option value="vps">服务器 (VPS)</option>
-              <option value="domain">域名 (DOMAIN)</option>
-              <option value="ai">AI 服务 (AI)</option>
-              <option value="other">其他 (OTHER)</option>
+              <option value="domain">域名</option>
+              <option value="media">影音娱乐</option>
+              <option value="member">会员权益</option>
+              <option value="other">其他</option>
             </select>
           </div>
           <div class="field">
-            <label>计费周期</label>
-            <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
-              <option value="free">永久免费</option>
-              <option value="monthly">月付</option>
-              <option value="quarterly">季付</option>
-              <option value="yearly">年付</option>
-              <option value="one_time">一次性</option>
+            <label for="sStatus">订阅状态</label>
+            <select id="sStatus">
+              <option value="auto_renew">自动续费中</option>
+              <option value="expiring">有效期内（已关续订）</option>
+              <option value="inactive">已停订归档（不计开销）</option>
             </select>
           </div>
           <div class="field">
-            <label>金额</label>
-            <input id="fPrice" type="number" step="0.01" min="0" value="0" class="mono" />
+            <label for="sRegion">区域 / 地区</label>
+            <input id="sRegion" placeholder="新加坡 / 日本 / 美国 / 国区" />
           </div>
           <div class="field">
-            <label>币种</label>
-            <select id="fCur" class="mono">
+            <label for="sTier">套餐档位</label>
+            <input id="sTier" placeholder="Plus / Pro / 2G 实例" />
+          </div>
+          <div class="field">
+            <label for="sPrice">金额</label>
+            <input id="sPrice" type="number" step="0.01" min="0" value="0" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sCur">币种</label>
+            <select id="sCur" class="mono">
               <option value="USD">USD ($)</option>
               <option value="CNY">CNY (¥)</option>
+              <option value="JPY">JPY (¥)</option>
               <option value="EUR">EUR (€)</option>
               <option value="HKD">HKD (HK$)</option>
-              <option value="JPY">JPY (¥)</option>
+              <option value="GBP">GBP (£)</option>
             </select>
           </div>
           <div class="field">
-            <label>下次续费日期</label>
-            <input id="fDue" type="date" class="mono" />
+            <label for="sCycle">计费周期</label>
+            <select id="sCycle" onchange="if(this.value==='free')document.getElementById('sPrice').value='0'">
+              <option value="monthly">按月 (monthly)</option>
+              <option value="yearly">按年 (yearly)</option>
+              <option value="quarterly">按季 (quarterly)</option>
+              <option value="one_time">一次性 (one_time)</option>
+              <option value="free">免费 (free)</option>
+            </select>
           </div>
           <div class="field">
-            <label>控制台链接</label>
-            <input id="fUrl" placeholder="https://..." />
+            <label for="sBday">每月固定扣费日 (1-31)</label>
+            <input id="sBday" type="number" min="1" max="31" placeholder="选填，如 1 表示每月1日" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sStart">开始日期</label>
+            <input id="sStart" type="date" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sDue">下次续费 / 到期日</label>
+            <input id="sDue" type="date" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sPay">付款方式</label>
+            <input id="sPay" placeholder="Credit Card / Apple Pay / Alipay" />
+          </div>
+          <div class="field">
+            <label for="sBundle">合购打包组（去重用）</label>
+            <input id="sBundle" placeholder="例如：Family Bundle" />
           </div>
           <div class="field full">
-            <label>备注</label>
-            <input id="fNote" placeholder="规格、绑定账号或续费备忘" />
+            <label for="sUrl">控制台 / 官网链接</label>
+            <input id="sUrl" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label for="sNote">备注</label>
+            <input id="sNote" placeholder="仅填补充信息，状态和付款方式请填上方专属字段" />
           </div>
         </div>
         <div class="modal-foot">
-          <button type="button" class="btn" onclick="closeMask('editMask')">取消</button>
+          <button type="button" class="btn" onclick="closeMask('subMask')">取消</button>
           <button type="submit" class="btn btn-mint">保存到 PG18</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Auth Modal -->
-  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
-    <div class="modal sm" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h3>解锁管理口令</h3>
-        <button class="m-close mono" onclick="closeMask('authMask')">ESC</button>
+  <!-- Balance Modal -->
+  <div class="mask" id="balMask" onclick="maskClose(event, 'balMask')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="balModalTitle">
+      <div class="modal-head mint">
+        <h3 id="balModalTitle">新增充值平台余额</h3>
+        <button type="button" class="m-close" onclick="closeMask('balMask')">ESC</button>
       </div>
-      <form onsubmit="saveAuth(event)">
+      <form class="modal-form" id="balForm" onsubmit="submitBal(event)">
+        <input type="hidden" id="bEditId" />
+        <div class="modal-body">
+          <div class="field">
+            <label for="bName">平台名称 *</label>
+            <input id="bName" required placeholder="例如：OpenRouter / Cloud GPU" />
+          </div>
+          <div class="field">
+            <label for="bProv">标识键 (provider)</label>
+            <input id="bProv" placeholder="留空自动生成英文标识" class="mono" />
+          </div>
+          <div class="field">
+            <label for="bCat">分类</label>
+            <select id="bCat">
+              <option value="ai">AI 平台</option>
+              <option value="gpu">GPU / 算力</option>
+              <option value="cloud">云平台</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bAmt">当前余额（留空表示待填）</label>
+            <input id="bAmt" type="number" step="0.0001" placeholder="如 25.40" class="mono" />
+          </div>
+          <div class="field">
+            <label for="bCur">币种 / 算力单位</label>
+            <select id="bCur" class="mono">
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+              <option value="CU">CU (Colab 算力单元)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="JPY">JPY (¥)</option>
+              <option value="HKD">HKD (HK$)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bSrc">来源方式</label>
+            <select id="bSrc">
+              <option value="manual">手动登记 (manual)</option>
+              <option value="api">API 自动采集 (api)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="bUrl">控制台链接</label>
+            <input id="bUrl" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label for="bDetail">余额说明 / 备注</label>
+            <input id="bDetail" placeholder="例如：赠金有效期、充值与消耗明细" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" onclick="closeMask('balMask')">取消</button>
+          <button type="submit" class="btn btn-yellow">保存余额</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal (hidden when auth_required === false) -->
+  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
+    <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head sky">
+        <h3 id="authModalTitle">解锁管理口令</h3>
+        <button type="button" class="m-close" onclick="closeMask('authMask')">ESC</button>
+      </div>
+      <form class="modal-form" onsubmit="saveAuth(event)">
         <div class="modal-body one">
           <div class="field">
-            <label>ADMIN_PASS（仅保存在本地浏览器）</label>
+            <label for="authInput">ADMIN_PASS（仅存在本机浏览器）</label>
             <input id="authInput" type="password" autocomplete="current-password" placeholder="留空清除口令" class="mono" />
           </div>
         </div>
@@ -800,13 +1523,13 @@
 
   <!-- Delete Confirm Modal -->
   <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
-    <div class="modal sm" role="dialog" aria-modal="true">
+    <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="delModalTitle">
       <div class="modal-head danger">
-        <h3>确认删除！</h3>
-        <button class="m-close mono" onclick="closeMask('delMask')">ESC</button>
+        <h3 id="delModalTitle">确认永久删除</h3>
+        <button type="button" class="m-close" onclick="closeMask('delMask')">ESC</button>
       </div>
       <div class="modal-body one">
-        <div id="delDesc" style="font-size:13.5px;font-weight:700;line-height:1.6;">确定删除？</div>
+        <div id="delDesc" style="font-size:13.5px;font-weight:700;color:var(--ink-dim);line-height:1.6;">确定移除？</div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn" onclick="closeMask('delMask')">保留</button>
@@ -818,51 +1541,23 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    let allItems = [];
-    let activeCat = "all";
-    let pendingDelId = null;
+    let allSubs = [];
+    let allBals = [];
+    let subSummary = {};
+    let balSummary = {};
+    let activeTab = "subs";
+    let subCat = "all";
+    let subStatus = "all";
+    let balCat = "all";
+    let balSrc = "all";
+    let pendingDel = null;
 
-    const CAT_TAG = { cloud: "CLOUD", vps: "VPS", domain: "DOMAIN", ai: "AI", other: "OTHER" };
-    const CYCLE_LBL = { free: "免费", monthly: "月付", quarterly: "季付", yearly: "年付", one_time: "买断" };
-    const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
-
-    function initTheme() {
-      const t = localStorage.getItem("subtracker_brutal_theme") || "light";
-      document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("themeTxt").textContent = t === "dark" ? "POP-DAY" : "ZINE-NIGHT";
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") || "light";
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("subtracker_brutal_theme", next);
-      document.getElementById("themeTxt").textContent = next === "dark" ? "POP-DAY" : "ZINE-NIGHT";
-    }
-
-    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
-    function updateAuthUI() {
-      const ok = !!getPass();
-      const btn = document.getElementById("authBtn");
-      document.getElementById("authTxt").textContent = ok ? "🔓 ARMED" : "🔒 LOCK";
-      btn.classList.toggle("btn-mint", ok);
-    }
-    function openAuthModal() {
-      document.getElementById("authInput").value = getPass();
-      openMask("authMask");
-      setTimeout(() => document.getElementById("authInput").focus(), 30);
-    }
-    function saveAuth(e) {
-      e.preventDefault();
-      const v = document.getElementById("authInput").value.trim();
-      if (v) localStorage.setItem("subtracker_pass", v);
-      else localStorage.removeItem("subtracker_pass");
-      updateAuthUI();
-      closeMask("authMask");
-      toast(v ? "口令已解锁！" : "口令已清除");
-    }
+    const CAT_LBL = { ai: "AI", cloud: "云平台", vps: "VPS", domain: "域名", media: "影音", member: "会员", other: "其他", gpu: "GPU/算力" };
+    const CYCLE_LBL = { monthly: "月", quarterly: "季", yearly: "年", one_time: "买断", free: "免费" };
+    const CUR_SYM = { USD: "$", CNY: "¥", RMB: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
 
     function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
     function safeUrl(u) {
       const s = String(u || "").trim();
@@ -879,199 +1574,515 @@
     function closeMask(id) { document.getElementById(id).classList.remove("open"); }
     function maskClose(e, id) { if (e.target.id === id) closeMask(id); }
 
-    function openCreateModal() {
-      document.getElementById("editId").value = "";
-      document.getElementById("modalTitle").textContent = "新增订阅条目";
-      document.getElementById("subForm").reset();
-      openMask("editMask");
-      setTimeout(() => document.getElementById("fName").focus(), 30);
+    function initTheme() {
+      const t = localStorage.getItem("subledger_t07_theme") || "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeTxt").textContent = t === "dark" ? "POP-DAY" : "ZINE-NIGHT";
     }
-    function openEditModal(id) {
-      const it = allItems.find(x => x.id === id);
-      if (!it) return;
-      document.getElementById("editId").value = it.id;
-      document.getElementById("modalTitle").textContent = "编辑条目 #" + it.id;
-      document.getElementById("fName").value = it.name;
-      document.getElementById("fCat").value = it.category || "cloud";
-      document.getElementById("fCycle").value = it.cycle || "monthly";
-      document.getElementById("fPrice").value = it.price;
-      document.getElementById("fCur").value = it.currency || "USD";
-      document.getElementById("fDue").value = it.next_due_date || "";
-      document.getElementById("fUrl").value = it.url || "";
-      document.getElementById("fNote").value = it.note || "";
-      openMask("editMask");
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("subledger_t07_theme", next);
+      document.getElementById("themeTxt").textContent = next === "dark" ? "POP-DAY" : "ZINE-NIGHT";
     }
-    function askDelete(id) {
-      const it = allItems.find(x => x.id === id);
-      if (!it) return;
-      pendingDelId = id;
-      document.getElementById("delDesc").textContent = `确认从 PostgreSQL 18 永久删除「${it.name}」吗？`;
-      openMask("delMask");
+
+    function getPass() { return localStorage.getItem("subledger_pass") || ""; }
+    function updateAuthUI() {
+      const req = !!(subSummary.auth_required || balSummary.auth_required);
+      const btn = document.getElementById("authBtn");
+      btn.style.display = req ? "inline-flex" : "none";
+      const armed = !!getPass();
+      document.getElementById("authTxt").textContent = armed ? "已解锁" : "口令";
+      btn.classList.toggle("btn-mint", armed);
     }
-    async function confirmDelete() {
-      if (!pendingDelId) return;
-      const id = pendingDelId;
-      closeMask("delMask");
-      const res = await fetch("/api/subscriptions/" + id, {
-        method: "DELETE",
-        headers: { "X-Admin-Pass": getPass() },
+    function openAuthModal() {
+      document.getElementById("authInput").value = getPass();
+      openMask("authMask");
+      setTimeout(() => document.getElementById("authInput").focus(), 30);
+    }
+    function saveAuth(e) {
+      e.preventDefault();
+      const v = document.getElementById("authInput").value.trim();
+      if (v) localStorage.setItem("subledger_pass", v);
+      else localStorage.removeItem("subledger_pass");
+      updateAuthUI();
+      closeMask("authMask");
+      toast(v ? "管理口令已保存" : "已清除本地口令");
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("tabBtnSub").classList.toggle("active", tab === "subs");
+      document.getElementById("tabBtnSub").setAttribute("aria-selected", String(tab === "subs"));
+      document.getElementById("tabBtnBal").classList.toggle("active", tab === "balances");
+      document.getElementById("tabBtnBal").setAttribute("aria-selected", String(tab === "balances"));
+      document.getElementById("panelSubs").classList.toggle("active", tab === "subs");
+      document.getElementById("panelBalances").classList.toggle("active", tab === "balances");
+      document.getElementById("primaryAddLbl").textContent = tab === "subs" ? "+ 新增订阅" : "+ 新增余额";
+    }
+
+    function focusSearch() {
+      const el = document.getElementById(activeTab === "subs" ? "subSearch" : "balSearch");
+      if (el) { el.focus(); el.select(); }
+    }
+
+    function openPrimaryCreate() {
+      if (activeTab === "subs") openSubCreate();
+      else openBalCreate();
+    }
+
+    function setSubCat(cat) {
+      subCat = cat;
+      document.querySelectorAll("#subCatGroup [data-cat]").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      renderSubs();
+    }
+    function setSubStatus(st) {
+      subStatus = st;
+      document.querySelectorAll("#subCatGroup [data-status]").forEach(b => b.classList.toggle("active", b.dataset.status === st));
+      renderSubs();
+    }
+    function setBalCat(cat) {
+      balCat = cat;
+      document.querySelectorAll("#balCatGroup [data-bcat]").forEach(b => b.classList.toggle("active", b.dataset.bcat === cat));
+      renderBalances();
+    }
+    function setBalSrc(src) {
+      balSrc = src;
+      document.querySelectorAll("#balCatGroup [data-bsrc]").forEach(b => b.classList.toggle("active", b.dataset.bsrc === src));
+      renderBalances();
+    }
+
+    function renderKPIs() {
+      const s = subSummary || {};
+      const b = balSummary || {};
+      document.getElementById("tabSubCount").textContent = s.count ?? allSubs.length;
+      document.getElementById("tabBalCount").textContent = b.count ?? allBals.length;
+
+      document.getElementById("kpiAutoUsd").textContent = "$" + Number(s.auto_renew_monthly_usd || 0).toFixed(2);
+      document.getElementById("kpiAutoSub").textContent =
+        `≈ ¥${Number(s.auto_renew_cny_est || 0).toFixed(2)}/月 · ${s.auto_renew_count || 0} 项自动扣费`;
+
+      document.getElementById("kpiActiveUsd").textContent = "$" + Number(s.monthly_usd || 0).toFixed(2);
+      document.getElementById("kpiYearlyTag").textContent = "年化 $" + Number(s.yearly_usd || 0).toFixed(0);
+      document.getElementById("kpiActiveSub").textContent =
+        `有效 ${s.active_count || 0} 项 · 已停订 ${s.inactive_count || 0} 项(已排除)`;
+
+      document.getElementById("kpiBalUsd").textContent = "$" + Number(b.total_usd || 0).toFixed(2);
+      const cuItem = allBals.find(x => (x.currency || "").toUpperCase() === "CU" && x.balance !== null && x.balance !== undefined);
+      const cuBadge = document.getElementById("kpiCuBadge");
+      if (cuItem) {
+        cuBadge.textContent = `${Number(cuItem.balance).toFixed(0)} CU ›`;
+        cuBadge.className = "k-pill sky mono";
+        document.getElementById("kpiBalSub").textContent =
+          `≈ ¥${Number(b.total_cny_est || 0).toFixed(2)} · 另有 Colab ${Number(cuItem.balance).toFixed(2)} CU`;
+      } else {
+        cuBadge.textContent = "查看余额 ›";
+        cuBadge.className = "k-pill mono";
+        document.getElementById("kpiBalSub").textContent =
+          `≈ ¥${Number(b.total_cny_est || 0).toFixed(2)} · ${b.count || 0} 个平台`;
+      }
+
+      const upcoming = allSubs
+        .filter(x => x.status !== "inactive" && (x.effective_due_date || x.next_due_date) && x.days_left !== null && x.days_left !== undefined)
+        .sort((x, y) => x.days_left - y.days_left);
+
+      const nextCard = document.getElementById("kpiNextCard");
+      const tagEl = document.getElementById("kpiNextTag");
+      if (upcoming.length) {
+        const f = upcoming[0];
+        const due = f.effective_due_date || f.next_due_date;
+        document.getElementById("kpiNextName").textContent = f.name;
+        const lbl = f.days_left < 0 ? `已逾期 ${Math.abs(f.days_left)} 天` : (f.days_left === 0 ? "今日到期" : `剩 ${f.days_left} 天`);
+        document.getElementById("kpiNextSub").textContent = `${due} · ${lbl}`;
+        tagEl.textContent = lbl;
+        const urgent = f.days_left <= 3;
+        nextCard.className = "kcard " + (urgent ? "c-coral" : "c-peach");
+        tagEl.className = "k-pill mono " + (urgent ? "solid" : (f.days_left <= 7 ? "yellow" : "mint"));
+      } else {
+        document.getElementById("kpiNextName").textContent = "暂无待续费";
+        document.getElementById("kpiNextSub").textContent = "全部项目状态良好";
+        nextCard.className = "kcard c-peach";
+        tagEl.textContent = "CLEAR";
+        tagEl.className = "k-pill mint mono";
+      }
+    }
+
+    function renderSubs() {
+      const q = document.getElementById("subSearch").value.trim().toLowerCase();
+      const sortBy = document.getElementById("subSort").value;
+      let list = allSubs.filter(it => {
+        if (subCat === "cloud_vps") {
+          if (it.category !== "cloud" && it.category !== "vps") return false;
+        } else if (subCat !== "all" && it.category !== subCat) {
+          return false;
+        }
+        if (subStatus !== "all" && it.status !== subStatus) return false;
+        if (q) {
+          const hay = [it.name, it.region, it.plan_tier, it.payment_method, it.bundle_group, it.note, CAT_LBL[it.category] || ""].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
-      const data = await res.json();
-      if (!res.ok) {
-        toast("删除失败：" + (data.error || res.status));
-        if (res.status === 401) openAuthModal();
+
+      list.sort((a, b) => {
+        if (sortBy === "price_desc") return (b.monthly_usd || 0) - (a.monthly_usd || 0) || b.id - a.id;
+        if (sortBy === "newest") return b.id - a.id;
+        const ia = a.status === "inactive" ? 1 : 0;
+        const ib = b.status === "inactive" ? 1 : 0;
+        if (ia !== ib) return ia - ib;
+        const da = a.days_left === null || a.days_left === undefined ? 999999 : a.days_left;
+        const db = b.days_left === null || b.days_left === undefined ? 999999 : b.days_left;
+        return da - db || b.id - a.id;
+      });
+
+      const wrap = document.getElementById("subListWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="bbox empty-box">当前筛选条件下暂无订阅条目</div>`;
         return;
       }
-      toast("已删除！");
-      loadAll();
+
+      wrap.innerHTML = list.map(it => {
+        const sid = Number(it.id);
+        const href = safeUrl(it.url);
+        const nameEl = href
+          ? `<a class="ic-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)} ↗</a>`
+          : `<span class="ic-name">${esc(it.name)}</span>`;
+
+        const barCls = it.status === "auto_renew" ? "auto" : (it.status === "inactive" ? "inactive" : "expiring");
+        const stTag = it.status === "auto_renew"
+          ? `<span class="stk st-auto">自动续费</span>`
+          : (it.status === "inactive" ? `<span class="stk st-inactive">已停订</span>` : `<span class="stk st-expiring">有效期内</span>`);
+        const catKey = CAT_LBL[it.category] ? it.category : "other";
+        const catTag = `<span class="stk cat-${catKey}">${esc(CAT_LBL[catKey])}</span>`;
+        const regTag = it.region ? `<span class="stk st-reg">${esc(it.region)}</span>` : "";
+        const tierTag = it.plan_tier ? `<span class="stk st-tier">${esc(it.plan_tier)}</span>` : "";
+        const bundleTag = it.bundle_group ? `<span class="stk st-bundle">合购 · ${esc(it.bundle_group)}</span>` : "";
+
+        const metas = [];
+        if (it.payment_method) metas.push(`<span class="pay-pill">付款：${esc(it.payment_method)}</span>`);
+        if (it.start_date) metas.push(`<span class="mono">起 ${esc(it.start_date)}</span>`);
+        if (it.note) metas.push(`<span class="ic-note" title="${esc(it.note)}">${esc(it.note)}</span>`);
+
+        const due = it.effective_due_date || it.next_due_date;
+        let dueHtml = "";
+        if (it.status === "inactive") {
+          dueHtml = `<span class="due-badge mute">已停止扣费</span><span class="due-sub mono">归档记录</span>`;
+        } else if (!due) {
+          const bday = it.billing_day ? `<span class="bday-tag mono">每月${esc(it.billing_day)}日</span>` : "";
+          dueHtml = `<span class="due-badge mint">长期有效</span><span class="due-sub mono">无到期日 ${bday}</span>`;
+        } else {
+          const d = it.days_left;
+          const cls = d < 0 ? "coral" : (d <= 3 ? "coral" : (d <= 7 ? "yellow" : "mint"));
+          const lbl = d < 0 ? `已逾期 ${Math.abs(d)} 天` : (d === 0 ? "今日到期" : `剩 ${d} 天`);
+          const bday = it.billing_day ? `<span class="bday-tag mono">每月${esc(it.billing_day)}日</span>` : "";
+          dueHtml = `<span class="due-badge ${cls} mono">${lbl}</span><span class="due-sub mono">${esc(due)} ${bday}</span>`;
+        }
+
+        const isBundleChild = Number(it.price) === 0 && !!it.bundle_group;
+        const isFree = !isBundleChild && (Number(it.price) === 0 || it.cycle === "free");
+        const curCode = (it.currency || "USD").toUpperCase();
+        const sym = CUR_SYM[curCode] || (curCode + " ");
+        let costHtml = "";
+        if (isBundleChild) {
+          costHtml = `<span class="cost-badge bundle">打包含于主项</span><div class="cost-sub mono">不重复计费</div>`;
+        } else if (isFree) {
+          costHtml = `<span class="cost-badge free mono">FREE</span><div class="cost-sub mono">$0.00 / 月</div>`;
+        } else {
+          const cyc = CYCLE_LBL[it.cycle] || it.cycle;
+          const sub = it.status === "inactive"
+            ? "不计入月支出"
+            : (it.monthly_usd > 0 ? `≈ $${Number(it.monthly_usd).toFixed(2)}/月` : "");
+          costHtml = `<div class="cost-num mono">${esc(sym)}${Number(it.price).toFixed(2)}<span class="cost-cyc">/${esc(cyc)}</span></div><div class="cost-sub mono">${esc(sub)}</div>`;
+        }
+
+        return `<article class="item-card ${it.status === "inactive" ? "is-inactive" : ""}">
+          <div class="id-stamp mono" aria-label="ID S-${String(sid).padStart(2, "0")}">
+            <div class="id-bar ${barCls}"></div>
+            <span>S-${String(sid).padStart(2, "0")}</span>
+          </div>
+          <div class="ic-main">
+            <div class="ic-top">
+              ${nameEl}
+              ${stTag}${catTag}${regTag}${tierTag}${bundleTag}
+            </div>
+            ${metas.length ? `<div class="ic-meta">${metas.join('<span class="dot">/</span>')}</div>` : ""}
+          </div>
+          <div class="ic-due">${dueHtml}</div>
+          <div class="ic-cost">${costHtml}</div>
+          <div class="ic-ops">
+            <button type="button" class="op-btn" onclick="openSubEdit(${sid})">编辑</button>
+            <button type="button" class="op-btn del" onclick="askDel('sub', ${sid})">删除</button>
+          </div>
+        </article>`;
+      }).join("");
     }
-    async function submitForm(e) {
+
+    function fmtTime(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      const diff = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+      if (diff < 60) return "刚刚";
+      if (diff < 3600) return Math.floor(diff / 60) + " 分钟前";
+      if (diff < 86400) return Math.floor(diff / 3600) + " 小时前";
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getMonth() + 1}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    function renderBalances() {
+      const q = document.getElementById("balSearch").value.trim().toLowerCase();
+      let list = allBals.filter(b => {
+        if (balCat !== "all" && b.category !== balCat) return false;
+        if (balSrc !== "all" && b.source !== balSrc) return false;
+        if (q) {
+          const hay = [b.display_name, b.provider, b.detail, b.currency, CAT_LBL[b.category] || ""].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("balLastSync").textContent = "LAST SYNC: " + fmtTime(balSummary.last_checked_at);
+      const wrap = document.getElementById("balGridWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="bbox empty-box bal-empty">当前筛选下暂无余额记录</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(b => {
+        const bid = Number(b.id);
+        const href = safeUrl(b.console_url);
+        const nameEl = href
+          ? `<a class="b-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(b.display_name)} ↗</a>`
+          : `<span class="b-name">${esc(b.display_name)}</span>`;
+
+        const cur = (b.currency || "USD").toUpperCase();
+        const isCU = cur === "CU";
+        const catKey = ["ai", "gpu", "cloud"].includes(b.category) ? b.category : "other";
+        let srcBadge = `<span class="src-stk src-manual"><i></i>手动</span>`;
+        if (b.source === "api" && b.status === "ok") srcBadge = `<span class="src-stk src-api"><i></i>API 实时</span>`;
+        else if (b.status === "unsupported") srcBadge = `<span class="src-stk src-warn"><i></i>无接口</span>`;
+        else if (b.status === "error") srcBadge = `<span class="src-stk src-err"><i></i>异常</span>`;
+
+        let amtBlockHtml = "";
+        if (b.balance === null || b.balance === undefined) {
+          amtBlockHtml = `<div class="b-amt-box empty-slot" role="button" tabindex="0" onclick="openBalEdit(${bid})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBalEdit(${bid});}">
+            <span class="b-empty-cta">点击手动填写余额 ›</span>
+          </div>`;
+        } else if (isCU) {
+          amtBlockHtml = `<div class="b-amt-box cu-highlight">
+            <div class="b-amt mono">${Number(b.balance).toFixed(2)}<span class="b-unit">CU</span></div>
+            <span class="b-eq cu mono">算力单元</span>
+          </div>`;
+        } else {
+          const sym = CUR_SYM[cur] || (cur + " ");
+          const eqHtml = (cur !== "USD" && b.balance_usd !== null && b.balance_usd !== undefined)
+            ? `<span class="b-eq mono">≈ $${Number(b.balance_usd).toFixed(2)}</span>`
+            : "";
+          amtBlockHtml = `<div class="b-amt-box">
+            <div class="b-amt mono">${esc(sym)}${Number(b.balance).toFixed(2)}<span class="b-unit">${esc(cur)}</span></div>
+            ${eqHtml}
+          </div>`;
+        }
+
+        return `<article class="bcard ${isCU ? "is-cu" : ""}">
+          <div class="b-top">
+            <div class="b-title-col">
+              ${nameEl}
+              <div class="b-slug mono">${esc(b.provider)}</div>
+            </div>
+            <div class="b-tags">
+              <span class="stk cat-${catKey}">${esc(CAT_LBL[b.category] || b.category)}</span>
+              ${srcBadge}
+            </div>
+          </div>
+          ${amtBlockHtml}
+          <div class="b-detail">${esc(b.detail || "暂无补充说明")}</div>
+          <div class="b-foot">
+            <span class="mono">更新：${esc(fmtTime(b.checked_at || b.updated_at))}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="op-btn" onclick="openBalEdit(${bid})">编辑</button>
+              <button type="button" class="op-btn del" onclick="askDel('bal', ${bid})">删除</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function openSubCreate() {
+      document.getElementById("sEditId").value = "";
+      document.getElementById("subModalTitle").textContent = "新增订阅条目";
+      document.getElementById("subForm").reset();
+      document.getElementById("sStatus").value = "auto_renew";
+      openMask("subMask");
+      setTimeout(() => document.getElementById("sName").focus(), 30);
+    }
+    function openSubEdit(id) {
+      const it = allSubs.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById("sEditId").value = it.id;
+      document.getElementById("subModalTitle").textContent = "编辑订阅 · S-" + String(it.id).padStart(2, "0");
+      document.getElementById("sName").value = it.name || "";
+      document.getElementById("sCat").value = it.category || "other";
+      document.getElementById("sStatus").value = it.status || "auto_renew";
+      document.getElementById("sRegion").value = it.region || "";
+      document.getElementById("sTier").value = it.plan_tier || "";
+      document.getElementById("sPrice").value = it.price ?? 0;
+      document.getElementById("sCur").value = it.currency || "USD";
+      document.getElementById("sCycle").value = it.cycle || "monthly";
+      document.getElementById("sBday").value = it.billing_day ?? "";
+      document.getElementById("sStart").value = it.start_date || "";
+      document.getElementById("sDue").value = it.next_due_date || "";
+      document.getElementById("sPay").value = it.payment_method || "";
+      document.getElementById("sBundle").value = it.bundle_group || "";
+      document.getElementById("sUrl").value = it.url || "";
+      document.getElementById("sNote").value = it.note || "";
+      openMask("subMask");
+    }
+    async function submitSub(e) {
       e.preventDefault();
-      const id = document.getElementById("editId").value;
+      const id = document.getElementById("sEditId").value;
+      const bdayRaw = document.getElementById("sBday").value.trim();
       const body = {
-        name: document.getElementById("fName").value,
-        category: document.getElementById("fCat").value,
-        cycle: document.getElementById("fCycle").value,
-        price: parseFloat(document.getElementById("fPrice").value || "0"),
-        currency: document.getElementById("fCur").value,
-        next_due_date: document.getElementById("fDue").value,
-        url: document.getElementById("fUrl").value,
-        note: document.getElementById("fNote").value,
+        name: document.getElementById("sName").value,
+        category: document.getElementById("sCat").value,
+        status: document.getElementById("sStatus").value,
+        region: document.getElementById("sRegion").value,
+        plan_tier: document.getElementById("sTier").value,
+        price: parseFloat(document.getElementById("sPrice").value || "0"),
+        currency: document.getElementById("sCur").value,
+        cycle: document.getElementById("sCycle").value,
+        billing_day: bdayRaw ? parseInt(bdayRaw, 10) : null,
+        start_date: document.getElementById("sStart").value,
+        next_due_date: document.getElementById("sDue").value,
+        payment_method: document.getElementById("sPay").value,
+        bundle_group: document.getElementById("sBundle").value,
+        url: document.getElementById("sUrl").value,
+        note: document.getElementById("sNote").value,
       };
       const res = await fetch(id ? "/api/subscriptions/" + id : "/api/subscriptions", {
         method: id ? "PUT" : "POST",
         headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         toast("保存失败：" + (data.error || res.status));
-        if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
+        if (res.status === 401) { closeMask("subMask"); openAuthModal(); }
         return;
       }
-      closeMask("editMask");
-      toast(id ? "已更新！" : "已写入 PG18！");
-      loadAll();
+      closeMask("subMask");
+      toast(id ? "订阅已更新" : "新订阅已写入 PG18");
+      loadAll(false);
     }
 
-    function setCat(cat) {
-      activeCat = cat;
-      document.querySelectorAll("#catPills .pill").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
-      renderList();
+    function openBalCreate() {
+      document.getElementById("bEditId").value = "";
+      document.getElementById("balModalTitle").textContent = "新增充值平台余额";
+      document.getElementById("balForm").reset();
+      document.getElementById("bSrc").value = "manual";
+      openMask("balMask");
+      setTimeout(() => document.getElementById("bName").focus(), 30);
     }
-
-    function renderRatio(freeCnt, paidCnt) {
-      const total = freeCnt + paidCnt;
-      const paidPct = total ? Math.round((paidCnt / total) * 100) : 0;
-      const freePct = total ? (100 - paidPct) : 0;
-      document.getElementById("barFree").style.width = (total ? freePct : 100) + "%";
-      const bp = document.getElementById("barPaid");
-      bp.style.width = paidPct + "%";
-      bp.classList.toggle("zero", paidPct === 0);
-      document.getElementById("ratioTxt").textContent = `FREE ${freePct}% / PAID ${paidPct}%`;
+    function openBalEdit(id) {
+      const b = allBals.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById("bEditId").value = b.id;
+      document.getElementById("balModalTitle").textContent = "编辑余额 · " + b.display_name;
+      document.getElementById("bName").value = b.display_name || "";
+      document.getElementById("bProv").value = b.provider || "";
+      document.getElementById("bCat").value = b.category || "ai";
+      document.getElementById("bAmt").value = b.balance !== null && b.balance !== undefined ? b.balance : "";
+      document.getElementById("bCur").value = b.currency || "USD";
+      document.getElementById("bSrc").value = b.source || "manual";
+      document.getElementById("bUrl").value = b.console_url || "";
+      document.getElementById("bDetail").value = b.detail || "";
+      openMask("balMask");
     }
-
-    function dueHtml(it) {
-      if (!it.next_due_date) {
-        return `<span class="due-pill free">长期有效</span><span class="due-date mono">NO EXPIRY</span>`;
-      }
-      if (it.days_left < 0) {
-        return `<span class="due-pill due">已逾期 ${Math.abs(it.days_left)} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
-      }
-      if (it.days_left === 0) {
-        return `<span class="due-pill due">今日到期!</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
-      }
-      if (it.days_left <= 7) {
-        return `<span class="due-pill warn">剩 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
-      }
-      return `<span class="due-pill ok">剩 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
-    }
-
-    function renderList() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sortBy = document.getElementById("sortSelect").value;
-      let list = allItems.filter(it => {
-        if (activeCat !== "all" && it.category !== activeCat) return false;
-        if (q && !(it.name.toLowerCase().includes(q) || (it.note || "").toLowerCase().includes(q))) return false;
-        return true;
+    async function submitBal(e) {
+      e.preventDefault();
+      const id = document.getElementById("bEditId").value;
+      const amtRaw = document.getElementById("bAmt").value.trim();
+      const src = document.getElementById("bSrc").value;
+      const body = {
+        display_name: document.getElementById("bName").value,
+        provider: document.getElementById("bProv").value.trim(),
+        category: document.getElementById("bCat").value,
+        balance: amtRaw === "" ? null : parseFloat(amtRaw),
+        currency: document.getElementById("bCur").value,
+        source: src,
+        status: amtRaw === "" ? "manual" : "ok",
+        console_url: document.getElementById("bUrl").value,
+        detail: document.getElementById("bDetail").value,
+      };
+      const res = await fetch(id ? "/api/balances/" + id : "/api/balances", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
+        body: JSON.stringify(body),
       });
-      list.sort((a, b) => {
-        if (sortBy === "price_desc") return (b.monthly_usd || 0) - (a.monthly_usd || 0) || b.id - a.id;
-        if (sortBy === "newest") return b.id - a.id;
-        const da = a.days_left === null ? 999999 : a.days_left;
-        const db = b.days_left === null ? 999999 : b.days_left;
-        return da - db || b.id - a.id;
-      });
-
-      const wrap = document.getElementById("listWrap");
-      if (!list.length) {
-        wrap.innerHTML = `<div class="bbox empty">当前筛选下没有条目 👀</div>`;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast("保存失败：" + (data.error || res.status));
+        if (res.status === 401) { closeMask("balMask"); openAuthModal(); }
         return;
       }
-
-      wrap.innerHTML = list.map((it, i) => {
-        const isFree = it.price === 0 || it.cycle === "free";
-        const sym = CUR_SYM[it.currency] || (it.currency + " ");
-        const href = safeUrl(it.url);
-        const catKey = CAT_TAG[it.category] ? it.category : "other";
-        const nameEl = href
-          ? `<a class="ic-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)} ↗</a>`
-          : `<span class="ic-name">${esc(it.name)}</span>`;
-        const costNum = isFree
-          ? `<div class="cost-num free mono">FREE</div>`
-          : `<div class="cost-num mono">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
-        const costSub = isFree
-          ? `<div class="cost-sub mono">$0.00 / MO</div>`
-          : `<div class="cost-sub mono">${esc(CYCLE_LBL[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · ~$${it.monthly_usd.toFixed(2)}/月` : ""}</div>`;
-
-        return `<article class="item-card">
-          <div class="idx-box mono">#${String(i + 1).padStart(2, "0")}</div>
-          <div class="ic-main">
-            <div class="ic-head">
-              ${nameEl}
-              <span class="cat-tag cat-${catKey} mono">${esc(CAT_TAG[catKey])}</span>
-            </div>
-            ${it.note ? `<div class="ic-note">${esc(it.note)}</div>` : ""}
-          </div>
-          <div class="ic-due">${dueHtml(it)}</div>
-          <div class="ic-cost">${costNum}${costSub}</div>
-          <div class="ic-ops">
-            <button class="op-btn" onclick="openEditModal(${it.id})">编辑</button>
-            <button class="op-btn del" onclick="askDelete(${it.id})">删除</button>
-          </div>
-        </article>`;
-      }).join("");
+      closeMask("balMask");
+      toast(id ? "余额记录已更新" : "余额平台已写入 PG18");
+      loadAll(false);
     }
 
-    async function loadAll() {
+    function askDel(kind, id) {
+      pendingDel = { kind, id };
+      const target = kind === "sub"
+        ? allSubs.find(x => x.id === id)?.name
+        : allBals.find(x => x.id === id)?.display_name;
+      document.getElementById("delDesc").textContent =
+        `确认从 PostgreSQL 18 永久删除「${target || "#" + id}」吗？`;
+      openMask("delMask");
+    }
+    async function confirmDelete() {
+      if (!pendingDel) return;
+      const { kind, id } = pendingDel;
+      closeMask("delMask");
+      const path = kind === "sub" ? "/api/subscriptions/" + id : "/api/balances/" + id;
+      const res = await fetch(path, {
+        method: "DELETE",
+        headers: { "X-Admin-Pass": getPass() },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast("删除失败：" + (data.error || res.status));
+        if (res.status === 401) openAuthModal();
+        return;
+      }
+      toast("已从数据库移除");
+      loadAll(false);
+    }
+
+    async function loadAll(showToast = false) {
       try {
-        const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/api/subscriptions")]);
+        const [hRes, sRes, bRes] = await Promise.all([
+          fetch("/health"),
+          fetch("/api/subscriptions"),
+          fetch("/api/balances"),
+        ]);
         if (hRes.ok) {
-          const h = await hRes.json();
+          const h = await hRes.json().catch(() => ({}));
           const ver = (h.postgres_version || "18").split(" ")[0];
-          document.getElementById("dbMeta").textContent = "PG-" + ver + " ONLINE";
+          document.getElementById("pgVer").textContent = "PG " + ver;
         }
-        const data = await lRes.json();
-        allItems = data.items || [];
-        const s = data.summary || {};
-        document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
-        document.getElementById("mCny").textContent = "≈ ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / 月";
-        document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
-        document.getElementById("totalCnt").textContent = String(s.count || 0).padStart(2, "0");
-        document.getElementById("splitCnt").textContent = `免费 ${s.free_count || 0} · 付费 ${s.paid_count || 0}`;
-        renderRatio(s.free_count || 0, s.paid_count || 0);
+        const sData = await sRes.json();
+        const bData = await bRes.json();
+        allSubs = sData.items || [];
+        subSummary = sData.summary || {};
+        allBals = bData.items || [];
+        balSummary = bData.summary || {};
 
-        const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
-        if (withDue.length) {
-          const f = withDue[0];
-          document.getElementById("nextName").textContent = f.name;
-          const lbl = f.days_left < 0 ? `已逾期 ${Math.abs(f.days_left)} 天` : (f.days_left === 0 ? "今日到期" : `剩 ${f.days_left} 天`);
-          document.getElementById("nextSub").textContent = `${f.next_due_date} · ${lbl}`;
-        } else {
-          document.getElementById("nextName").textContent = "暂无待续费";
-          document.getElementById("nextSub").textContent = "ALL CLEAR";
-        }
-        renderList();
+        updateAuthUI();
+        renderKPIs();
+        renderSubs();
+        renderBalances();
+        if (showToast) toast("数据已同步刷新");
       } catch (err) {
         toast("同步失败，请稍后重试");
       }
@@ -1079,21 +2090,27 @@
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        ["editMask", "authMask", "delMask"].forEach(closeMask);
+        ["subMask", "balMask", "authMask", "delMask"].forEach(closeMask);
         return;
       }
-      if (e.key.toLowerCase() === "n" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const tag = (document.activeElement?.tagName || "").toLowerCase();
-        if (!["input", "textarea", "select"].includes(tag) && !document.querySelector(".mask.open")) {
-          e.preventDefault();
-          openCreateModal();
-        }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        focusSearch();
+        return;
       }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (["input", "textarea", "select"].includes(tag) || document.querySelector(".mask.open")) return;
+      const k = e.key.toLowerCase();
+      if (k === "n") { e.preventDefault(); openPrimaryCreate(); }
+      else if (k === "/") { e.preventDefault(); focusSearch(); }
+      else if (k === "t") { e.preventDefault(); toggleTheme(); }
+      else if (k === "1") { e.preventDefault(); switchTab("subs"); }
+      else if (k === "2") { e.preventDefault(); switchTab("balances"); }
     });
 
     initTheme();
-    updateAuthUI();
-    loadAll();
+    loadAll(false);
   </script>
 </body>
 </html>
