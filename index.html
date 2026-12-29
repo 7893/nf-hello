@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,50 +8,138 @@
   <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="CCBot" content="noindex, nofollow" />
   <meta name="tdm-reservation" content="1" />
-  <title>SUBTRACKER // BRUTAL-08</title>
+  <title>SubTracker · Liquid Glass v9</title>
   <style>
     :root {
-      --bg: #fffdf4;
-      --grid: rgba(17, 17, 17, 0.065);
-      --card: #ffffff;
-      --card-alt: #f6f3e6;
-      --ink: #111111;
-      --ink-dim: #444444;
-      --border: #111111;
-      --shadow: #111111;
+      color-scheme: light;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-      --yellow: #ffe500;
-      --mint: #7ef2a6;
-      --sky: #8cd4ff;
-      --lilac: #d9b8ff;
-      --peach: #ffbe7b;
-      --coral: #ff6b6b;
+      --canvas: #eef3ff;
+      --aurora-1: rgba(96, 165, 250, 0.36);
+      --aurora-2: rgba(232, 162, 232, 0.30);
+      --aurora-3: rgba(102, 228, 198, 0.30);
+      --aurora-4: rgba(254, 212, 168, 0.34);
 
-      --on-color: #111111;
-      --mask: rgba(17, 17, 17, 0.58);
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --glass: rgba(255, 255, 255, 0.64);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass-elevated: rgba(255, 255, 255, 0.88);
+      --glass-subtle: rgba(255, 255, 255, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-ring: rgba(20, 25, 35, 0.065);
+      --specular: rgba(255, 255, 255, 0.88);
+      --sheen: rgba(255, 255, 255, 0.45);
+      --shadow-card: 0 12px 34px -12px rgba(24, 39, 75, 0.12), 0 2px 6px rgba(24, 39, 75, 0.04);
+      --shadow-hover: 0 20px 44px -14px rgba(24, 39, 75, 0.18), 0 4px 12px rgba(24, 39, 75, 0.06);
+      --shadow-nav: 0 10px 32px -10px rgba(24, 39, 75, 0.14), 0 1px 4px rgba(24, 39, 75, 0.05);
+      --shadow-modal: 0 32px 80px -16px rgba(15, 23, 42, 0.28);
+
+      --ink: #141923;
+      --ink-2: #4b566b;
+      --ink-3: #768298;
+
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.11);
+      --accent-border: rgba(0, 113, 227, 0.24);
+
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --green-border: rgba(22, 163, 74, 0.26);
+
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.28);
+
+      --coral: #e11d48;
+      --coral-soft: rgba(225, 29, 72, 0.11);
+      --coral-border: rgba(225, 29, 72, 0.26);
+
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.11);
+      --indigo-border: rgba(99, 102, 241, 0.25);
+
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.11);
+
+      --neutral-soft: rgba(20, 25, 35, 0.055);
+      --neutral-border: rgba(20, 25, 35, 0.09);
+
+      --seg-track: rgba(20, 25, 35, 0.055);
+      --seg-active-bg: rgba(255, 255, 255, 0.92);
+      --seg-active-shadow: 0 2px 8px rgba(20, 25, 35, 0.10), 0 0.5px 1px rgba(20, 25, 35, 0.06);
+
+      --input-bg: rgba(255, 255, 255, 0.72);
+      --input-focus-bg: rgba(255, 255, 255, 0.95);
+      --opt-bg: #ffffff;
+      --mask-bg: rgba(18, 24, 38, 0.34);
+
+      --r-card: 20px;
+      --r-input: 14px;
+      --r-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="dark"] {
-      --bg: #141418;
-      --grid: rgba(255, 255, 255, 0.055);
-      --card: #1f1f26;
-      --card-alt: #282832;
-      --ink: #f7f7f0;
-      --ink-dim: #b5b5c0;
-      --border: #f5f5ee;
-      --shadow: #000000;
+      color-scheme: dark;
+      --canvas: #080c17;
+      --aurora-1: rgba(37, 99, 235, 0.32);
+      --aurora-2: rgba(124, 58, 237, 0.25);
+      --aurora-3: rgba(20, 184, 166, 0.24);
+      --aurora-4: rgba(219, 39, 119, 0.16);
 
-      --yellow: #ffe500;
-      --mint: #5ce694;
-      --sky: #6bc4ff;
-      --lilac: #c79cff;
-      --peach: #ffa95c;
-      --coral: #ff6464;
+      --glass: rgba(22, 26, 38, 0.62);
+      --glass-strong: rgba(28, 34, 50, 0.76);
+      --glass-elevated: rgba(22, 27, 41, 0.90);
+      --glass-subtle: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-ring: rgba(0, 0, 0, 0.38);
+      --specular: rgba(255, 255, 255, 0.16);
+      --sheen: rgba(255, 255, 255, 0.055);
+      --shadow-card: 0 16px 40px -14px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.26);
+      --shadow-hover: 0 22px 50px -14px rgba(0, 0, 0, 0.68), 0 4px 14px rgba(0, 0, 0, 0.34);
+      --shadow-nav: 0 14px 36px -10px rgba(0, 0, 0, 0.58);
+      --shadow-modal: 0 36px 90px -14px rgba(0, 0, 0, 0.78);
 
-      --on-color: #111111;
-      --mask: rgba(0, 0, 0, 0.78);
+      --ink: #f4f7fc;
+      --ink-2: #a5b2c8;
+      --ink-3: #6f7e98;
+
+      --accent: #2997ff;
+      --accent-hover: #47a6ff;
+      --accent-soft: rgba(41, 151, 255, 0.16);
+      --accent-border: rgba(41, 151, 255, 0.34);
+
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --amber-border: rgba(251, 191, 36, 0.34);
+
+      --coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.16);
+      --coral-border: rgba(251, 113, 133, 0.35);
+
+      --indigo: #a5b4fc;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --indigo-border: rgba(129, 140, 248, 0.32);
+
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.15);
+
+      --neutral-soft: rgba(255, 255, 255, 0.075);
+      --neutral-border: rgba(255, 255, 255, 0.11);
+
+      --seg-track: rgba(255, 255, 255, 0.065);
+      --seg-active-bg: rgba(255, 255, 255, 0.16);
+      --seg-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --input-focus-bg: rgba(255, 255, 255, 0.10);
+      --opt-bg: #171c2b;
+      --mask-bg: rgba(3, 6, 14, 0.64);
     }
 
     * { box-sizing: border-box; }
@@ -59,740 +147,1553 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, var(--grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-color: var(--canvas);
       color: var(--ink);
-      font-family: var(--sans);
+      font-family: var(--font-sans);
       font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-    }
-    .mono {
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .wrap {
-      max-width: 980px;
+    /* Soft Mesh Aurora Backdrop */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(62% 58% at 12% 8%, var(--aurora-1) 0%, transparent 66%),
+        radial-gradient(54% 52% at 88% 12%, var(--aurora-2) 0%, transparent 65%),
+        radial-gradient(58% 54% at 78% 88%, var(--aurora-3) 0%, transparent 66%),
+        radial-gradient(52% 50% at 16% 86%, var(--aurora-4) 0%, transparent 64%),
+        var(--canvas);
+      transition: background-color 0.35s var(--ease);
+    }
+    .aurora-bg::after {
+      content: "";
+      position: absolute;
+      inset: -15%;
+      background:
+        radial-gradient(36% 36% at 50% 42%, var(--aurora-1) 0%, transparent 70%),
+        radial-gradient(32% 32% at 32% 62%, var(--aurora-3) 0%, transparent 72%);
+      opacity: 0.45;
+      filter: blur(48px);
+      animation: auroraDrift 24s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 1.5%, 0) scale(1.05); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-bg::after { animation: none; }
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Glass Material Surface */
+    .glass {
+      background: linear-gradient(180deg, var(--sheen) 0%, transparent 46%), var(--glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 0.5px var(--glass-ring), var(--shadow-card);
+    }
+
+    .shell {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 26px 16px 68px;
+      padding: 18px 20px 64px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    /* Brutal Box Base */
-    .bbox {
-      background: var(--card);
-      border: 2.5px solid var(--border);
-      border-radius: 6px;
-      box-shadow: 5px 5px 0 var(--shadow);
-    }
-
-    /* Header Poster */
+    /* Floating Glass Top Navigation */
     .topbar {
-      padding: 16px 20px;
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      border-radius: var(--r-card);
+      padding: 11px 16px;
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 0.5px var(--glass-ring), var(--shadow-nav);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 14px;
+      flex-wrap: wrap;
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      min-width: 0;
+    }
+    .app-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(0, 122, 255, 0.92), rgba(94, 92, 230, 0.88) 58%, rgba(50, 173, 230, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 6px 16px -4px rgba(0, 113, 227, 0.42);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .logo-badge {
-      background: var(--yellow);
-      color: var(--on-color);
-      border: 2.5px solid var(--border);
-      box-shadow: 3px 3px 0 var(--shadow);
-      padding: 4px 10px;
-      font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      transform: rotate(-2deg);
-    }
-    .brand-h1 {
+    .brand-name {
       margin: 0;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      text-transform: uppercase;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
-    .status-sticker {
-      background: var(--mint);
-      color: var(--on-color);
-      border: 2px solid var(--border);
+    .glass-badge {
+      display: inline-flex;
+      align-items: center;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: var(--r-pill);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      line-height: 1.3;
+    }
+    .brand-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 11px;
-      font-weight: 800;
+      color: var(--ink-3);
+      letter-spacing: 0.03em;
+    }
+    .pg-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      padding: 1px 7px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
     }
-    .status-sticker i {
-      width: 7px;
-      height: 7px;
+    .pg-pill.offline {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .pg-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #111111;
-      display: inline-block;
+      background: currentColor;
+      box-shadow: 0 0 0 2.5px rgba(22, 163, 74, 0.22);
     }
 
-    /* Pressable Brutal Buttons */
-    .actions {
-      display: flex;
+    /* Segmented Tab Switcher */
+    .nav-tabs {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: var(--seg-track);
+      border: 1px solid var(--neutral-border);
+      gap: 3px;
     }
-    .btn {
-      height: 38px;
-      padding: 0 14px;
-      background: var(--card);
-      color: var(--ink);
-      border: 2.5px solid var(--border);
-      border-radius: 5px;
-      box-shadow: 3px 3px 0 var(--shadow);
-      font-family: var(--sans);
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: var(--r-pill);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      gap: 7px;
+      transition: background 0.22s var(--ease), color 0.22s var(--ease), box-shadow 0.22s var(--ease);
     }
-    .btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--shadow);
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      background: var(--seg-active-bg);
+      color: var(--ink);
+      box-shadow: var(--seg-active-shadow);
     }
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--shadow);
-    }
-    .btn-yellow {
-      background: var(--yellow);
-      color: var(--on-color);
-    }
-    .btn-mint {
-      background: var(--mint);
-      color: var(--on-color);
-    }
-    .btn-coral {
-      background: var(--coral);
-      color: var(--on-color);
-    }
-
-    /* 4 Color-Blocked Metric Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 760px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .scard {
-      border: 2.5px solid var(--border);
-      border-radius: 6px;
-      box-shadow: 5px 5px 0 var(--shadow);
-      padding: 15px 16px;
-      color: var(--on-color);
-      min-width: 0;
-    }
-    .scard.c1 { background: var(--yellow); }
-    .scard.c2 { background: var(--sky); }
-    .scard.c3 { background: var(--lilac); }
-    .scard.c4 { background: var(--peach); }
-    .sk {
+    .tab-cnt {
       font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.8;
-      margin-bottom: 6px;
-    }
-    .sv {
-      font-size: 27px;
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sv.sm { font-size: 17px; padding-top: 6px; }
-    .ss {
-      margin-top: 6px;
-      font-size: 12px;
       font-weight: 700;
-      opacity: 0.82;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
+      background: var(--neutral-soft);
+      color: var(--ink-2);
+    }
+    .nav-tab.active .tab-cnt {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    /* Ratio Strip */
-    .ratio-box {
-      padding: 12px 16px;
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-    .ratio-lbl {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-    }
-    .meter-track {
-      flex: 1;
-      min-width: 150px;
-      height: 16px;
-      border: 2.5px solid var(--border);
-      border-radius: 4px;
-      background: var(--card-alt);
-      overflow: hidden;
-      display: flex;
-    }
-    .meter-free {
-      background: var(--mint);
-      height: 100%;
-      transition: width 0.25s ease;
-    }
-    .meter-paid {
-      background: var(--coral);
-      height: 100%;
-      border-left: 2px solid var(--border);
-      transition: width 0.25s ease;
-    }
-    .meter-paid.zero { border-left: none; }
 
-    /* Filter Deck */
-    .deck {
-      padding: 12px 16px;
+    /* Glass Buttons */
+    .btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-strong);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 var(--specular), 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--glass-elevated);
+      box-shadow: inset 0 1px 0 var(--specular), 0 8px 18px -6px rgba(15, 23, 42, 0.14);
+    }
+    .btn:active { transform: translateY(0) scale(0.985); }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #1283f5 0%, var(--accent) 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 8px 20px -6px rgba(0, 113, 227, 0.55);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #1d8eff 0%, var(--accent-hover) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 10px 24px -6px rgba(0, 113, 227, 0.65);
+    }
+    .btn-danger {
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px -6px rgba(225, 29, 72, 0.48);
+    }
+    .btn-danger:hover {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+    }
+    .btn-auth-ok {
+      color: var(--green);
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+    .btn-icon {
+      padding: 0 12px;
+    }
+
+    /* Hero Glass KPI Bento Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      position: relative;
+      border-radius: var(--r-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      overflow: hidden;
+      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 0.5px var(--glass-ring), var(--shadow-hover);
+    }
+    .kpi-card.clickable {
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+    }
+    .kpi-card.clickable:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: -36px;
+      right: -32px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      filter: blur(26px);
+      opacity: 0.24;
+      pointer-events: none;
+    }
+    .kpi-blue::before { background: var(--accent); }
+    .kpi-indigo::before { background: var(--indigo); }
+    .kpi-emerald::before { background: var(--green); }
+    .kpi-amber::before { background: var(--amber); }
+
+    .kpi-card.kpi-urgent {
+      border-color: var(--coral-border);
+      background: linear-gradient(145deg, var(--coral-soft) 0%, transparent 56%), var(--glass);
+    }
+    .kpi-card.kpi-urgent::before { background: var(--coral); opacity: 0.34; }
+    .kpi-card.kpi-soon {
+      border-color: var(--amber-border);
+      background: linear-gradient(145deg, var(--amber-soft) 0%, transparent 56%), var(--glass);
+    }
+    .kpi-card.kpi-soon::before { background: var(--amber); opacity: 0.32; }
+
+    .kpi-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .pills {
-      display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .pill {
-      height: 32px;
-      padding: 0 11px;
-      background: var(--card-alt);
-      color: var(--ink);
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      box-shadow: 2px 2px 0 var(--shadow);
+    .kpi-label {
       font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      font-weight: 600;
+      color: var(--ink-2);
+      letter-spacing: -0.005em;
     }
-    .pill:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
-    .pill.active {
-      background: var(--yellow);
-      color: var(--on-color);
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--shadow);
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .b-input, .b-select {
-      height: 34px;
-      padding: 0 10px;
-      background: var(--card);
-      color: var(--ink);
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      box-shadow: 2px 2px 0 var(--shadow);
-      font-family: var(--sans);
-      font-size: 12.5px;
+    .kpi-tag {
+      font-size: 10.5px;
       font-weight: 700;
-      outline: none;
+      padding: 2px 7px;
+      border-radius: var(--r-pill);
+      background: var(--neutral-soft);
+      color: var(--ink-2);
+      white-space: nowrap;
     }
-    .b-input:focus, .b-select:focus {
-      background: var(--card-alt);
-      box-shadow: 3px 3px 0 var(--shadow);
-    }
-    .b-input::placeholder { color: var(--ink-dim); font-weight: 600; }
-    .b-select option { background: var(--card); color: var(--ink); }
+    .kpi-tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .kpi-tag-green { background: var(--green-soft); color: var(--green); }
+    .kpi-tag-coral { background: var(--coral-soft); color: var(--coral); }
+    .kpi-tag-amber { background: var(--amber-soft); color: var(--amber); }
 
-    /* Card Stack List */
-    .cards-list {
+    .kpi-val-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .kpi-val.kpi-val-text {
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    .kpi-unit {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Filter Glass Deck */
+    .filter-deck {
+      border-radius: var(--r-card);
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .item-card {
-      background: var(--card);
-      border: 2.5px solid var(--border);
-      border-radius: 6px;
-      box-shadow: 4px 4px 0 var(--shadow);
-      padding: 14px 16px;
-      display: grid;
-      grid-template-columns: 44px minmax(0, 2fr) 154px 136px 116px;
+    .filter-row {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      flex-wrap: wrap;
     }
-    .item-card:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 6px 6px 0 var(--shadow);
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: var(--seg-track);
+      border: 1px solid var(--neutral-border);
     }
-    @media (max-width: 760px) {
-      .item-card {
-        grid-template-columns: 38px 1fr auto;
-        gap: 8px 10px;
-        padding: 13px;
-      }
-      .ic-due { grid-column: 2 / 3; }
-      .ic-cost { grid-column: 3 / 4; grid-row: 1 / 2; }
-      .ic-ops { grid-column: 3 / 4; grid-row: 2 / 3; }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--seg-active-bg);
+      color: var(--ink);
+      box-shadow: var(--seg-active-shadow);
     }
 
-    .idx-box {
-      width: 36px;
-      height: 36px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      background: var(--card-alt);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 12px;
-    }
-
-    .ic-main { min-width: 0; }
-    .ic-head {
+    .filter-tools {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .ic-name {
-      font-size: 15.5px;
-      font-weight: 900;
+    .search-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--ink-3);
+      pointer-events: none;
+      display: flex;
+    }
+    .glass-input, .glass-select {
+      height: 36px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--neutral-border);
+      background: var(--input-bg);
       color: var(--ink);
-      text-decoration: none;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
-    a.ic-name:hover {
-      background: var(--yellow);
-      color: var(--on-color);
-      padding: 0 3px;
-      margin: 0 -3px;
+    .glass-input {
+      padding: 0 14px 0 34px;
+      width: 210px;
     }
-    .cat-tag {
-      font-size: 10.5px;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 1px 7px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      color: var(--on-color);
+    .glass-select {
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .glass-input:focus, .glass-select:focus {
+      background: var(--input-focus-bg);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .glass-input::placeholder { color: var(--ink-3); }
+    .glass-select option { background: var(--opt-bg); color: var(--ink); }
+
+    /* Views */
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
+
+    /* Subscription Glass Rows */
+    .sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sub-card {
+      border-radius: var(--r-card);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+    }
+    .sub-card:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, var(--sheen) 0%, transparent 45%), var(--glass-strong);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 0.5px var(--glass-ring), var(--shadow-hover);
+    }
+    .sub-card.is-inactive {
+      opacity: 0.58;
+    }
+    .sub-card.is-inactive:hover {
+      opacity: 0.86;
+    }
+    .sub-card.is-inactive .sub-name {
+      text-decoration: line-through;
+      text-decoration-color: var(--ink-3);
+    }
+
+    .sub-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sub-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .cat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
       flex-shrink: 0;
     }
-    .cat-cloud { background: var(--sky); }
-    .cat-vps { background: var(--mint); }
-    .cat-domain { background: var(--lilac); }
-    .cat-ai { background: var(--yellow); }
-    .cat-other { background: var(--peach); }
+    .cat-dot.cat-ai { background: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18); }
+    .cat-dot.cat-cloud { background: #0071e3; box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18); }
+    .cat-dot.cat-vps { background: #0d9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18); }
+    .cat-dot.cat-domain { background: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18); }
+    .cat-dot.cat-media { background: #ec4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18); }
+    .cat-dot.cat-member { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+    .cat-dot.cat-other { background: #64748b; box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.18); }
 
-    .ic-note {
-      margin-top: 4px;
-      font-size: 12.5px;
-      color: var(--ink-dim);
+    .sub-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    a.sub-name:hover {
+      color: var(--accent);
+    }
+    .ext-arrow {
+      font-size: 12px;
+      opacity: 0.55;
+      transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
+    }
+    a.sub-name:hover .ext-arrow {
+      opacity: 1;
+      transform: translate(1.5px, -1.5px);
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
       font-weight: 600;
+      line-height: 1.4;
       white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .pill-status-auto {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .pill-status-expiring {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .pill-status-inactive {
+      color: var(--ink-3);
+      background: var(--neutral-soft);
+      border-color: var(--neutral-border);
+    }
+    .pill-meta {
+      color: var(--ink-2);
+      background: var(--neutral-soft);
+      border-color: var(--neutral-border);
+    }
+    .pill-tier {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+    }
+    .pill-bundle {
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-color: rgba(13, 148, 136, 0.25);
+    }
+
+    .sub-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .meta-note {
+      color: var(--ink-3);
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 460px;
     }
 
-    .ic-due { font-size: 12px; }
-    .due-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      font-weight: 900;
-      font-size: 11px;
-      color: var(--on-color);
-    }
-    .due-pill.free { background: var(--mint); }
-    .due-pill.ok { background: var(--sky); }
-    .due-pill.warn { background: var(--yellow); }
-    .due-pill.due { background: var(--coral); }
-    .due-date {
-      display: block;
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: var(--ink-dim);
-      font-weight: 700;
-    }
-
-    .ic-cost { text-align: right; }
-    .cost-num {
-      font-size: 17px;
-      font-weight: 900;
-    }
-    .cost-num.free {
-      display: inline-block;
-      background: var(--mint);
-      color: var(--on-color);
-      border: 2px solid var(--border);
-      padding: 1px 8px;
-      border-radius: 4px;
-      font-size: 13px;
-    }
-    .cost-sub {
-      margin-top: 3px;
-      font-size: 11px;
-      color: var(--ink-dim);
-      font-weight: 700;
-    }
-
-    .ic-ops {
+    /* Due Column */
+    .sub-due {
       display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      min-width: 132px;
+    }
+    .due-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .due-urgent {
+      color: var(--coral);
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+    }
+    .due-warn {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .due-ok {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .due-free {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+    .due-muted {
+      color: var(--ink-3);
+      background: var(--neutral-soft);
+      border-color: var(--neutral-border);
+    }
+    .due-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+    .bday-chip {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--neutral-soft);
+      color: var(--ink-2);
+      font-weight: 600;
+      font-size: 10.5px;
+    }
+
+    /* Price Column */
+    .sub-price {
+      text-align: right;
+      min-width: 126px;
+    }
+    .price-main {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .price-cycle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-left: 2px;
+    }
+    .price-pill-free {
+      display: inline-flex;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+    }
+    .price-pill-bundle {
+      display: inline-flex;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+    }
+    .price-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    /* Row Actions */
+    .row-ops {
+      display: flex;
+      align-items: center;
       justify-content: flex-end;
       gap: 6px;
     }
-    .op-btn {
+    .mini-btn {
       height: 30px;
-      padding: 0 9px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      background: var(--card-alt);
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--neutral-border);
+      background: var(--glass-subtle);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease), transform 0.16s var(--ease);
+    }
+    .mini-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+    .mini-btn.del:hover {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: var(--coral-border);
+    }
+
+    /* Prepaid Balances Grid */
+    .bal-toolbar-meta {
+      font-size: 12px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .bal-card {
+      border-radius: var(--r-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+    }
+    .bal-card:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(180deg, var(--sheen) 0%, transparent 45%), var(--glass-strong);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 0.5px var(--glass-ring), var(--shadow-hover);
+    }
+    .bal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bal-title-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bal-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--ink);
-      box-shadow: 2px 2px 0 var(--shadow);
-      font-size: 11.5px;
-      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    a.bal-name:hover { color: var(--accent); }
+    .bal-slug {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .bal-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .cat-pill-ai { background: rgba(139, 92, 246, 0.13); color: #7c3aed; border-color: rgba(139, 92, 246, 0.26); }
+    .cat-pill-gpu { background: var(--teal-soft); color: var(--teal); border-color: rgba(13, 148, 136, 0.26); }
+    .cat-pill-cloud { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .cat-pill-other { background: var(--neutral-soft); color: var(--ink-2); border-color: var(--neutral-border); }
+    [data-theme="dark"] .cat-pill-ai { color: #c4b5fd; }
+
+    .src-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .src-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .src-api { color: var(--green); background: var(--green-soft); border-color: var(--green-border); }
+    .src-manual { color: var(--ink-2); background: var(--neutral-soft); border-color: var(--neutral-border); }
+    .src-warn { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
+    .src-err { color: var(--coral); background: var(--coral-soft); border-color: var(--coral-border); }
+
+    .bal-figure-block {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bal-amount {
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .bal-amount.is-neg { color: var(--coral); }
+    .bal-amount.is-empty {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-3);
       cursor: pointer;
     }
-    .op-btn:hover { background: var(--sky); color: var(--on-color); }
-    .op-btn.del:hover { background: var(--coral); color: var(--on-color); }
-    .op-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+    .bal-amount.is-empty:hover { color: var(--accent); }
+    .bal-unit {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink-2);
+      margin-left: 3px;
+    }
+    .bal-usd-eq {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--neutral-soft);
+    }
 
-    .empty {
-      padding: 44px 16px;
+    .bal-detail {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--neutral-border);
+      font-size: 12px;
+      color: var(--ink-2);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+    }
+    .bal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid var(--neutral-border);
+    }
+    .bal-time {
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .privacy-note {
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      align-self: center;
       text-align: center;
-      font-weight: 900;
+    }
+
+    .empty-state {
+      border-radius: var(--r-card);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-title {
       font-size: 15px;
-      color: var(--ink-dim);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .empty-desc {
+      font-size: 13px;
+      color: var(--ink-3);
     }
 
     /* Footer */
     .foot {
-      padding: 12px 16px;
+      margin-top: 6px;
+      padding: 12px 18px;
+      border-radius: var(--r-card);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
       font-size: 11.5px;
-      font-weight: 800;
-      color: var(--ink-dim);
+      color: var(--ink-3);
+    }
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--neutral-soft);
+      border: 1px solid var(--neutral-border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
     }
 
-    /* Brutal Modals */
+    /* Glass Modals */
     .mask {
       position: fixed;
       inset: 0;
-      background: var(--mask);
+      z-index: 100;
+      background: var(--mask-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       place-items: center;
-      padding: 16px;
-      z-index: 100;
+      padding: 18px;
     }
     .mask.open { display: grid; }
     .modal {
       width: 100%;
-      max-width: 510px;
-      background: var(--card);
-      border: 3px solid var(--border);
-      border-radius: 6px;
-      box-shadow: 8px 8px 0 var(--shadow);
+      max-width: 580px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      background: var(--glass-elevated);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-modal);
       overflow: hidden;
+      animation: modalIn 0.22s var(--ease);
     }
-    .modal.sm { max-width: 390px; }
+    .modal.sm { max-width: 410px; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .modal-head {
-      background: var(--yellow);
-      color: var(--on-color);
-      padding: 12px 16px;
-      border-bottom: 2.5px solid var(--border);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--neutral-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
-    .modal-head.danger { background: var(--coral); }
     .modal-head h3 {
       margin: 0;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
-    .m-close {
-      background: var(--card);
-      color: var(--ink);
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      box-shadow: 2px 2px 0 var(--shadow);
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 900;
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--neutral-border);
+      background: var(--neutral-soft);
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1;
       cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.16s var(--ease), color 0.16s var(--ease);
+    }
+    .modal-close:hover { background: var(--coral-soft); color: var(--coral); }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
     }
     .modal-body {
-      padding: 16px;
+      padding: 18px 20px;
+      overflow-y: auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 14px;
     }
     .modal-body.one { grid-template-columns: 1fr; }
     .field {
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
     .field.full { grid-column: 1 / -1; }
     .field label {
-      font-size: 11.5px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
     }
     .field input, .field select {
-      height: 36px;
-      padding: 0 10px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      background: var(--card-alt);
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--r-input);
+      border: 1px solid var(--neutral-border);
+      background: var(--input-bg);
       color: var(--ink);
-      font: inherit;
-      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
       outline: none;
+      transition: border-color 0.16s var(--ease), background 0.16s var(--ease), box-shadow 0.16s var(--ease);
     }
     .field input:focus, .field select:focus {
-      background: var(--card);
-      box-shadow: 3px 3px 0 var(--shadow);
+      background: var(--input-focus-bg);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field select option { background: var(--opt-bg); color: var(--ink); }
+    .field-hint {
+      font-size: 11px;
+      color: var(--ink-3);
     }
     .modal-foot {
-      padding: 12px 16px;
-      border-top: 2.5px solid var(--border);
-      background: var(--card-alt);
+      padding: 14px 20px;
+      border-top: 1px solid var(--neutral-border);
+      background: var(--glass-subtle);
       display: flex;
       justify-content: flex-end;
       gap: 10px;
     }
 
-    /* Sticker Toast */
+    /* Glass Toast */
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--yellow);
-      color: var(--on-color);
-      border: 2.5px solid var(--border);
-      border-radius: 5px;
-      box-shadow: 4px 4px 0 var(--shadow);
-      padding: 10px 15px;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      background: var(--glass-elevated);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -10px rgba(15, 23, 42, 0.28);
+      color: var(--ink);
       font-size: 13px;
-      font-weight: 900;
-      display: none;
-      z-index: 200;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+      z-index: 220;
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
-    .toast.show { display: block; }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sub-card {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px 14px;
+      }
+      .sub-due { align-items: flex-start; grid-column: 1 / 2; }
+      .sub-price { grid-column: 2 / 3; grid-row: 1 / 2; }
+      .row-ops { grid-column: 2 / 3; grid-row: 2 / 3; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 12px 12px 52px; gap: 14px; }
+      .topbar { top: 8px; padding: 11px 12px; gap: 10px; }
+      .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
+      .nav-tab { flex: 1; justify-content: center; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-val { font-size: 25px; }
+      .glass-input { width: 100%; }
+      .search-box { flex: 1; min-width: 150px; }
+      .modal-body { grid-template-columns: 1fr; }
+      .bal-grid { grid-template-columns: 1fr; }
+      .meta-note { max-width: 100%; white-space: normal; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Top Poster Bar -->
-    <header class="bbox topbar">
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Floating Glass Top Navigation -->
+    <header class="glass topbar">
       <div class="brand">
-        <span class="logo-badge mono">BRUTAL-08</span>
-        <h1 class="brand-h1">SUBTRACKER</h1>
-        <span class="status-sticker mono"><i></i><span id="dbMeta">PG-18 ONLINE</span></span>
+        <div class="app-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="4"></rect>
+            <path d="M3 10h18"></path>
+            <path d="M7.5 15h3"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-name">SubTracker</h1>
+            <span class="glass-badge">GLASS v9</span>
+            <span class="pg-pill tabular" id="pgPill"><span class="pg-dot"></span><span id="pgVer">PG 18</span></span>
+          </div>
+          <div class="brand-sub-row">
+            <span>LIQUID GLASS</span>
+            <span>·</span>
+            <span>账单与充值余额中枢</span>
+          </div>
+        </div>
       </div>
-      <div class="actions">
-        <button class="btn" id="themeBtn" onclick="toggleTheme()"><span id="themeTxt">ZINE-NIGHT</span></button>
-        <button class="btn" id="authBtn" onclick="openAuthModal()"><span id="authTxt">🔒 LOCK</span></button>
-        <button class="btn btn-yellow" onclick="openCreateModal()">+ 新增订阅 [N]</button>
+
+      <nav class="nav-tabs" role="tablist" aria-label="主视图切换">
+        <button class="nav-tab active" id="tabBtnSub" role="tab" aria-selected="true" onclick="switchTab('subs')">
+          <span>订阅账单</span>
+          <span class="tab-cnt tabular" id="tabSubCount">0</span>
+        </button>
+        <button class="nav-tab" id="tabBtnBal" role="tab" aria-selected="false" onclick="switchTab('balances')">
+          <span>充值余额</span>
+          <span class="tab-cnt tabular" id="tabBalCount">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-icon" id="themeBtn" onclick="toggleTheme()" title="切换浅色晨霜 / 深色极光主题">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLbl">极光暗色</span>
+        </button>
+        <button class="btn" id="authBtn" style="display:none" onclick="openAuthModal()">
+          <span id="authTxt">🔒 口令</span>
+        </button>
+        <button class="btn btn-primary" id="primaryAddBtn" onclick="openPrimaryCreate()">+ 新增订阅</button>
       </div>
     </header>
 
-    <!-- 4 Color-Blocked Metric Cards -->
-    <section class="stats-grid">
-      <div class="scard c1">
-        <div class="sk mono">MONTHLY BURN</div>
-        <div class="sv mono" id="mUsd">$0.00</div>
-        <div class="ss mono" id="mCny">≈ ¥0.00 / 月</div>
-      </div>
-      <div class="scard c2">
-        <div class="sk mono">ANNUALIZED</div>
-        <div class="sv mono" id="yUsd">$0.00</div>
-        <div class="ss">按周期折算年化</div>
-      </div>
-      <div class="scard c3">
-        <div class="sk mono">ACTIVE ITEMS</div>
-        <div class="sv mono" id="totalCnt">00</div>
-        <div class="ss" id="splitCnt">免费 0 · 付费 0</div>
-      </div>
-      <div class="scard c4">
-        <div class="sk mono">NEXT DUE</div>
-        <div class="sv sm" id="nextName">暂无待续费</div>
-        <div class="ss mono" id="nextSub">ALL CLEAR</div>
-      </div>
+    <!-- Hero Glass KPI Row (4 Frosted Bento Tiles) -->
+    <section class="kpi-grid" aria-label="关键财务指标">
+      <article class="glass kpi-card kpi-blue">
+        <div class="kpi-top">
+          <span class="kpi-label">自动续费 / 月</span>
+          <span class="kpi-tag kpi-tag-blue">AUTO-RENEW</span>
+        </div>
+        <div class="kpi-val-wrap">
+          <div class="kpi-val tabular" id="kpiAutoUsd">$0.00</div>
+          <span class="kpi-unit">/月</span>
+        </div>
+        <div class="kpi-sub tabular" id="kpiAutoSub">约 ¥0.00/月 · 0 项自动扣费</div>
+      </article>
+
+      <article class="glass kpi-card kpi-indigo">
+        <div class="kpi-top">
+          <span class="kpi-label">有效订阅月均 / 年化</span>
+          <span class="kpi-tag tabular" id="kpiYearlyTag">年化 $0.00</span>
+        </div>
+        <div class="kpi-val-wrap">
+          <div class="kpi-val tabular" id="kpiActiveUsd">$0.00</div>
+          <span class="kpi-unit">/月</span>
+        </div>
+        <div class="kpi-sub tabular" id="kpiActiveSub">含年费折算 · 停订项已排除</div>
+      </article>
+
+      <button type="button" class="glass kpi-card kpi-emerald clickable" onclick="switchTab('balances')" title="点击切换到充值余额视图">
+        <div class="kpi-top">
+          <span class="kpi-label">充值钱包总余额</span>
+          <span class="kpi-tag kpi-tag-green">查看余额 ›</span>
+        </div>
+        <div class="kpi-val-wrap">
+          <div class="kpi-val tabular" id="kpiBalUsd">$0.00</div>
+        </div>
+        <div class="kpi-sub tabular" id="kpiBalSub">约 ¥0.00 · 0 个充值平台</div>
+      </button>
+
+      <article class="glass kpi-card kpi-amber" id="kpiNextCard">
+        <div class="kpi-top">
+          <span class="kpi-label">最近续费提醒</span>
+          <span class="kpi-tag" id="kpiNextTag">正常</span>
+        </div>
+        <div class="kpi-val-wrap">
+          <div class="kpi-val kpi-val-text" id="kpiNextName">暂无待续费</div>
+        </div>
+        <div class="kpi-sub tabular" id="kpiNextSub">全部项目状态良好</div>
+      </article>
     </section>
 
-    <!-- Striped Ratio Strip -->
-    <section class="bbox ratio-box">
-      <span class="ratio-lbl mono" id="ratioTxt">FREE 0% / PAID 0%</span>
-      <div class="meter-track" aria-hidden="true">
-        <div class="meter-free" id="barFree" style="width:100%"></div>
-        <div class="meter-paid zero" id="barPaid" style="width:0%"></div>
-      </div>
-      <span class="mono" style="font-size:11px;font-weight:900;">NEO-BRUTAL EDITION</span>
-    </section>
+    <!-- Tab 1: 订阅账单 -->
+    <main class="tab-panel active" id="panelSubs" role="tabpanel" aria-labelledby="tabBtnSub">
+      <section class="glass filter-deck">
+        <div class="filter-row">
+          <div class="seg-group" id="subCatGroup" role="group" aria-label="分类筛选">
+            <button class="seg-btn active" data-cat="all" onclick="setSubCat('all')">全部</button>
+            <button class="seg-btn" data-cat="ai" onclick="setSubCat('ai')">AI</button>
+            <button class="seg-btn" data-cat="cloud_vps" onclick="setSubCat('cloud_vps')">云/VPS</button>
+            <button class="seg-btn" data-cat="domain" onclick="setSubCat('domain')">域名</button>
+            <button class="seg-btn" data-cat="media" onclick="setSubCat('media')">影音</button>
+            <button class="seg-btn" data-cat="member" onclick="setSubCat('member')">会员</button>
+            <button class="seg-btn" data-cat="other" onclick="setSubCat('other')">其他</button>
+          </div>
+          <div class="filter-tools">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              </span>
+              <input class="glass-input" id="subSearch" placeholder="搜索服务、付款方式、备注…" oninput="renderSubs()" />
+            </div>
+            <select class="glass-select" id="subSort" onchange="renderSubs()" aria-label="排序方式">
+              <option value="due">按到期日</option>
+              <option value="price_desc">按月费</option>
+              <option value="newest">按最新</option>
+            </select>
+          </div>
+        </div>
 
-    <!-- Filter Deck -->
-    <section class="bbox deck">
-      <div class="pills" id="catPills">
-        <button class="pill active" data-cat="all" onclick="setCat('all')">全部</button>
-        <button class="pill" data-cat="cloud" onclick="setCat('cloud')">云平台</button>
-        <button class="pill" data-cat="vps" onclick="setCat('vps')">服务器</button>
-        <button class="pill" data-cat="domain" onclick="setCat('domain')">域名</button>
-        <button class="pill" data-cat="ai" onclick="setCat('ai')">AI</button>
-        <button class="pill" data-cat="other" onclick="setCat('other')">其他</button>
-      </div>
-      <div class="controls">
-        <input class="b-input" id="searchInput" style="width:170px;" placeholder="搜索名称或备注…" oninput="renderList()" />
-        <select class="b-select" id="sortSelect" onchange="renderList()">
-          <option value="due">按到期时间</option>
-          <option value="price_desc">按月费从高到低</option>
-          <option value="newest">按最新创建</option>
-        </select>
-      </div>
-    </section>
+        <div class="filter-row">
+          <div class="seg-group" id="subStatusGroup" role="group" aria-label="状态筛选">
+            <button class="seg-btn active" data-status="all" onclick="setSubStatus('all')">全部状态</button>
+            <button class="seg-btn" data-status="auto_renew" onclick="setSubStatus('auto_renew')">自动续费</button>
+            <button class="seg-btn" data-status="expiring" onclick="setSubStatus('expiring')">有效期内(已关续)</button>
+            <button class="seg-btn" data-status="inactive" onclick="setSubStatus('inactive')">已停订</button>
+          </div>
+          <div class="bal-toolbar-meta tabular" id="subCountHint">共 0 项</div>
+        </div>
+      </section>
 
-    <!-- Card Stack Subscriptions -->
-    <section class="cards-list" id="listWrap">
-      <div class="bbox empty">LOADING...</div>
-    </section>
+      <section class="sub-list" id="subListWrap">
+        <div class="glass empty-state">
+          <div class="empty-title">正在同步订阅账单…</div>
+        </div>
+      </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="bbox foot mono">
-      <span>GO + POSTGRESQL 18 // NORTHFLANK US-CENTRAL</span>
-      <span>KEYS: [N] NEW · [ESC] CLOSE · NOINDEX/NOAI</span>
+    <!-- Tab 2: 充值余额 -->
+    <main class="tab-panel" id="panelBalances" role="tabpanel" aria-labelledby="tabBtnBal">
+      <section class="glass filter-deck">
+        <div class="filter-row">
+          <div class="seg-group" id="balCatGroup" role="group" aria-label="平台分类">
+            <button class="seg-btn active" data-bcat="all" onclick="setBalCat('all')">全部平台</button>
+            <button class="seg-btn" data-bcat="ai" onclick="setBalCat('ai')">AI</button>
+            <button class="seg-btn" data-bcat="gpu" onclick="setBalCat('gpu')">GPU</button>
+            <button class="seg-btn" data-bcat="cloud" onclick="setBalCat('cloud')">云平台</button>
+            <button class="seg-btn" data-bcat="other" onclick="setBalCat('other')">其他</button>
+          </div>
+
+          <div class="filter-tools">
+            <div class="seg-group" id="balSrcGroup" role="group" aria-label="数据来源">
+              <button class="seg-btn active" data-bsrc="all" onclick="setBalSrc('all')">全部来源</button>
+              <button class="seg-btn" data-bsrc="api" onclick="setBalSrc('api')">API 实时</button>
+              <button class="seg-btn" data-bsrc="manual" onclick="setBalSrc('manual')">手动登记</button>
+            </div>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              </span>
+              <input class="glass-input" id="balSearch" placeholder="搜索平台或明细…" oninput="renderBalances()" />
+            </div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="bal-toolbar-meta tabular" id="balMetaSummary">API 实时 0 · 手动登记 0</div>
+          <div class="bal-toolbar-meta tabular">
+            <span id="balLastSync">最近同步：—</span>
+            <button type="button" class="mini-btn" onclick="loadAll(true)">刷新</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bal-grid" id="balGridWrap">
+        <div class="glass empty-state" style="grid-column:1/-1;">
+          <div class="empty-title">正在读取充值余额…</div>
+        </div>
+      </section>
+
+      <div class="glass privacy-note">
+        <span>🔐 密钥仅留在本地 jpa 主机只读采集，公网服务器不存储任何第三方 API Key</span>
+      </div>
+    </main>
+
+    <!-- Quiet Glass Footer -->
+    <footer class="glass foot">
+      <span>SubTracker · Liquid Glass v9 · PostgreSQL 18</span>
+      <span>快捷键：<span class="kbd">N</span> 新增当前视图条目 · <span class="kbd">ESC</span> 关闭弹窗</span>
     </footer>
   </div>
 
-  <!-- Create / Edit Modal -->
-  <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
-    <div class="modal" role="dialog" aria-modal="true">
+  <!-- Subscription Create / Edit Modal -->
+  <div class="mask" id="subMask" onclick="maskClose(event, 'subMask')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
       <div class="modal-head">
-        <h3 id="modalTitle">新增订阅条目</h3>
-        <button class="m-close mono" onclick="closeMask('editMask')">ESC</button>
+        <h3 id="subModalTitle">新增订阅</h3>
+        <button type="button" class="modal-close" onclick="closeMask('subMask')" aria-label="关闭">✕</button>
       </div>
-      <form id="subForm" onsubmit="submitForm(event)">
-        <input type="hidden" id="editId" />
+      <form class="modal-form" id="subForm" onsubmit="submitSubForm(event)">
+        <input type="hidden" id="sId" />
         <div class="modal-body">
           <div class="field full">
-            <label>服务名称 *</label>
-            <input id="fName" required placeholder="Fly.io / 域名 / ChatGPT" />
+            <label for="sName">服务名称 *</label>
+            <input id="sName" required maxlength="120" placeholder="例如：ChatGPT Plus / Cloudflare / 百度网盘" />
           </div>
+
           <div class="field">
-            <label>分类</label>
-            <select id="fCat">
-              <option value="cloud">云平台 (CLOUD)</option>
+            <label for="sCat">分类</label>
+            <select id="sCat">
+              <option value="ai">AI 服务</option>
+              <option value="cloud">云平台 (Cloud)</option>
               <option value="vps">服务器 (VPS)</option>
-              <option value="domain">域名 (DOMAIN)</option>
-              <option value="ai">AI 服务 (AI)</option>
-              <option value="other">其他 (OTHER)</option>
+              <option value="domain">域名</option>
+              <option value="media">影音娱乐</option>
+              <option value="member">会员权益</option>
+              <option value="other">其他</option>
             </select>
           </div>
+
           <div class="field">
-            <label>计费周期</label>
-            <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
-              <option value="free">永久免费</option>
+            <label for="sStatus">续费状态</label>
+            <select id="sStatus">
+              <option value="auto_renew">自动续费</option>
+              <option value="expiring">有效期内（已关续费）</option>
+              <option value="inactive">已停订</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sRegion">区域 / 账号区</label>
+            <input id="sRegion" placeholder="例如：美国 / 新加坡 / 日本 / 国区" />
+          </div>
+
+          <div class="field">
+            <label for="sTier">套餐档位</label>
+            <input id="sTier" placeholder="例如：Plus / Pro / SVIP / 88VIP" />
+          </div>
+
+          <div class="field">
+            <label for="sPrice">金额</label>
+            <input id="sPrice" type="number" step="0.01" min="0" value="0" class="tabular" />
+          </div>
+
+          <div class="field">
+            <label for="sCur">币种</label>
+            <select id="sCur" class="tabular">
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="HKD">HKD (HK$)</option>
+              <option value="JPY">JPY (¥)</option>
+              <option value="SGD">SGD (S$)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sCycle">计费周期</label>
+            <select id="sCycle" onchange="if(this.value==='free')document.getElementById('sPrice').value='0'">
               <option value="monthly">月付</option>
               <option value="quarterly">季付</option>
               <option value="yearly">年付</option>
               <option value="one_time">一次性</option>
+              <option value="free">永久免费</option>
             </select>
           </div>
+
           <div class="field">
-            <label>金额</label>
-            <input id="fPrice" type="number" step="0.01" min="0" value="0" class="mono" />
+            <label for="sBday">每月扣费日 (1-31)</label>
+            <input id="sBday" type="number" min="1" max="31" step="1" placeholder="选填，如 23" class="tabular" />
           </div>
+
           <div class="field">
-            <label>币种</label>
-            <select id="fCur" class="mono">
-              <option value="USD">USD ($)</option>
-              <option value="CNY">CNY (¥)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="HKD">HKD (HK$)</option>
-              <option value="JPY">JPY (¥)</option>
-            </select>
+            <label for="sStart">开通 / 起始日期</label>
+            <input id="sStart" type="date" class="tabular" />
           </div>
+
           <div class="field">
-            <label>下次续费日期</label>
-            <input id="fDue" type="date" class="mono" />
+            <label for="sDue">下次续费 / 到期日</label>
+            <input id="sDue" type="date" class="tabular" />
           </div>
+
           <div class="field">
-            <label>控制台链接</label>
-            <input id="fUrl" placeholder="https://..." />
+            <label for="sPay">付款方式</label>
+            <input id="sPay" placeholder="例如：美区 Apple 订阅 / 招行 Visa" />
           </div>
+
+          <div class="field">
+            <label for="sBundle">打包分组</label>
+            <input id="sBundle" placeholder="例如：京东Plus+网易云打包（独立项留空）" />
+          </div>
+
           <div class="field full">
-            <label>备注</label>
-            <input id="fNote" placeholder="规格、绑定账号或续费备忘" />
+            <label for="sUrl">管理 / 账单链接</label>
+            <input id="sUrl" type="url" placeholder="https://..." />
+          </div>
+
+          <div class="field full">
+            <label for="sNote">备注</label>
+            <input id="sNote" placeholder="绑定账号、取消提醒或套餐细则" />
           </div>
         </div>
         <div class="modal-foot">
-          <button type="button" class="btn" onclick="closeMask('editMask')">取消</button>
-          <button type="submit" class="btn btn-mint">保存到 PG18</button>
+          <button type="button" class="btn" onclick="closeMask('subMask')">取消</button>
+          <button type="submit" class="btn btn-primary" id="subSaveBtn">保存订阅</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Auth Modal -->
-  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
-    <div class="modal sm" role="dialog" aria-modal="true">
+  <!-- Balance Create / Edit Modal -->
+  <div class="mask" id="balMask" onclick="maskClose(event, 'balMask')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="balModalTitle">
       <div class="modal-head">
-        <h3>解锁管理口令</h3>
-        <button class="m-close mono" onclick="closeMask('authMask')">ESC</button>
+        <h3 id="balModalTitle">新增充值平台余额</h3>
+        <button type="button" class="modal-close" onclick="closeMask('balMask')" aria-label="关闭">✕</button>
       </div>
-      <form onsubmit="saveAuth(event)">
-        <div class="modal-body one">
+      <form class="modal-form" id="balForm" onsubmit="submitBalForm(event)">
+        <input type="hidden" id="bId" />
+        <div class="modal-body">
           <div class="field">
-            <label>ADMIN_PASS（仅保存在本地浏览器）</label>
-            <input id="authInput" type="password" autocomplete="current-password" placeholder="留空清除口令" class="mono" />
+            <label for="bDisplayName">平台显示名称 *</label>
+            <input id="bDisplayName" required maxlength="100" placeholder="例如：阿里云百炼 / DeepSeek API" oninput="autoSlugProvider()" />
+          </div>
+
+          <div class="field">
+            <label for="bProvider">平台标识 (provider)</label>
+            <input id="bProvider" maxlength="64" placeholder="留空自动生成，如 aliyun-bailian" class="mono" oninput="providerTouched=true" />
+          </div>
+
+          <div class="field">
+            <label for="bCat">分类</label>
+            <select id="bCat">
+              <option value="ai">AI 模型 API</option>
+              <option value="gpu">GPU 算力</option>
+              <option value="cloud">云平台</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bCur">币种</label>
+            <select id="bCur" class="tabular">
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="HKD">HKD (HK$)</option>
+              <option value="JPY">JPY (¥)</option>
+              <option value="CU">CU (Colab 算力单元)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bBalance">当前余额</label>
+            <input id="bBalance" type="number" step="0.01" placeholder="留空表示待手动填写" class="tabular" />
+            <span class="field-hint">支持填 0 或负数（欠费）；留空将显示「手动填写」</span>
+          </div>
+
+          <div class="field">
+            <label for="bSource">数据来源</label>
+            <select id="bSource">
+              <option value="manual">手动登记 (manual)</option>
+              <option value="api">API 实时采集 (api)</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="bStatus">采集 / 核对状态</label>
+            <select id="bStatus">
+              <option value="manual">手动维护 (manual)</option>
+              <option value="ok">正常 (ok)</option>
+              <option value="unsupported">官方无余额接口 (unsupported)</option>
+              <option value="error">查询异常 (error)</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="bUrl">控制台账单链接</label>
+            <input id="bUrl" type="url" placeholder="https://..." />
+          </div>
+
+          <div class="field full">
+            <label for="bDetail">余额明细 / 备注</label>
+            <input id="bDetail" placeholder="例如：充值 ¥50.00 · 赠金 ¥10.00 或 GCP 试用赠金剩余" />
           </div>
         </div>
         <div class="modal-foot">
-          <button type="button" class="btn" onclick="closeMask('authMask')">取消</button>
-          <button type="submit" class="btn btn-yellow">解锁</button>
+          <button type="button" class="btn" onclick="closeMask('balMask')">取消</button>
+          <button type="submit" class="btn btn-primary" id="balSaveBtn">保存余额</button>
         </div>
       </form>
     </div>
@@ -800,299 +1701,968 @@
 
   <!-- Delete Confirm Modal -->
   <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
-    <div class="modal sm" role="dialog" aria-modal="true">
-      <div class="modal-head danger">
-        <h3>确认删除！</h3>
-        <button class="m-close mono" onclick="closeMask('delMask')">ESC</button>
+    <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="delModalTitle">
+      <div class="modal-head">
+        <h3 id="delModalTitle">确认删除</h3>
+        <button type="button" class="modal-close" onclick="closeMask('delMask')" aria-label="关闭">✕</button>
       </div>
       <div class="modal-body one">
-        <div id="delDesc" style="font-size:13.5px;font-weight:700;line-height:1.6;">确定删除？</div>
+        <div id="delDesc" style="font-size:14px;color:var(--ink);line-height:1.6;">确认删除该记录吗？</div>
+        <div style="font-size:12px;color:var(--ink-3);">此操作将从 PostgreSQL 数据库永久移除，无法撤销。</div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn" onclick="closeMask('delMask')">保留</button>
-        <button type="button" class="btn btn-coral" onclick="confirmDelete()">确认删除</button>
+        <button type="button" class="btn btn-danger" onclick="confirmDelete()">确认删除</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Conditional Auth Modal -->
+  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
+    <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <h3 id="authModalTitle">管理口令验证</h3>
+        <button type="button" class="modal-close" onclick="closeMask('authMask')" aria-label="关闭">✕</button>
+      </div>
+      <form class="modal-form" onsubmit="saveAuth(event)">
+        <div class="modal-body one">
+          <div class="field">
+            <label for="authInput">ADMIN_PASS（仅保存在本地浏览器）</label>
+            <input id="authInput" type="password" autocomplete="current-password" placeholder="输入管理口令，留空则清除" class="mono" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" onclick="closeMask('authMask')">取消</button>
+          <button type="submit" class="btn btn-primary">确认</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    let allItems = [];
-    let activeCat = "all";
-    let pendingDelId = null;
+    let allSubs = [];
+    let subSummary = {};
+    let allBalances = [];
+    let balSummary = {};
+    let balAvailable = true;
 
-    const CAT_TAG = { cloud: "CLOUD", vps: "VPS", domain: "DOMAIN", ai: "AI", other: "OTHER" };
-    const CYCLE_LBL = { free: "免费", monthly: "月付", quarterly: "季付", yearly: "年付", one_time: "买断" };
-    const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
+    let activeTab = "subs";
+    let subCat = "all";
+    let subStatus = "all";
+    let balCat = "all";
+    let balSrc = "all";
+    let pendingDel = null; // { kind: "sub" | "bal", id: number }
+    let providerTouched = false;
+    let authRequired = false;
+
+    const THEME_KEY = "subtracker_glass_theme";
+    const PASS_KEY = "subtracker_pass";
+
+    const CUR_SYM = {
+      USD: "$",
+      CNY: "¥",
+      EUR: "€",
+      GBP: "£",
+      HKD: "HK$",
+      JPY: "¥",
+      SGD: "S$",
+      TWD: "NT$"
+    };
+    const CYCLE_SUFFIX = {
+      monthly: "/月",
+      quarterly: "/季",
+      yearly: "/年",
+      one_time: " 一次性",
+      free: " 免费"
+    };
+    const SUB_CAT_LBL = {
+      ai: "AI",
+      cloud: "云平台",
+      vps: "VPS",
+      domain: "域名",
+      media: "影音",
+      member: "会员",
+      other: "其他"
+    };
+    const BAL_CAT_LBL = {
+      ai: "AI",
+      gpu: "GPU",
+      cloud: "CLOUD",
+      other: "OTHER"
+    };
+    const SUB_STATUS_META = {
+      auto_renew: { label: "自动续费", cls: "pill-status-auto" },
+      expiring: { label: "已关续费", cls: "pill-status-expiring" },
+      inactive: { label: "已停订", cls: "pill-status-inactive" }
+    };
+
+    const SUN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
+    const MOON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function safeUrl(u) {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
+    }
+
+    function fmtFixed(n, digits = 2) {
+      const v = Number(n);
+      return Number.isFinite(v) ? v.toFixed(digits) : "0.00";
+    }
+
+    function fmtNativePrice(n) {
+      const v = Number(n);
+      if (!Number.isFinite(v)) return "0";
+      return Math.abs(v - Math.round(v)) < 1e-6 ? String(Math.round(v)) : v.toFixed(2);
+    }
+
+    function curSym(cur) {
+      const c = String(cur || "USD").toUpperCase();
+      return CUR_SYM[c] || (c + " ");
+    }
+
+    function ensureSelectOption(sel, value) {
+      if (!value) return;
+      const exists = Array.from(sel.options).some(o => o.value === value);
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = value;
+        sel.appendChild(opt);
+      }
+      sel.value = value;
+    }
+
+    /* Theme */
+    function applyTheme(t) {
+      const mode = t === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", mode);
+      document.getElementById("themeIcon").innerHTML = mode === "dark" ? SUN_SVG : MOON_SVG;
+      document.getElementById("themeLbl").textContent = mode === "dark" ? "晨霜浅色" : "极光暗色";
+    }
 
     function initTheme() {
-      const t = localStorage.getItem("subtracker_brutal_theme") || "light";
-      document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("themeTxt").textContent = t === "dark" ? "POP-DAY" : "ZINE-NIGHT";
+      const saved = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(saved);
     }
+
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("subtracker_brutal_theme", next);
-      document.getElementById("themeTxt").textContent = next === "dark" ? "POP-DAY" : "ZINE-NIGHT";
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
     }
 
-    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
-    function updateAuthUI() {
-      const ok = !!getPass();
-      const btn = document.getElementById("authBtn");
-      document.getElementById("authTxt").textContent = ok ? "🔓 ARMED" : "🔒 LOCK";
-      btn.classList.toggle("btn-mint", ok);
+    /* Conditional Auth */
+    function getPass() {
+      return localStorage.getItem(PASS_KEY) || "";
     }
+
+    function syncAuthVisibility() {
+      const btn = document.getElementById("authBtn");
+      if (!authRequired) {
+        btn.style.display = "none";
+        return;
+      }
+      btn.style.display = "inline-flex";
+      const hasPass = !!getPass();
+      document.getElementById("authTxt").textContent = hasPass ? "🔓 已解锁" : "🔒 口令";
+      btn.classList.toggle("btn-auth-ok", hasPass);
+    }
+
     function openAuthModal() {
       document.getElementById("authInput").value = getPass();
       openMask("authMask");
       setTimeout(() => document.getElementById("authInput").focus(), 30);
     }
+
     function saveAuth(e) {
       e.preventDefault();
       const v = document.getElementById("authInput").value.trim();
-      if (v) localStorage.setItem("subtracker_pass", v);
-      else localStorage.removeItem("subtracker_pass");
-      updateAuthUI();
+      if (v) localStorage.setItem(PASS_KEY, v);
+      else localStorage.removeItem(PASS_KEY);
+      syncAuthVisibility();
       closeMask("authMask");
-      toast(v ? "口令已解锁！" : "口令已清除");
+      toast(v ? "管理口令已保存" : "管理口令已清除");
     }
 
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-    function safeUrl(u) {
-      const s = String(u || "").trim();
-      return /^https?:\/\//i.test(s) ? s : "";
-    }
+    /* Toast & Masks */
     function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = "⚡ " + msg;
+      el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2300);
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2400);
     }
-    function openMask(id) { document.getElementById(id).classList.add("open"); }
-    function closeMask(id) { document.getElementById(id).classList.remove("open"); }
-    function maskClose(e, id) { if (e.target.id === id) closeMask(id); }
 
-    function openCreateModal() {
-      document.getElementById("editId").value = "";
-      document.getElementById("modalTitle").textContent = "新增订阅条目";
-      document.getElementById("subForm").reset();
-      openMask("editMask");
-      setTimeout(() => document.getElementById("fName").focus(), 30);
+    function openMask(id) {
+      document.getElementById(id).classList.add("open");
     }
-    function openEditModal(id) {
-      const it = allItems.find(x => x.id === id);
-      if (!it) return;
-      document.getElementById("editId").value = it.id;
-      document.getElementById("modalTitle").textContent = "编辑条目 #" + it.id;
-      document.getElementById("fName").value = it.name;
-      document.getElementById("fCat").value = it.category || "cloud";
-      document.getElementById("fCycle").value = it.cycle || "monthly";
-      document.getElementById("fPrice").value = it.price;
-      document.getElementById("fCur").value = it.currency || "USD";
-      document.getElementById("fDue").value = it.next_due_date || "";
-      document.getElementById("fUrl").value = it.url || "";
-      document.getElementById("fNote").value = it.note || "";
-      openMask("editMask");
+
+    function closeMask(id) {
+      document.getElementById(id).classList.remove("open");
     }
-    function askDelete(id) {
-      const it = allItems.find(x => x.id === id);
-      if (!it) return;
-      pendingDelId = id;
-      document.getElementById("delDesc").textContent = `确认从 PostgreSQL 18 永久删除「${it.name}」吗？`;
-      openMask("delMask");
+
+    function maskClose(e, id) {
+      if (e.target.id === id) closeMask(id);
     }
-    async function confirmDelete() {
-      if (!pendingDelId) return;
-      const id = pendingDelId;
-      closeMask("delMask");
-      const res = await fetch("/api/subscriptions/" + id, {
-        method: "DELETE",
-        headers: { "X-Admin-Pass": getPass() },
+
+    /* Tab Switching */
+    function switchTab(tab) {
+      activeTab = tab === "balances" ? "balances" : "subs";
+      const isSub = activeTab === "subs";
+      document.getElementById("tabBtnSub").classList.toggle("active", isSub);
+      document.getElementById("tabBtnSub").setAttribute("aria-selected", String(isSub));
+      document.getElementById("tabBtnBal").classList.toggle("active", !isSub);
+      document.getElementById("tabBtnBal").setAttribute("aria-selected", String(!isSub));
+      document.getElementById("panelSubs").classList.toggle("active", isSub);
+      document.getElementById("panelBalances").classList.toggle("active", !isSub);
+      document.getElementById("primaryAddBtn").textContent = isSub ? "+ 新增订阅" : "+ 新增余额";
+    }
+
+    function openPrimaryCreate() {
+      if (activeTab === "balances") openCreateBalModal();
+      else openCreateSubModal();
+    }
+
+    /* Filters */
+    function setSubCat(cat) {
+      subCat = cat;
+      document.querySelectorAll("#subCatGroup .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === cat);
       });
-      const data = await res.json();
-      if (!res.ok) {
-        toast("删除失败：" + (data.error || res.status));
-        if (res.status === 401) openAuthModal();
-        return;
-      }
-      toast("已删除！");
-      loadAll();
+      renderSubs();
     }
-    async function submitForm(e) {
-      e.preventDefault();
-      const id = document.getElementById("editId").value;
-      const body = {
-        name: document.getElementById("fName").value,
-        category: document.getElementById("fCat").value,
-        cycle: document.getElementById("fCycle").value,
-        price: parseFloat(document.getElementById("fPrice").value || "0"),
-        currency: document.getElementById("fCur").value,
-        next_due_date: document.getElementById("fDue").value,
-        url: document.getElementById("fUrl").value,
-        note: document.getElementById("fNote").value,
-      };
-      const res = await fetch(id ? "/api/subscriptions/" + id : "/api/subscriptions", {
-        method: id ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
-        body: JSON.stringify(body),
+
+    function setSubStatus(status) {
+      subStatus = status;
+      document.querySelectorAll("#subStatusGroup .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.status === status);
       });
-      const data = await res.json();
-      if (!res.ok) {
-        toast("保存失败：" + (data.error || res.status));
-        if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
-        return;
-      }
-      closeMask("editMask");
-      toast(id ? "已更新！" : "已写入 PG18！");
-      loadAll();
+      renderSubs();
     }
 
-    function setCat(cat) {
-      activeCat = cat;
-      document.querySelectorAll("#catPills .pill").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
-      renderList();
+    function setBalCat(cat) {
+      balCat = cat;
+      document.querySelectorAll("#balCatGroup .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.bcat === cat);
+      });
+      renderBalances();
     }
 
-    function renderRatio(freeCnt, paidCnt) {
-      const total = freeCnt + paidCnt;
-      const paidPct = total ? Math.round((paidCnt / total) * 100) : 0;
-      const freePct = total ? (100 - paidPct) : 0;
-      document.getElementById("barFree").style.width = (total ? freePct : 100) + "%";
-      const bp = document.getElementById("barPaid");
-      bp.style.width = paidPct + "%";
-      bp.classList.toggle("zero", paidPct === 0);
-      document.getElementById("ratioTxt").textContent = `FREE ${freePct}% / PAID ${paidPct}%`;
+    function setBalSrc(src) {
+      balSrc = src;
+      document.querySelectorAll("#balSrcGroup .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.bsrc === src);
+      });
+      renderBalances();
     }
 
-    function dueHtml(it) {
-      if (!it.next_due_date) {
-        return `<span class="due-pill free">长期有效</span><span class="due-date mono">NO EXPIRY</span>`;
-      }
-      if (it.days_left < 0) {
-        return `<span class="due-pill due">已逾期 ${Math.abs(it.days_left)} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
-      }
-      if (it.days_left === 0) {
-        return `<span class="due-pill due">今日到期!</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
-      }
-      if (it.days_left <= 7) {
-        return `<span class="due-pill warn">剩 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
-      }
-      return `<span class="due-pill ok">剩 ${it.days_left} 天</span><span class="due-date mono">${esc(it.next_due_date)}</span>`;
+    /* Relative + Formatted Timestamp */
+    function fmtTimestamp(iso) {
+      if (!iso) return { text: "尚未记录", full: "" };
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return { text: String(iso), full: String(iso) };
+      const diffMs = Date.now() - d.getTime();
+      const diffMin = Math.floor(diffMs / 60000);
+      let rel = "";
+      if (diffMs < 0) rel = "刚刚";
+      else if (diffMin < 1) rel = "刚刚";
+      else if (diffMin < 60) rel = diffMin + " 分钟前";
+      else if (diffMin < 1440) rel = Math.floor(diffMin / 60) + " 小时前";
+      else rel = Math.floor(diffMin / 1440) + " 天前";
+
+      const pad = n => String(n).padStart(2, "0");
+      const shortDate = `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const fullDate = `${d.getFullYear()}-${shortDate}`;
+      return { text: `${rel} · ${shortDate}`, full: fullDate };
     }
 
-    function renderList() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sortBy = document.getElementById("sortSelect").value;
-      let list = allItems.filter(it => {
-        if (activeCat !== "all" && it.category !== activeCat) return false;
-        if (q && !(it.name.toLowerCase().includes(q) || (it.note || "").toLowerCase().includes(q))) return false;
+    /* Hero KPI Rendering */
+    function renderKPIs() {
+      const s = subSummary || {};
+      const autoRenewItems = allSubs.filter(x => (x.status || "auto_renew") === "auto_renew");
+      const autoUsd = s.auto_renew_monthly_usd !== undefined
+        ? Number(s.auto_renew_monthly_usd)
+        : autoRenewItems.reduce((acc, x) => acc + (Number(x.monthly_usd) || 0), 0);
+      const autoCny = s.auto_renew_cny_est !== undefined ? Number(s.auto_renew_cny_est) : autoUsd * 7.25;
+      const autoCnt = s.auto_renew_count !== undefined ? Number(s.auto_renew_count) : autoRenewItems.length;
+
+      document.getElementById("kpiAutoUsd").textContent = "$" + fmtFixed(autoUsd);
+      document.getElementById("kpiAutoSub").textContent = `约 ¥${fmtFixed(autoCny)}/月 · ${autoCnt} 项自动扣费`;
+
+      const monthlyUsd = Number(s.monthly_usd || 0);
+      const yearlyUsd = s.yearly_usd !== undefined ? Number(s.yearly_usd) : monthlyUsd * 12;
+      const monthlyCny = s.monthly_cny_est !== undefined ? Number(s.monthly_cny_est) : monthlyUsd * 7.25;
+      const inactiveCnt = s.inactive_count !== undefined
+        ? Number(s.inactive_count)
+        : allSubs.filter(x => x.status === "inactive").length;
+
+      document.getElementById("kpiActiveUsd").textContent = "$" + fmtFixed(monthlyUsd);
+      document.getElementById("kpiYearlyTag").textContent = `年化 $${fmtFixed(yearlyUsd)}`;
+      document.getElementById("kpiActiveSub").textContent = inactiveCnt > 0
+        ? `约 ¥${fmtFixed(monthlyCny)}/月 · 已排除 ${inactiveCnt} 项停订`
+        : `约 ¥${fmtFixed(monthlyCny)}/月 · 含年费折算`;
+
+      const bs = balSummary || {};
+      const totalBalUsd = Number(bs.total_usd || 0);
+      const totalBalCny = bs.total_cny_est !== undefined ? Number(bs.total_cny_est) : totalBalUsd * 7.25;
+      const balCnt = bs.count !== undefined ? Number(bs.count) : allBalances.length;
+
+      document.getElementById("kpiBalUsd").textContent = "$" + fmtFixed(totalBalUsd);
+      document.getElementById("kpiBalSub").textContent = balAvailable
+        ? `约 ¥${fmtFixed(totalBalCny)} · ${balCnt} 个充值平台`
+        : "余额接口暂未启用";
+
+      // Closest upcoming active renewal
+      const nextCard = document.getElementById("kpiNextCard");
+      const nextTag = document.getElementById("kpiNextTag");
+      nextCard.classList.remove("kpi-urgent", "kpi-soon");
+      nextTag.className = "kpi-tag";
+
+      const upcoming = allSubs
+        .filter(x => x.status !== "inactive" && (x.effective_due_date || x.next_due_date) && x.days_left !== null && x.days_left !== undefined)
+        .sort((a, b) => Number(a.days_left) - Number(b.days_left));
+
+      if (upcoming.length) {
+        const first = upcoming[0];
+        const dueStr = first.effective_due_date || first.next_due_date;
+        const d = Number(first.days_left);
+        document.getElementById("kpiNextName").textContent = first.name || "未命名服务";
+        let dueText = "";
+        if (d < 0) {
+          dueText = `已逾期 ${Math.abs(d)} 天 · ${dueStr}`;
+          nextCard.classList.add("kpi-urgent");
+          nextTag.classList.add("kpi-tag-coral");
+          nextTag.textContent = "已逾期";
+        } else if (d === 0) {
+          dueText = `今日到期 · ${dueStr}`;
+          nextCard.classList.add("kpi-urgent");
+          nextTag.classList.add("kpi-tag-coral");
+          nextTag.textContent = "今日到期";
+        } else if (d <= 7) {
+          dueText = `剩 ${d} 天 · ${dueStr}`;
+          nextCard.classList.add("kpi-urgent");
+          nextTag.classList.add("kpi-tag-coral");
+          nextTag.textContent = "即将扣费";
+        } else if (d <= 21) {
+          dueText = `剩 ${d} 天 · ${dueStr}`;
+          nextCard.classList.add("kpi-soon");
+          nextTag.classList.add("kpi-tag-amber");
+          nextTag.textContent = "近期到期";
+        } else {
+          dueText = `剩 ${d} 天 · ${dueStr}`;
+          nextTag.classList.add("kpi-tag-blue");
+          nextTag.textContent = first.status === "expiring" ? "到期不续" : "正常续期";
+        }
+        document.getElementById("kpiNextSub").textContent = dueText;
+      } else {
+        document.getElementById("kpiNextName").textContent = "暂无待续费";
+        document.getElementById("kpiNextSub").textContent = "所有有效项均无近期到期";
+        nextTag.classList.add("kpi-tag-green");
+        nextTag.textContent = "空闲";
+      }
+
+      document.getElementById("tabSubCount").textContent = String(allSubs.length);
+      document.getElementById("tabBalCount").textContent = String(allBalances.length);
+    }
+
+    /* Render Subscriptions */
+    function renderSubDue(it) {
+      const bdayHtml = it.billing_day && Number(it.billing_day) > 0
+        ? `<span class="bday-chip tabular">每月${Number(it.billing_day)}日</span>`
+        : "";
+      const dueDate = it.effective_due_date || it.next_due_date;
+
+      if (it.status === "inactive") {
+        const dStr = dueDate ? `<span class="tabular">${esc(dueDate)}</span>` : "<span>已结束</span>";
+        return `<span class="due-badge due-muted">已停订</span><div class="due-sub">${dStr}</div>`;
+      }
+
+      if (!dueDate || it.days_left === null || it.days_left === undefined) {
+        return `<span class="due-badge due-free">长期有效</span><div class="due-sub">${bdayHtml || "<span>无固定到期日</span>"}</div>`;
+      }
+
+      const d = Number(it.days_left);
+      let badge = "";
+      if (d < 0) badge = `<span class="due-badge due-urgent tabular">已逾期 ${Math.abs(d)} 天</span>`;
+      else if (d === 0) badge = `<span class="due-badge due-urgent">今日到期</span>`;
+      else if (d <= 7) badge = `<span class="due-badge due-urgent tabular">剩 ${d} 天</span>`;
+      else if (d <= 30) badge = `<span class="due-badge due-warn tabular">剩 ${d} 天</span>`;
+      else badge = `<span class="due-badge due-ok tabular">剩 ${d} 天</span>`;
+
+      return `${badge}<div class="due-sub"><span class="tabular">${esc(dueDate)}</span>${bdayHtml}</div>`;
+    }
+
+    function renderSubPrice(it) {
+      const price = Number(it.price || 0);
+      const isBundledZero = price === 0 && Boolean(it.bundle_group);
+      const isFree = price === 0 || it.cycle === "free";
+
+      if (isBundledZero) {
+        return `<div class="price-pill-bundle">打包含于主项</div><div class="price-sub">随组合计费</div>`;
+      }
+      if (isFree) {
+        return `<div class="price-pill-free">免费</div><div class="price-sub tabular">$0.00 / 月</div>`;
+      }
+
+      const sym = curSym(it.currency);
+      const suffix = CYCLE_SUFFIX[it.cycle] || "";
+      const mUsd = Number(it.monthly_usd || 0);
+      let subLine = "";
+      if (it.status === "inactive") {
+        subLine = "停订不计入月均";
+      } else if (mUsd > 0 && (it.cycle !== "monthly" || String(it.currency || "").toUpperCase() !== "USD")) {
+        subLine = `折合 $${fmtFixed(mUsd)}/月`;
+      } else if (mUsd > 0 && String(it.currency || "").toUpperCase() === "USD") {
+        subLine = `≈ ¥${fmtFixed(mUsd * 7.25)}/月`;
+      } else {
+        subLine = esc(it.currency || "");
+      }
+
+      return `<div class="price-main tabular">${esc(sym)}${esc(fmtNativePrice(price))}<span class="price-cycle">${esc(suffix)}</span></div><div class="price-sub tabular">${subLine}</div>`;
+    }
+
+    function renderSubs() {
+      const q = (document.getElementById("subSearch").value || "").trim().toLowerCase();
+      const sortBy = document.getElementById("subSort").value;
+
+      const list = allSubs.filter(it => {
+        const cat = (it.category || "other").toLowerCase();
+        if (subCat === "cloud_vps") {
+          if (cat !== "cloud" && cat !== "vps") return false;
+        } else if (subCat !== "all" && cat !== subCat) {
+          return false;
+        }
+
+        const st = it.status || "auto_renew";
+        if (subStatus !== "all" && st !== subStatus) return false;
+
+        if (q) {
+          const hay = [it.name, it.note, it.region, it.plan_tier, it.payment_method, it.bundle_group, SUB_CAT_LBL[cat]]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
+
       list.sort((a, b) => {
-        if (sortBy === "price_desc") return (b.monthly_usd || 0) - (a.monthly_usd || 0) || b.id - a.id;
-        if (sortBy === "newest") return b.id - a.id;
-        const da = a.days_left === null ? 999999 : a.days_left;
-        const db = b.days_left === null ? 999999 : b.days_left;
-        return da - db || b.id - a.id;
+        if (sortBy === "price_desc") {
+          return (Number(b.monthly_usd) || 0) - (Number(a.monthly_usd) || 0) || Number(b.id) - Number(a.id);
+        }
+        if (sortBy === "newest") {
+          return Number(b.id) - Number(a.id);
+        }
+        // Sort by due date: active items first, then nearest days_left
+        const ia = a.status === "inactive" ? 1 : 0;
+        const ib = b.status === "inactive" ? 1 : 0;
+        if (ia !== ib) return ia - ib;
+        const da = (a.days_left === null || a.days_left === undefined) ? 999999 : Number(a.days_left);
+        const db = (b.days_left === null || b.days_left === undefined) ? 999999 : Number(b.days_left);
+        return da - db || Number(b.id) - Number(a.id);
       });
 
-      const wrap = document.getElementById("listWrap");
+      document.getElementById("subCountHint").textContent = `显示 ${list.length} / ${allSubs.length} 项`;
+      const wrap = document.getElementById("subListWrap");
+
       if (!list.length) {
-        wrap.innerHTML = `<div class="bbox empty">当前筛选下没有条目 👀</div>`;
+        wrap.innerHTML = `<div class="glass empty-state">
+          <div class="empty-title">当前筛选下没有订阅记录</div>
+          <div class="empty-desc">尝试切换分类/状态筛选，或点击右上角「+ 新增订阅」录入条目。</div>
+        </div>`;
         return;
       }
 
-      wrap.innerHTML = list.map((it, i) => {
-        const isFree = it.price === 0 || it.cycle === "free";
-        const sym = CUR_SYM[it.currency] || (it.currency + " ");
+      wrap.innerHTML = list.map(it => {
+        const idNum = Number(it.id);
+        const cat = SUB_CAT_LBL[it.category] ? it.category : "other";
+        const stKey = SUB_STATUS_META[it.status] ? it.status : "auto_renew";
+        const stMeta = SUB_STATUS_META[stKey];
         const href = safeUrl(it.url);
-        const catKey = CAT_TAG[it.category] ? it.category : "other";
-        const nameEl = href
-          ? `<a class="ic-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)} ↗</a>`
-          : `<span class="ic-name">${esc(it.name)}</span>`;
-        const costNum = isFree
-          ? `<div class="cost-num free mono">FREE</div>`
-          : `<div class="cost-num mono">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
-        const costSub = isFree
-          ? `<div class="cost-sub mono">$0.00 / MO</div>`
-          : `<div class="cost-sub mono">${esc(CYCLE_LBL[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · ~$${it.monthly_usd.toFixed(2)}/月` : ""}</div>`;
 
-        return `<article class="item-card">
-          <div class="idx-box mono">#${String(i + 1).padStart(2, "0")}</div>
-          <div class="ic-main">
-            <div class="ic-head">
-              ${nameEl}
-              <span class="cat-tag cat-${catKey} mono">${esc(CAT_TAG[catKey])}</span>
+        const nameHtml = href
+          ? `<a class="sub-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)}<span class="ext-arrow" aria-hidden="true">↗</span></a>`
+          : `<span class="sub-name">${esc(it.name)}</span>`;
+
+        const regionPill = it.region ? `<span class="pill pill-meta">${esc(it.region)}</span>` : "";
+        const tierPill = it.plan_tier ? `<span class="pill pill-tier">${esc(it.plan_tier)}</span>` : "";
+        const bundlePill = it.bundle_group ? `<span class="pill pill-bundle">📦 ${esc(it.bundle_group)}</span>` : "";
+
+        const metaParts = [];
+        metaParts.push(`<span class="meta-chip">${esc(SUB_CAT_LBL[cat])}</span>`);
+        if (it.payment_method) metaParts.push(`<span class="meta-chip">💳 ${esc(it.payment_method)}</span>`);
+        if (it.start_date) metaParts.push(`<span class="meta-chip tabular">📅 起于 ${esc(it.start_date)}</span>`);
+        if (it.note) metaParts.push(`<span class="meta-note" title="${esc(it.note)}">${esc(it.note)}</span>`);
+
+        return `<article class="glass sub-card${stKey === "inactive" ? " is-inactive" : ""}">
+          <div class="sub-main">
+            <div class="sub-title-row">
+              <span class="cat-dot cat-${esc(cat)}" title="${esc(SUB_CAT_LBL[cat])}"></span>
+              ${nameHtml}
+              <span class="pill ${stMeta.cls}">${esc(stMeta.label)}</span>
+              ${regionPill}
+              ${tierPill}
+              ${bundlePill}
             </div>
-            ${it.note ? `<div class="ic-note">${esc(it.note)}</div>` : ""}
+            <div class="sub-meta-line">${metaParts.join('<span style="opacity:0.35">·</span>')}</div>
           </div>
-          <div class="ic-due">${dueHtml(it)}</div>
-          <div class="ic-cost">${costNum}${costSub}</div>
-          <div class="ic-ops">
-            <button class="op-btn" onclick="openEditModal(${it.id})">编辑</button>
-            <button class="op-btn del" onclick="askDelete(${it.id})">删除</button>
+          <div class="sub-due">${renderSubDue(it)}</div>
+          <div class="sub-price">${renderSubPrice(it)}</div>
+          <div class="row-ops">
+            <button type="button" class="mini-btn" onclick="openEditSubModal(${idNum})">编辑</button>
+            <button type="button" class="mini-btn del" onclick="askDelete('sub', ${idNum})">删除</button>
           </div>
         </article>`;
       }).join("");
     }
 
-    async function loadAll() {
-      try {
-        const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/api/subscriptions")]);
-        if (hRes.ok) {
-          const h = await hRes.json();
-          const ver = (h.postgres_version || "18").split(" ")[0];
-          document.getElementById("dbMeta").textContent = "PG-" + ver + " ONLINE";
-        }
-        const data = await lRes.json();
-        allItems = data.items || [];
-        const s = data.summary || {};
-        document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
-        document.getElementById("mCny").textContent = "≈ ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / 月";
-        document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
-        document.getElementById("totalCnt").textContent = String(s.count || 0).padStart(2, "0");
-        document.getElementById("splitCnt").textContent = `免费 ${s.free_count || 0} · 付费 ${s.paid_count || 0}`;
-        renderRatio(s.free_count || 0, s.paid_count || 0);
+    /* Render Prepaid Balances */
+    function renderBalSourceBadge(b) {
+      const src = (b.source || "manual").toLowerCase();
+      const st = (b.status || (src === "api" ? "ok" : "manual")).toLowerCase();
+      if (src === "api") {
+        if (st === "error") return `<span class="src-badge src-err"><span class="src-dot"></span>API 异常</span>`;
+        if (st === "unsupported") return `<span class="src-badge src-warn"><span class="src-dot"></span>需手动核对</span>`;
+        return `<span class="src-badge src-api"><span class="src-dot"></span>API 实时</span>`;
+      }
+      if (st === "unsupported") return `<span class="src-badge src-warn"><span class="src-dot"></span>无接口·手动</span>`;
+      return `<span class="src-badge src-manual"><span class="src-dot"></span>手动登记</span>`;
+    }
 
-        const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
-        if (withDue.length) {
-          const f = withDue[0];
-          document.getElementById("nextName").textContent = f.name;
-          const lbl = f.days_left < 0 ? `已逾期 ${Math.abs(f.days_left)} 天` : (f.days_left === 0 ? "今日到期" : `剩 ${f.days_left} 天`);
-          document.getElementById("nextSub").textContent = `${f.next_due_date} · ${lbl}`;
-        } else {
-          document.getElementById("nextName").textContent = "暂无待续费";
-          document.getElementById("nextSub").textContent = "ALL CLEAR";
+    function buildBalDetail(b) {
+      if (b.detail && String(b.detail).trim()) return String(b.detail).trim();
+      const cur = String(b.currency || "USD").toUpperCase();
+      const fmtAmt = v => cur === "CU" ? `${fmtFixed(v)} CU` : `${curSym(cur)}${fmtFixed(v)}`;
+      const parts = [];
+      if (Number(b.topped_up_balance) > 0) parts.push(`充值 ${fmtAmt(b.topped_up_balance)}`);
+      if (Number(b.granted_balance) > 0) parts.push(`赠金 ${fmtAmt(b.granted_balance)}`);
+      if (Number(b.pending_charges) > 0) parts.push(`待结算 ${fmtAmt(b.pending_charges)}`);
+      return parts.length ? parts.join(" · ") : "点击「编辑」补充余额明细或备注";
+    }
+
+    function renderBalances() {
+      const q = (document.getElementById("balSearch").value || "").trim().toLowerCase();
+
+      const bs = balSummary || {};
+      const apiCnt = bs.api_count !== undefined ? bs.api_count : allBalances.filter(x => x.source === "api").length;
+      const manCnt = bs.manual_count !== undefined ? bs.manual_count : allBalances.filter(x => x.source !== "api").length;
+      document.getElementById("balMetaSummary").textContent = `共 ${allBalances.length} 个平台 · API 实时 ${apiCnt} · 手动登记 ${manCnt}`;
+
+      const syncTs = fmtTimestamp(bs.last_checked_at);
+      const syncEl = document.getElementById("balLastSync");
+      syncEl.textContent = bs.last_checked_at ? `最近同步：${syncTs.text}` : "最近同步：—";
+      if (syncTs.full) syncEl.title = syncTs.full;
+
+      const list = allBalances.filter(b => {
+        const cat = (b.category || "other").toLowerCase();
+        if (balCat !== "all" && cat !== balCat) return false;
+        const src = (b.source || "manual").toLowerCase();
+        if (balSrc !== "all" && src !== balSrc) return false;
+        if (q) {
+          const hay = [b.display_name, b.provider, b.detail, b.currency, BAL_CAT_LBL[cat]]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-        renderList();
+        return true;
+      });
+
+      const wrap = document.getElementById("balGridWrap");
+      if (!balAvailable) {
+        wrap.innerHTML = `<div class="glass empty-state" style="grid-column:1/-1;">
+          <div class="empty-title">余额接口尚未就绪</div>
+          <div class="empty-desc">等待后端 /api/balances 服务上线后自动显示各平台余额。</div>
+        </div>`;
+        return;
+      }
+      if (!list.length) {
+        wrap.innerHTML = `<div class="glass empty-state" style="grid-column:1/-1;">
+          <div class="empty-title">当前筛选下没有充值平台</div>
+          <div class="empty-desc">点击右上角「+ 新增余额」登记阿里云百炼、GCP 赠金、Modal、Nebius 等平台余额。</div>
+        </div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(b => {
+        const idNum = Number(b.id);
+        const cat = BAL_CAT_LBL[b.category] ? b.category : "other";
+        const href = safeUrl(b.console_url);
+        const title = b.display_name || b.provider || "未命名平台";
+        const nameHtml = href
+          ? `<a class="bal-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(title)}<span class="ext-arrow" aria-hidden="true">↗</span></a>`
+          : `<span class="bal-name">${esc(title)}</span>`;
+
+        const hasVal = b.balance !== null && b.balance !== undefined && b.balance !== "";
+        const valNum = hasVal ? Number(b.balance) : NaN;
+        const cur = String(b.currency || "USD").toUpperCase();
+        const sym = curSym(cur);
+
+        let figureHtml = "";
+        let eqHtml = "";
+        if (!hasVal || Number.isNaN(valNum)) {
+          figureHtml = `<div class="bal-amount is-empty" onclick="openEditBalModal(${idNum})" title="点击录入余额">手动填写</div>`;
+        } else {
+          const sign = valNum < 0 ? "-" : "";
+          const absFmt = fmtFixed(Math.abs(valNum));
+          if (cur === "CU") {
+            figureHtml = `<div class="bal-amount tabular${valNum < 0 ? " is-neg" : ""}">${sign}${absFmt}<span class="bal-unit">CU</span></div>`;
+          } else {
+            figureHtml = `<div class="bal-amount tabular${valNum < 0 ? " is-neg" : ""}">${sign}${esc(sym)}${absFmt}</div>`;
+          }
+          const hasUsd = b.balance_usd !== null && b.balance_usd !== undefined && b.balance_usd !== "";
+          const usdVal = hasUsd ? Number(b.balance_usd) : NaN;
+          if (cur !== "USD" && hasUsd && Number.isFinite(usdVal)) {
+            eqHtml = `<span class="bal-usd-eq tabular">≈ $${fmtFixed(usdVal)} USD</span>`;
+          } else if (cur === "USD" && Number.isFinite(valNum)) {
+            eqHtml = `<span class="bal-usd-eq tabular">≈ ¥${fmtFixed(valNum * 7.25)}</span>`;
+          }
+        }
+
+        const detailText = buildBalDetail(b);
+        const ts = fmtTimestamp(b.checked_at);
+
+        return `<article class="glass bal-card">
+          <div class="bal-head">
+            <div class="bal-title-wrap">
+              ${nameHtml}
+              ${b.provider ? `<span class="bal-slug mono">${esc(b.provider)}</span>` : ""}
+            </div>
+            <div class="bal-badges">
+              <span class="pill cat-pill-${esc(cat)}">${esc(BAL_CAT_LBL[cat])}</span>
+              ${renderBalSourceBadge(b)}
+            </div>
+          </div>
+
+          <div class="bal-figure-block">
+            ${figureHtml}
+            ${eqHtml}
+          </div>
+
+          <div class="bal-detail">${esc(detailText)}</div>
+
+          <div class="bal-foot">
+            <span class="bal-time tabular" title="${esc(ts.full)}">${esc(ts.text)}</span>
+            <div class="row-ops">
+              <button type="button" class="mini-btn" onclick="openEditBalModal(${idNum})">编辑</button>
+              <button type="button" class="mini-btn del" onclick="askDelete('bal', ${idNum})">删除</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    /* Subscription Modal CRUD */
+    function openCreateSubModal() {
+      document.getElementById("sId").value = "";
+      document.getElementById("subModalTitle").textContent = "新增订阅";
+      document.getElementById("subSaveBtn").textContent = "保存订阅";
+      document.getElementById("subForm").reset();
+      document.getElementById("sCat").value = "ai";
+      document.getElementById("sStatus").value = "auto_renew";
+      document.getElementById("sCur").value = "USD";
+      document.getElementById("sCycle").value = "monthly";
+      document.getElementById("sPrice").value = "0";
+      openMask("subMask");
+      setTimeout(() => document.getElementById("sName").focus(), 30);
+    }
+
+    function openEditSubModal(id) {
+      const it = allSubs.find(x => Number(x.id) === Number(id));
+      if (!it) return;
+      document.getElementById("sId").value = String(it.id);
+      document.getElementById("subModalTitle").textContent = "编辑订阅 · " + (it.name || "#" + it.id);
+      document.getElementById("subSaveBtn").textContent = "更新订阅";
+      document.getElementById("sName").value = it.name || "";
+      ensureSelectOption(document.getElementById("sCat"), it.category || "other");
+      ensureSelectOption(document.getElementById("sStatus"), it.status || "auto_renew");
+      document.getElementById("sRegion").value = it.region || "";
+      document.getElementById("sTier").value = it.plan_tier || "";
+      document.getElementById("sPrice").value = it.price !== undefined && it.price !== null ? String(it.price) : "0";
+      ensureSelectOption(document.getElementById("sCur"), String(it.currency || "USD").toUpperCase());
+      ensureSelectOption(document.getElementById("sCycle"), it.cycle || "monthly");
+      document.getElementById("sBday").value = it.billing_day && Number(it.billing_day) > 0 ? String(it.billing_day) : "";
+      document.getElementById("sStart").value = it.start_date || "";
+      document.getElementById("sDue").value = it.next_due_date || "";
+      document.getElementById("sPay").value = it.payment_method || "";
+      document.getElementById("sBundle").value = it.bundle_group || "";
+      document.getElementById("sUrl").value = it.url || "";
+      document.getElementById("sNote").value = it.note || "";
+      openMask("subMask");
+      setTimeout(() => document.getElementById("sName").focus(), 30);
+    }
+
+    async function submitSubForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("sId").value.trim();
+      const bdayRaw = document.getElementById("sBday").value.trim();
+      const bdayVal = bdayRaw === "" ? null : parseInt(bdayRaw, 10);
+
+      const payload = {
+        name: document.getElementById("sName").value.trim(),
+        category: document.getElementById("sCat").value,
+        status: document.getElementById("sStatus").value,
+        region: document.getElementById("sRegion").value.trim(),
+        plan_tier: document.getElementById("sTier").value.trim(),
+        price: parseFloat(document.getElementById("sPrice").value || "0") || 0,
+        currency: document.getElementById("sCur").value,
+        cycle: document.getElementById("sCycle").value,
+        billing_day: Number.isInteger(bdayVal) ? bdayVal : null,
+        start_date: document.getElementById("sStart").value.trim(),
+        next_due_date: document.getElementById("sDue").value.trim(),
+        payment_method: document.getElementById("sPay").value.trim(),
+        bundle_group: document.getElementById("sBundle").value.trim(),
+        url: document.getElementById("sUrl").value.trim(),
+        note: document.getElementById("sNote").value.trim()
+      };
+
+      try {
+        const res = await fetch(id ? `/api/subscriptions/${encodeURIComponent(id)}` : "/api/subscriptions", {
+          method: id ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          toast("保存失败：" + (data.error || res.status));
+          if (res.status === 401) {
+            authRequired = true;
+            syncAuthVisibility();
+            closeMask("subMask");
+            openAuthModal();
+          }
+          return;
+        }
+        closeMask("subMask");
+        toast(id ? "订阅已更新" : "新订阅已保存");
+        loadAll();
       } catch (err) {
-        toast("同步失败，请稍后重试");
+        toast("网络请求失败，请稍后重试");
       }
     }
 
+    /* Balance Modal CRUD */
+    function autoSlugProvider() {
+      if (providerTouched || document.getElementById("bId").value) return;
+      const raw = document.getElementById("bDisplayName").value.trim().toLowerCase();
+      const slug = raw
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 48);
+      document.getElementById("bProvider").value = slug;
+    }
+
+    function openCreateBalModal() {
+      providerTouched = false;
+      document.getElementById("bId").value = "";
+      document.getElementById("balModalTitle").textContent = "新增充值平台余额";
+      document.getElementById("balSaveBtn").textContent = "保存余额";
+      document.getElementById("balForm").reset();
+      document.getElementById("bCat").value = "ai";
+      document.getElementById("bCur").value = "USD";
+      document.getElementById("bSource").value = "manual";
+      document.getElementById("bStatus").value = "manual";
+      openMask("balMask");
+      setTimeout(() => document.getElementById("bDisplayName").focus(), 30);
+    }
+
+    function openEditBalModal(id) {
+      const b = allBalances.find(x => Number(x.id) === Number(id));
+      if (!b) return;
+      providerTouched = true;
+      document.getElementById("bId").value = String(b.id);
+      document.getElementById("balModalTitle").textContent = "编辑余额 · " + (b.display_name || b.provider);
+      document.getElementById("balSaveBtn").textContent = "更新余额";
+      document.getElementById("bDisplayName").value = b.display_name || "";
+      document.getElementById("bProvider").value = b.provider || "";
+      ensureSelectOption(document.getElementById("bCat"), b.category || "other");
+      ensureSelectOption(document.getElementById("bCur"), String(b.currency || "USD").toUpperCase());
+      document.getElementById("bBalance").value = (b.balance !== null && b.balance !== undefined) ? String(b.balance) : "";
+      ensureSelectOption(document.getElementById("bSource"), b.source || "manual");
+      ensureSelectOption(document.getElementById("bStatus"), b.status || "manual");
+      document.getElementById("bUrl").value = b.console_url || "";
+      document.getElementById("bDetail").value = b.detail || "";
+      openMask("balMask");
+      setTimeout(() => document.getElementById("bBalance").focus(), 30);
+    }
+
+    async function submitBalForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("bId").value.trim();
+      const balRaw = document.getElementById("bBalance").value.trim();
+      const balVal = balRaw === "" ? null : parseFloat(balRaw);
+
+      const existing = id ? allBalances.find(x => Number(x.id) === Number(id)) : null;
+
+      const payload = {
+        display_name: document.getElementById("bDisplayName").value.trim(),
+        provider: document.getElementById("bProvider").value.trim(),
+        category: document.getElementById("bCat").value,
+        balance: (balVal !== null && Number.isFinite(balVal)) ? balVal : null,
+        currency: document.getElementById("bCur").value,
+        granted_balance: existing && existing.granted_balance !== undefined ? existing.granted_balance : null,
+        topped_up_balance: existing && existing.topped_up_balance !== undefined ? existing.topped_up_balance : null,
+        pending_charges: existing && existing.pending_charges !== undefined ? existing.pending_charges : null,
+        source: document.getElementById("bSource").value,
+        status: document.getElementById("bStatus").value,
+        console_url: document.getElementById("bUrl").value.trim(),
+        detail: document.getElementById("bDetail").value.trim()
+      };
+
+      try {
+        const res = await fetch(id ? `/api/balances/${encodeURIComponent(id)}` : "/api/balances", {
+          method: id ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          toast("保存失败：" + (data.error || res.status));
+          if (res.status === 401) {
+            authRequired = true;
+            syncAuthVisibility();
+            closeMask("balMask");
+            openAuthModal();
+          }
+          return;
+        }
+        closeMask("balMask");
+        toast(id ? "平台余额已更新" : "新平台余额已保存");
+        loadAll();
+      } catch (err) {
+        toast("网络请求失败，请稍后重试");
+      }
+    }
+
+    /* Delete Flow */
+    function askDelete(kind, id) {
+      pendingDel = { kind, id: Number(id) };
+      if (kind === "bal") {
+        const b = allBalances.find(x => Number(x.id) === Number(id));
+        if (!b) return;
+        document.getElementById("delModalTitle").textContent = "删除余额平台";
+        document.getElementById("delDesc").textContent = `确认删除充值平台「${b.display_name || b.provider}」的余额记录吗？`;
+      } else {
+        const s = allSubs.find(x => Number(x.id) === Number(id));
+        if (!s) return;
+        document.getElementById("delModalTitle").textContent = "删除订阅条目";
+        document.getElementById("delDesc").textContent = `确认永久删除订阅「${s.name}」吗？`;
+      }
+      openMask("delMask");
+    }
+
+    async function confirmDelete() {
+      if (!pendingDel) return;
+      const { kind, id } = pendingDel;
+      pendingDel = null;
+      closeMask("delMask");
+
+      const endpoint = kind === "bal"
+        ? `/api/balances/${encodeURIComponent(id)}`
+        : `/api/subscriptions/${encodeURIComponent(id)}`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "DELETE",
+          headers: { "X-Admin-Pass": getPass() }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          toast("删除失败：" + (data.error || res.status));
+          if (res.status === 401) {
+            authRequired = true;
+            syncAuthVisibility();
+            openAuthModal();
+          }
+          return;
+        }
+        toast(kind === "bal" ? "已删除余额记录" : "已删除订阅记录");
+        loadAll();
+      } catch (err) {
+        toast("删除请求失败，请稍后重试");
+      }
+    }
+
+    /* Data Fetching */
+    async function loadAll(showToast = false) {
+      try {
+        const [hRes, sRes, bRes] = await Promise.all([
+          fetch("/health").catch(() => null),
+          fetch("/api/subscriptions"),
+          fetch("/api/balances").catch(() => null)
+        ]);
+
+        const pgPill = document.getElementById("pgPill");
+        if (hRes && hRes.ok) {
+          const h = await hRes.json();
+          const ver = String(h.postgres_version || "18").split(" ")[0];
+          document.getElementById("pgVer").textContent = "PG " + ver;
+          pgPill.classList.remove("offline");
+        } else {
+          document.getElementById("pgVer").textContent = "OFFLINE";
+          pgPill.classList.add("offline");
+        }
+
+        if (sRes && sRes.ok) {
+          const sData = await sRes.json();
+          allSubs = Array.isArray(sData.items) ? sData.items : [];
+          subSummary = sData.summary || {};
+          authRequired = Boolean(subSummary.auth_required);
+          syncAuthVisibility();
+        } else {
+          toast("加载订阅列表失败");
+        }
+
+        if (bRes && bRes.ok) {
+          const bData = await bRes.json();
+          allBalances = Array.isArray(bData.items) ? bData.items : [];
+          balSummary = bData.summary || {};
+          balAvailable = true;
+        } else {
+          allBalances = [];
+          balSummary = {};
+          balAvailable = false;
+        }
+
+        renderKPIs();
+        renderSubs();
+        renderBalances();
+        if (showToast) toast("数据已刷新");
+      } catch (err) {
+        toast("数据同步失败，请稍后重试");
+      }
+    }
+
+    /* Keyboard Shortcuts */
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        ["editMask", "authMask", "delMask"].forEach(closeMask);
+        ["subMask", "balMask", "delMask", "authMask"].forEach(closeMask);
         return;
       }
       if (e.key.toLowerCase() === "n" && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const tag = (document.activeElement?.tagName || "").toLowerCase();
         if (!["input", "textarea", "select"].includes(tag) && !document.querySelector(".mask.open")) {
           e.preventDefault();
-          openCreateModal();
+          openPrimaryCreate();
         }
       }
     });
 
     initTheme();
-    updateAuthUI();
+    syncAuthVisibility();
     loadAll();
   </script>
 </body>
