@@ -44,9 +44,9 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/assets/base.css?v=2.0.1" />
-  <link rel="stylesheet" href="/assets/skins.css?v=2.0.1" />
-  <script defer src="/assets/app.js?v=2.0.1"></script>
+  <link rel="stylesheet" href="/assets/base.css?v=2.0.2" />
+  <link rel="stylesheet" href="/assets/skins.css?v=2.0.2" />
+  <script defer src="/assets/app.js?v=2.0.2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -239,16 +239,49 @@
 
     <!-- Page 3: Wallets & Compute -->
     <section class="page" id="page-wallets" aria-label="钱包与算力">
+      <div class="kpi-grid is-3">
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">现金余额总计</span>
+          </div>
+          <div class="kpi-value mono" id="walKpiFiat">$0.00</div>
+          <div class="kpi-sub" id="walKpiFiatSub">≈ ¥0.00 · 0 个有余额账户</div>
+        </article>
+
+        <article class="kpi-card is-cu">
+          <div class="kpi-head">
+            <span class="kpi-label">独立算力 (CU)</span>
+          </div>
+          <div class="kpi-value mono" id="walKpiCu">—</div>
+          <div class="kpi-sub" id="walKpiCuSub">暂无算力账户</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">监测账户</span>
+          </div>
+          <div class="kpi-value mono" id="walKpiSync">0</div>
+          <div class="kpi-sub" id="walKpiSyncSub">上次同步：—</div>
+        </article>
+      </div>
+
       <div class="filter-bar">
-        <div class="status-tabs" id="balCatTabs" role="tablist" aria-label="钱包分类筛选">
-          <button type="button" class="seg-btn active" data-bal-cat="all" role="tab" aria-selected="true">全部</button>
-          <button type="button" class="seg-btn" data-bal-cat="ai" role="tab" aria-selected="false">AI</button>
-          <button type="button" class="seg-btn" data-bal-cat="gpu" role="tab" aria-selected="false">GPU / 算力</button>
-          <button type="button" class="seg-btn" data-bal-cat="cloud" role="tab" aria-selected="false">云平台</button>
-          <button type="button" class="seg-btn" data-bal-cat="other" role="tab" aria-selected="false">其他</button>
+        <div class="status-tabs" id="balScopeTabs" role="tablist" aria-label="账户状态筛选">
+          <button type="button" class="seg-btn active" data-bal-scope="all" role="tab" aria-selected="true">全部</button>
+          <button type="button" class="seg-btn" data-bal-scope="active" role="tab" aria-selected="false">有余额 / 额度</button>
+          <button type="button" class="seg-btn" data-bal-scope="zero" role="tab" aria-selected="false">零余额</button>
+          <button type="button" class="seg-btn" data-bal-scope="manual" role="tab" aria-selected="false">无接口 / 手动</button>
         </div>
 
         <div class="filter-controls">
+          <select class="select" id="balCatFilter" aria-label="按分类筛选">
+            <option value="all">全部分类</option>
+            <option value="ai">AI</option>
+            <option value="gpu">GPU / 算力</option>
+            <option value="cloud">云平台</option>
+            <option value="other">其他</option>
+          </select>
+
           <div class="search-wrap">
             <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
@@ -262,18 +295,35 @@
 
       <section class="wallet-section" id="fundedSection">
         <div class="section-head">
-          <h2 class="section-title">有余额账户与算力资源 <span class="section-cnt" id="fundedCount">0</span></h2>
+          <h2 class="section-title">有余额与活跃额度 <span class="section-cnt" id="fundedCount">0</span></h2>
           <span class="sync-note" id="balLastSync">上次同步：—</span>
         </div>
-        <div class="wallet-grid" id="fundedGrid"></div>
+        <div class="panel flush">
+          <div class="ledger-table is-wallet">
+            <div class="ledger-head" aria-hidden="true">
+              <div>平台与说明</div>
+              <div>分类</div>
+              <div>数据来源</div>
+              <div class="align-right">余额 / 额度</div>
+              <div></div>
+            </div>
+            <div class="ledger-body" id="fundedGrid">
+              <div class="empty-state compact">正在加载账户数据…</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="collapse-box" id="zeroCollapseBox" style="display:none">
         <button type="button" class="collapse-head" id="zeroCollapseBtn" aria-expanded="false">
-          <span class="collapse-title">零余额与待登记平台 <span class="section-cnt" id="zeroCount">0</span></span>
+          <span class="collapse-title">零余额与控制台查看 <span class="section-cnt" id="zeroCount">0</span></span>
           <span class="collapse-chev" aria-hidden="true">▾</span>
         </button>
-        <div class="collapse-body" id="zeroList"></div>
+        <div class="collapse-body">
+          <div class="ledger-table is-wallet">
+            <div class="ledger-body" id="zeroList"></div>
+          </div>
+        </div>
       </section>
 
       <footer class="privacy-note">

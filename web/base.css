@@ -1335,6 +1335,45 @@ a {
   color: var(--ink-2);
 }
 
+.kpi-grid.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ledger-table.is-wallet .ledger-head,
+.ledger-table.is-wallet .ledger-row {
+  grid-template-columns: minmax(0, 2.65fr) 98px 118px minmax(126px, 0.95fr) 20px;
+}
+
+.ledger-row.is-zero {
+  opacity: 0.8;
+}
+
+.ledger-row.is-zero:hover {
+  opacity: 1;
+}
+
+.w-cat {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cost-main.is-cu {
+  color: var(--cyan);
+}
+
+.cost-main.is-promo {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.cost-main.is-muted {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
 .wallet-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -1950,13 +1989,18 @@ a {
     display: none;
   }
 
-  .ledger-row {
+  .ledger-row,
+  .ledger-table.is-wallet .ledger-row {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "svc cost"
       "pay due";
     gap: 8px 12px;
     padding: 13px 14px;
+  }
+
+  .kpi-grid.is-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .col-service { grid-area: svc; }

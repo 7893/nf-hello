@@ -62,6 +62,7 @@
     subCat: "all",
     subSort: "due",
     subQuery: "",
+    balScope: "all",
     balCat: "all",
     balQuery: "",
     zeroUserToggled: false,
@@ -243,15 +244,19 @@
   }
 
   // --- Rendering: Header Badges & Overview ---
+  function hasPositiveBalance(b) {
+    return b.balance !== null && b.balance !== undefined && Number(b.balance) > 0;
+  }
+
   function isActiveWallet(b) {
-    if (b.balance !== null && b.balance !== undefined && Number(b.balance) > 0) return true;
+    if (hasPositiveBalance(b)) return true;
     if (b.granted_balance !== null && b.granted_balance !== undefined && Number(b.granted_balance) > 0) return true;
     if (b.source === "api" && b.status === "ok" && (b.balance === null || b.balance === undefined)) return true;
     return false;
   }
 
   function getFundedAccounts(list) {
-    return (list || []).filter(isActiveWallet);
+    return (list || []).filter(hasPositiveBalance);
   }
 
   function renderNavCounts() {
@@ -568,10 +573,116 @@
     return b.category === filterCat;
   }
 
+  function renderWalletRow(b, isZero) {
+    const href = safeUrl(b.console_url);
+    const extLink = href
+      ? `<a class="ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开控制台" aria-label="打开控制台">↗</a>`
+      : "";
+
+    const cur = (b.currency || "USD").toUpperCase();
+    const isCU = cur === "CU";
+    const hasBal = hasPositiveBalance(b);
+    const hasGrant = !hasBal && b.granted_balance !== null && b.granted_balance !== undefined && Number(b.granted_balance) > 0;
+    const isPromo = !hasBal && !hasGrant && b.source === "api" && b.status === "ok" && (b.balance === null || b.balance === undefined);
+    const isEmpty = b.balance === null || b.balance === undefined;
+    const sym = CUR_SYM[cur] || (cur + " ");
+
+    let srcCls = "is-manual";
+    let srcTxt = "手动";
+    if (b.source === "api" && b.status === "ok") { srcCls = "is-api"; srcTxt = "API 实时"; }
+    else if (b.status === "unsupported") { srcCls = "is-warn"; srcTxt = "无余额 API"; }
+    else if (b.status === "error") { srcCls = "is-err"; srcTxt = "同步异常"; }
+
+    let amtMain = "";
+    let amtCls = "";
+    let amtSub = "";
+    if (isCU) {
+      amtMain = `${fmtMoney(b.balance)} CU`;
+      amtCls = " is-cu";
+      amtSub = "算力单元";
+    } else if (hasBal) {
+      amtMain = `${sym}${fmtMoney(b.balance)}`;
+      if (cur !== "USD" && b.balance_usd !== null && b.balance_usd !== undefined) {
+        amtSub = `≈ $${fmtMoney(b.balance_usd)}`;
+      } else if (b.pending_charges !== null && b.pending_charges !== undefined && Number(b.pending_charges) > 0) {
+        amtSub = `待付 $${fmtMoney(b.pending_charges)}`;
+      } else if (b.granted_balance !== null && b.granted_balance !== undefined && Number(b.granted_balance) > 0 && Number(b.topped_up_balance || 0) === 0) {
+        amtSub = "免费额度";
+      }
+    } else if (hasGrant) {
+      amtMain = `${sym}${fmtMoney(b.granted_balance)}`;
+      amtCls = " is-cu";
+      amtSub = "免费配额";
+    } else if (isPromo) {
+      amtMain = "赠金生效中";
+      amtCls = " is-promo";
+      amtSub = "不计入现金";
+    } else if (isEmpty) {
+      amtMain = "待手填";
+      amtCls = " is-muted";
+      amtSub = b.status === "unsupported" ? "控制台查看" : "";
+    } else {
+      amtMain = `${sym}${fmtMoney(b.balance)}`;
+      amtCls = " is-muted";
+    }
+
+    const detailText = b.detail || "";
+    const catText = CAT_LBL[b.category] || b.category || "其他";
+
+    return `<div class="ledger-row${isZero ? " is-zero" : ""}" data-bal-id="${b.id}" role="button" tabindex="0">
+      <div class="col-service">
+        <div class="svc-title-line">
+          <span class="svc-name">${esc(b.display_name)}</span>
+          ${extLink}
+        </div>
+        ${detailText ? `<div class="svc-sub" title="${esc(detailText)}">${esc(detailText)}</div>` : ""}
+      </div>
+      <div class="col-pay">
+        <span class="w-cat">${esc(catText)}</span>
+      </div>
+      <div class="col-due">
+        <span class="wc-src ${srcCls}"><i></i>${esc(srcTxt)}</span>
+      </div>
+      <div class="col-cost">
+        <div class="cost-main${amtCls}">${esc(amtMain)}</div>
+        ${amtSub ? `<div class="cost-sub">${esc(amtSub)}</div>` : ""}
+      </div>
+      <div class="col-chev" aria-hidden="true"><span class="row-chev">›</span></div>
+    </div>`;
+  }
+
   function renderWallets() {
+    const bSum = state.balSummary || {};
+    const allBals = state.bals || [];
+
+    // Update top 3-KPI strip
+    const fiatFunded = allBals.filter(x => hasPositiveBalance(x) && (x.currency || "").toUpperCase() !== "CU");
+    $("walKpiFiat").textContent = "$" + fmtMoney(bSum.total_usd || 0);
+    $("walKpiFiatSub").textContent = `≈ ¥${fmtMoney(bSum.total_cny_est || 0)} · ${fiatFunded.length} 个有余额账户`;
+
+    const cuItems = allBals.filter(x => (x.currency || "").toUpperCase() === "CU" && x.balance !== null && x.balance !== undefined);
+    if (cuItems.length > 0) {
+      const totalCu = cuItems.reduce((acc, it) => acc + Number(it.balance || 0), 0);
+      $("walKpiCu").innerHTML = `${esc(fmtMoney(totalCu))}<span class="kpi-unit">CU</span>`;
+      $("walKpiCuSub").textContent = cuItems.length === 1
+        ? `${cuItems[0].display_name} · 独立算力单元`
+        : `${cuItems.length} 个算力账户 · 独立算力单元`;
+    } else {
+      $("walKpiCu").textContent = "—";
+      $("walKpiCuSub").textContent = "暂无算力账户";
+    }
+
+    const syncRel = fmtRelativeTime(bSum.last_checked_at);
+    $("walKpiSync").textContent = `${allBals.length} 个`;
+    $("walKpiSyncSub").textContent = `${bSum.api_count || 0} 自动 · ${bSum.manual_count || 0} 手动 · ${syncRel}`;
+    $("balLastSync").textContent = "上次同步：" + syncRel;
+
     const q = state.balQuery.trim().toLowerCase();
-    const filtered = state.bals.filter(b => {
+    const filtered = allBals.filter(b => {
       if (!matchesBalCategory(b, state.balCat)) return false;
+      if (state.balScope === "active" && !isActiveWallet(b)) return false;
+      if (state.balScope === "zero" && (isActiveWallet(b) || b.balance === null || b.balance === undefined)) return false;
+      if (state.balScope === "manual" && (isActiveWallet(b) || (b.balance !== null && b.balance !== undefined))) return false;
       if (q) {
         const hay = [b.display_name, b.provider, b.detail, b.currency, CAT_LBL[b.category] || ""].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
@@ -579,115 +690,39 @@
       return true;
     });
 
-    const funded = filtered.filter(isActiveWallet);
-    const zeroOrNull = filtered.filter(b => !isActiveWallet(b));
+    const activeList = filtered.filter(isActiveWallet);
+    const otherList = filtered.filter(b => !isActiveWallet(b));
 
-    $("balLastSync").textContent = "上次同步：" + fmtRelativeTime(state.balSummary.last_checked_at);
-    $("fundedCount").textContent = funded.length;
-
+    const fundedSec = $("fundedSection");
     const fundedGrid = $("fundedGrid");
-    if (!funded.length) {
-      fundedGrid.innerHTML = `<div class="panel empty-panel"><div class="empty-state compact">当前筛选下暂无有余额账户</div></div>`;
+    const box = $("zeroCollapseBox");
+
+    if (state.balScope === "zero" || state.balScope === "manual") {
+      fundedSec.style.display = "none";
     } else {
-      fundedGrid.innerHTML = funded.map(b => {
-        const href = safeUrl(b.console_url);
-        const extLink = href
-          ? `<a class="ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开控制台" aria-label="打开控制台">↗</a>`
-          : "";
-
-        const cur = (b.currency || "USD").toUpperCase();
-        const isCU = cur === "CU";
-        const hasBal = b.balance !== null && b.balance !== undefined && Number(b.balance) > 0;
-        const hasGrant = !hasBal && b.granted_balance !== null && b.granted_balance !== undefined && Number(b.granted_balance) > 0;
-        const isPromo = !hasBal && !hasGrant;
-        const sym = CUR_SYM[cur] || (cur + " ");
-
-        let srcCls = "is-manual";
-        let srcTxt = "手动";
-        if (b.source === "api" && b.status === "ok") { srcCls = "is-api"; srcTxt = "API 实时"; }
-        else if (b.status === "unsupported") { srcCls = "is-warn"; srcTxt = "无接口"; }
-        else if (b.status === "error") { srcCls = "is-err"; srcTxt = "同步异常"; }
-
-        let figHtml = "";
-        if (isCU) {
-          figHtml = `<div class="wc-amt is-cu">${esc(fmtMoney(b.balance))}<span class="wc-unit">CU</span></div>
-            <span class="wc-eq is-cu">算力单元</span>`;
-        } else if (hasBal) {
-          const eqHtml = cur !== "USD" && b.balance_usd !== null && b.balance_usd !== undefined
-            ? `<span class="wc-eq">≈ $${esc(fmtMoney(b.balance_usd))}</span>`
-            : `<span class="wc-eq">${esc(cur)}</span>`;
-          figHtml = `<div class="wc-amt">${esc(sym)}${esc(fmtMoney(b.balance))}</div>${eqHtml}`;
-        } else if (hasGrant) {
-          figHtml = `<div class="wc-amt is-cu">${esc(sym)}${esc(fmtMoney(b.granted_balance))}<span class="wc-unit">配额</span></div>
-            <span class="wc-eq is-cu">免费配额</span>`;
-        } else {
-          figHtml = `<div class="wc-amt is-promo">赠金生效中</div>
-            <span class="wc-eq is-cu">不计入现金</span>`;
-        }
-
-        const detailText = b.detail || (CAT_LBL[b.category] || b.category || "账户余额");
-
-        return `<article class="wallet-card${isCU || hasGrant || isPromo ? " is-cu" : ""}" data-bal-id="${b.id}" role="button" tabindex="0">
-          <div class="wc-top">
-            <div class="wc-name-wrap">
-              <span class="wc-name">${esc(b.display_name)}</span>
-              ${extLink}
-            </div>
-            <span class="wc-src ${srcCls}"><i></i>${srcTxt}</span>
-          </div>
-          <div class="wc-figure">${figHtml}</div>
-          <div class="wc-detail" title="${esc(detailText)}">${esc(detailText)}</div>
-          <div class="wc-foot">
-            <span class="mono">${esc(fmtRelativeTime(b.checked_at || b.updated_at))}</span>
-            <span class="wc-edit-hint">点击编辑 ›</span>
-          </div>
-        </article>`;
-      }).join("");
+      fundedSec.style.display = "";
+      $("fundedCount").textContent = activeList.length;
+      if (!activeList.length) {
+        fundedGrid.innerHTML = `<div class="empty-state compact">当前筛选下暂无有余额或活跃额度账户</div>`;
+      } else {
+        fundedGrid.innerHTML = activeList.map(b => renderWalletRow(b, false)).join("");
+      }
     }
 
-    // Section B: Collapsible Zero / Manual Accounts
-    const box = $("zeroCollapseBox");
-    if (!zeroOrNull.length) {
+    if (!otherList.length) {
       box.style.display = "none";
       return;
     }
 
     box.style.display = "";
-    $("zeroCount").textContent = zeroOrNull.length;
+    $("zeroCount").textContent = otherList.length;
 
-    const shouldExpand = q.length > 0 || funded.length === 0 || state.zeroExpanded;
+    const forceOpen = q.length > 0 || activeList.length === 0 || state.balScope !== "all";
+    const shouldExpand = forceOpen || state.zeroExpanded;
     box.classList.toggle("open", shouldExpand);
     $("zeroCollapseBtn").setAttribute("aria-expanded", String(shouldExpand));
 
-    $("zeroList").innerHTML = zeroOrNull.map(b => {
-      const href = safeUrl(b.console_url);
-      const extLink = href
-        ? `<a class="ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开控制台" aria-label="打开控制台">↗</a>`
-        : "";
-      const cur = (b.currency || "USD").toUpperCase();
-      const sym = CUR_SYM[cur] || (cur + " ");
-      const isEmpty = b.balance === null || b.balance === undefined;
-      let stTxt = "";
-      if (isEmpty) {
-        stTxt = b.status === "unsupported" ? "无余额 API" : "待手动填写";
-      } else {
-        stTxt = cur === "CU" ? `${fmtMoney(b.balance)} CU` : `${sym}${fmtMoney(b.balance)}`;
-      }
-      const det = b.detail || "";
-
-      return `<div class="compact-row" data-bal-id="${b.id}" role="button" tabindex="0">
-        <div class="cr-main">
-          <div class="cr-name">
-            <span class="cr-name-txt">${esc(b.display_name)}</span>
-            ${extLink}
-          </div>
-          ${det ? `<div class="cr-detail" title="${esc(det)}">${esc(det)}</div>` : ""}
-        </div>
-        <div class="cr-cat">${esc(CAT_LBL[b.category] || b.category || "其他")}</div>
-        <div class="cr-status${isEmpty ? " is-empty" : ""}">${esc(stTxt)}</div>
-        <div class="cr-action">编辑 ›</div>
-      </div>`;
-    }).join("");
+    $("zeroList").innerHTML = otherList.map(b => renderWalletRow(b, true)).join("");
   }
 
   // --- Right Slide-Over Drawers & Inline 2-Click Delete ---
@@ -1047,15 +1082,19 @@
     });
 
     // Wallets filters & collapse
-    $("balCatTabs").addEventListener("click", e => {
-      const btn = e.target.closest("[data-bal-cat]");
+    $("balScopeTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-bal-scope]");
       if (!btn) return;
-      state.balCat = btn.dataset.balCat;
-      $("balCatTabs").querySelectorAll("[data-bal-cat]").forEach(b => {
+      state.balScope = btn.dataset.balScope;
+      $("balScopeTabs").querySelectorAll("[data-bal-scope]").forEach(b => {
         const active = b === btn;
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", String(active));
       });
+      renderWallets();
+    });
+    $("balCatFilter").addEventListener("change", e => {
+      state.balCat = e.target.value;
       renderWallets();
     });
     $("balSearch").addEventListener("input", e => {
