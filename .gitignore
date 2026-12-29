@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+subledger
+*.exe
+*.out
+coverage.out
+
+# Local & OS clutter
+logs/
+*.log
+.DS_Store
+Thumbs.db

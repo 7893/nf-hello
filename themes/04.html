@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="CCBot" content="noindex, nofollow" />
+  <meta name="tdm-reservation" content="1" />
+  <title>SUBLEDGER // OP-05</title>
+  <style>
+    :root {
+      --desk: #d6d6d0;
+      --desk-dot: rgba(24, 24, 22, 0.12);
+      --chassis: #ecece7;
+      --chassis-hi: #ffffff;
+      --chassis-lo: #b8b8b0;
+      --panel: #e3e3dd;
+      --recess: #d8d8d0;
+      --line: #c9c9c0;
+      --line-dark: #9c9c92;
+      --ink: #181816;
+      --ink-dim: #5e5e56;
+      --ink-faint: #86867c;
+
+      --screen-bg: #151715;
+      --screen-line: #272b27;
+      --screen-ink: #f0f2ec;
+      --screen-dim: #7f877d;
+      --screen-amber: #ffb020;
+
+      --key-bg: #f5f5f1;
+      --key-top: #ffffff;
+      --key-side: #b6b6ad;
+      --key-active: #e2e2da;
+
+      --orange: #ff4d00;
+      --orange-side: #b83700;
+      --orange-hi: #ff7033;
+
+      --led-green: #16c76c;
+      --led-amber: #f59e0b;
+      --led-red: #ef4444;
+      --led-off: #a8a89f;
+
+      --mask: rgba(18, 18, 16, 0.52);
+    }
+
+    [data-theme="dark"] {
+      --desk: #111211;
+      --desk-dot: rgba(255, 255, 255, 0.06);
+      --chassis: #1e201e;
+      --chassis-hi: #2d302d;
+      --chassis-lo: #0a0b0a;
+      --panel: #252725;
+      --recess: #161816;
+      --line: #313431;
+      --line-dark: #484c48;
+      --ink: #eceee8;
+      --ink-dim: #9aa097;
+      --ink-faint: #676d65;
+
+      --screen-bg: #0c0e0c;
+      --screen-line: #1f241f;
+      --screen-ink: #eff5e8;
+      --screen-dim: #6f7a6d;
+      --screen-amber: #ffb020;
+
+      --key-bg: #2a2d2a;
+      --key-top: #383c38;
+      --key-side: #111311;
+      --key-active: #191b19;
+
+      --led-off: #3f433f;
+      --mask: rgba(0, 0, 0, 0.72);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--desk);
+      background-image: radial-gradient(var(--desk-dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 26px 16px 64px;
+    }
+
+    /* Hardware Chassis */
+    .unit {
+      position: relative;
+      background: var(--chassis);
+      border: 1px solid var(--line-dark);
+      border-radius: 12px;
+      box-shadow:
+        inset 0 1px 0 var(--chassis-hi),
+        0 4px 0 var(--chassis-lo),
+        0 18px 36px rgba(0, 0, 0, 0.14);
+      padding: 22px 24px 20px;
+    }
+    @media (max-width: 640px) {
+      .unit { padding: 16px 14px 18px; border-radius: 10px; }
+    }
+
+    /* Corner Screws */
+    .screw {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--recess);
+      border: 1px solid var(--line-dark);
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.22);
+    }
+    .screw::after {
+      content: "";
+      position: absolute;
+      left: 1px; right: 1px; top: 3px;
+      height: 1px;
+      background: var(--line-dark);
+      transform: rotate(-30deg);
+    }
+    .screw.tl { top: 9px; left: 9px; }
+    .screw.tr { top: 9px; right: 9px; }
+    .screw.bl { bottom: 9px; left: 9px; }
+    .screw.br { bottom: 9px; right: 9px; }
+
+    /* Top Plate */
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .plate {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .model-tag {
+      background: var(--ink);
+      color: var(--chassis);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .unit-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .unit-sub {
+      font-size: 11px;
+      color: var(--ink-dim);
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hardware LED */
+    .led {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--led-off);
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.35);
+      flex-shrink: 0;
+    }
+    .led.green { background: var(--led-green); box-shadow: 0 0 6px rgba(22, 199, 108, 0.7); }
+    .led.amber { background: var(--led-amber); box-shadow: 0 0 6px rgba(245, 158, 11, 0.7); }
+    .led.red   { background: var(--led-red);   box-shadow: 0 0 6px rgba(239, 68, 68, 0.75); }
+    .led.orange { background: var(--orange);   box-shadow: 0 0 6px rgba(255, 77, 0, 0.75); }
+
+    /* Tactile Keys */
+    .head-keys {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .key {
+      position: relative;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 5px;
+      border: 1px solid var(--line-dark);
+      border-bottom: 3px solid var(--key-side);
+      background: var(--key-bg);
+      box-shadow: inset 0 1px 0 var(--key-top);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      transition: transform 0.06s ease, border-bottom-width 0.06s ease, background-color 0.1s ease;
+    }
+    .key:hover { filter: brightness(1.02); }
+    .key:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      background: var(--key-active);
+    }
+    .key-orange {
+      background: var(--orange);
+      color: #ffffff;
+      border-color: var(--orange-side);
+      border-bottom: 3px solid var(--orange-side);
+      box-shadow: inset 0 1px 0 var(--orange-hi);
+    }
+    .key-orange:active { background: #e64500; }
+    .key-red {
+      background: var(--led-red);
+      color: #ffffff;
+      border-color: #991b1b;
+      border-bottom: 3px solid #991b1b;
+      box-shadow: inset 0 1px 0 #f87171;
+    }
+
+    /* Recessed OLED Instrument Display */
+    .screen {
+      margin-top: 16px;
+      background: var(--screen-bg);
+      border: 2px solid #0b0c0b;
+      border-radius: 7px;
+      box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.65),
+        0 1px 0 var(--chassis-hi);
+      color: var(--screen-ink);
+      padding: 16px 18px;
+    }
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .screen-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .meter {
+      border-right: 1px dashed var(--screen-line);
+      padding-right: 12px;
+      min-width: 0;
+    }
+    .meter:last-child { border-right: none; padding-right: 0; }
+    @media (max-width: 720px) {
+      .meter:nth-child(2) { border-right: none; }
+    }
+    .meter-k {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--screen-dim);
+      margin-bottom: 6px;
+    }
+    .meter-v {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--screen-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .meter-v.orange { color: var(--orange); }
+    .meter-v.amber  { color: var(--screen-amber); }
+    .meter-sub {
+      font-size: 11px;
+      color: var(--screen-dim);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hardware Scale Bar inside OLED */
+    .scale-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--screen-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--screen-dim);
+    }
+    .seg-meter {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .seg-cell {
+      width: 10px;
+      height: 6px;
+      border-radius: 1px;
+      background: #252925;
+    }
+    .seg-cell.on-green { background: var(--led-green); }
+    .seg-cell.on-orange { background: var(--orange); }
+
+    /* Hardware Selector Bank & Filter Well */
+    .deck {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .bank {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sel-key {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line-dark);
+      border-bottom: 2px solid var(--key-side);
+      background: var(--key-bg);
+      color: var(--ink-dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sel-key .kled {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--led-off);
+    }
+    .sel-key.active {
+      background: var(--key-active);
+      color: var(--ink);
+      border-bottom-width: 1px;
+      transform: translateY(1px);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+    }
+    .sel-key.active .kled {
+      background: var(--orange);
+      box-shadow: 0 0 5px var(--orange);
+    }
+
+    .deck-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .slot-input, .slot-select {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line-dark);
+      background: var(--recess);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.10);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      outline: none;
+    }
+    .slot-input:focus, .slot-select:focus {
+      border-color: var(--orange);
+      background: var(--key-bg);
+    }
+    .slot-input::placeholder { color: var(--ink-faint); }
+
+    /* Channel Rack Rows */
+    .rack {
+      margin-top: 14px;
+      border: 1px solid var(--line-dark);
+      border-radius: 7px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .rack-head {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 2fr) 155px 140px 104px;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--recess);
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+    @media (max-width: 720px) { .rack-head { display: none; } }
+
+    .ch-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 2fr) 155px 140px 104px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--chassis);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.1s ease;
+    }
+    .ch-row:last-child { border-bottom: none; }
+    .ch-row:hover { background: var(--key-bg); }
+
+    @media (max-width: 720px) {
+      .ch-row {
+        grid-template-columns: 34px 1fr auto;
+        gap: 8px 10px;
+        padding: 12px;
+      }
+      .ch-due { grid-column: 2 / 3; }
+      .ch-price { grid-column: 3 / 4; grid-row: 1 / 2; }
+      .ch-ops { grid-column: 3 / 4; grid-row: 2 / 3; }
+    }
+
+    .ch-idx {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-faint);
+    }
+    .ch-main { min-width: 0; }
+    .ch-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ch-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    a.ch-name:hover { color: var(--orange); }
+    .ch-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      background: var(--recess);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+    }
+    .ch-note {
+      font-size: 12px;
+      color: var(--ink-dim);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ch-due { font-size: 12px; }
+    .due-main { font-weight: 700; }
+    .due-main.free  { color: var(--led-green); }
+    .due-main.warn  { color: var(--led-amber); }
+    .due-main.due   { color: var(--led-red); }
+    .due-date {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+
+    .ch-price { text-align: right; }
+    .p-val { font-size: 14.5px; font-weight: 700; }
+    .p-val.free { color: var(--led-green); }
+    .p-sub { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+
+    .ch-ops {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .mini-key {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line-dark);
+      border-bottom: 2px solid var(--key-side);
+      background: var(--key-bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-key:active { transform: translateY(1px); border-bottom-width: 1px; }
+    .mini-key.del:hover { background: var(--led-red); color: #fff; border-color: #991b1b; }
+
+    .empty {
+      padding: 44px 16px;
+      text-align: center;
+      color: var(--ink-dim);
+      background: var(--chassis);
+      font-size: 13px;
+    }
+
+    /* Bottom Plate Spec Silkscreen */
+    .bottom-plate {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* Calibration Modal */
+    .mask {
+      position: fixed;
+      inset: 0;
+      background: var(--mask);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .mask.open { display: grid; }
+    .dialog {
+      width: 100%;
+      max-width: 490px;
+      background: var(--chassis);
+      border: 1px solid var(--line-dark);
+      border-radius: 9px;
+      box-shadow: inset 0 1px 0 var(--chassis-hi), 0 6px 0 var(--chassis-lo), 0 24px 48px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+    .dialog.sm { max-width: 370px; }
+    .dialog-head {
+      padding: 12px 18px;
+      background: var(--screen-bg);
+      color: var(--screen-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--orange);
+    }
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .dialog-close {
+      background: transparent;
+      border: 1px solid var(--screen-line);
+      color: var(--screen-dim);
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .dialog-close:hover { color: #fff; border-color: var(--orange); }
+    .dialog-body {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .dialog-body.one { grid-template-columns: 1fr; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+    .field input, .field select {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line-dark);
+      background: var(--recess);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--orange);
+      background: var(--key-bg);
+    }
+    .dialog-foot {
+      padding: 12px 18px;
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Hardware Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--screen-bg);
+      color: var(--screen-ink);
+      border: 1px solid var(--orange);
+      padding: 10px 14px;
+      border-radius: 5px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      display: none;
+      z-index: 200;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="unit">
+      <span class="screw tl"></span><span class="screw tr"></span>
+      <span class="screw bl"></span><span class="screw br"></span>
+
+      <header class="head">
+        <div class="plate">
+          <span class="model-tag mono">OP-05</span>
+          <div class="title-wrap">
+            <div class="unit-title mono">SUBLEDGER</div>
+            <div class="unit-sub mono">
+              <span class="led green"></span>
+              <span id="dbMeta">SYS // PG-18 LINKED</span>
+            </div>
+          </div>
+        </div>
+        <div class="head-keys">
+          <button class="key" id="themeBtn" onclick="toggleTheme()">
+            <span class="led orange" id="themeLed"></span>
+            <span id="themeTxt">STEALTH</span>
+          </button>
+          <button class="key" id="authBtn" onclick="openAuthModal()">
+            <span class="led" id="authLed"></span>
+            <span id="authTxt">LOCK</span>
+          </button>
+          <button class="key key-orange" onclick="openCreateModal()">+ NEW [N]</button>
+        </div>
+      </header>
+
+      <!-- Recessed Instrument OLED Display -->
+      <section class="screen mono">
+        <div class="screen-grid">
+          <div class="meter">
+            <div class="meter-k">01 // MONTHLY BURN</div>
+            <div class="meter-v orange" id="mUsd">$0.00</div>
+            <div class="meter-sub" id="mCny">EST ¥0.00 / MO</div>
+          </div>
+          <div class="meter">
+            <div class="meter-k">02 // ANNUALIZED</div>
+            <div class="meter-v" id="yUsd">$0.00</div>
+            <div class="meter-sub">CYCLE NORMALIZED</div>
+          </div>
+          <div class="meter">
+            <div class="meter-k">03 // CHANNELS</div>
+            <div class="meter-v" id="totalCnt">00</div>
+            <div class="meter-sub" id="splitCnt">FREE 0 · PAID 0</div>
+          </div>
+          <div class="meter">
+            <div class="meter-k">04 // NEXT DUE</div>
+            <div class="meter-v amber" id="nextName" style="font-size:16px;padding-top:6px;">STANDBY</div>
+            <div class="meter-sub" id="nextSub">NO PENDING RENEWAL</div>
+          </div>
+        </div>
+        <div class="scale-row">
+          <span id="scaleLabel">LOAD RATIO // 0% PAID</span>
+          <div class="seg-meter" id="segMeter"></div>
+        </div>
+      </section>
+
+      <!-- Tactile Selector Bank -->
+      <section class="deck">
+        <div class="bank" id="catBank">
+          <button class="sel-key active" data-cat="all" onclick="setCat('all')"><span class="kled"></span>ALL</button>
+          <button class="sel-key" data-cat="cloud" onclick="setCat('cloud')"><span class="kled"></span>CLOUD</button>
+          <button class="sel-key" data-cat="vps" onclick="setCat('vps')"><span class="kled"></span>VPS</button>
+          <button class="sel-key" data-cat="domain" onclick="setCat('domain')"><span class="kled"></span>DOMAIN</button>
+          <button class="sel-key" data-cat="ai" onclick="setCat('ai')"><span class="kled"></span>AI</button>
+          <button class="sel-key" data-cat="other" onclick="setCat('other')"><span class="kled"></span>OTHER</button>
+        </div>
+        <div class="deck-right">
+          <input class="slot-input" id="searchInput" style="width:170px;" placeholder="FILTER..." oninput="renderList()" />
+          <select class="slot-select" id="sortSelect" onchange="renderList()">
+            <option value="due">SORT: DUE DATE</option>
+            <option value="price_desc">SORT: COST DESC</option>
+            <option value="newest">SORT: NEWEST</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Channel Rack -->
+      <section class="rack">
+        <div class="rack-head mono">
+          <span>CH</span>
+          <span>MODULE / NOTES</span>
+          <span>TIMER</span>
+          <span style="text-align:right;">RATE</span>
+          <span style="text-align:right;">CTRL</span>
+        </div>
+        <div id="listWrap">
+          <div class="empty mono">INITIALIZING...</div>
+        </div>
+      </section>
+
+      <footer class="bottom-plate mono">
+        <span>GO + POSTGRESQL 18 // SELF-HOSTED · PG18</span>
+        <span>KEYS: [N] NEW · [ESC] CLOSE</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Create / Edit Calibration Box -->
+  <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="dialog-head mono">
+        <h3 id="modalTitle">CALIBRATE // NEW ENTRY</h3>
+        <button class="dialog-close mono" onclick="closeMask('editMask')">ESC</button>
+      </div>
+      <form id="subForm" onsubmit="submitForm(event)">
+        <input type="hidden" id="editId" />
+        <div class="dialog-body">
+          <div class="field full">
+            <label class="mono">NAME *</label>
+            <input id="fName" required placeholder="Cloud App / Domain / AI Pro" />
+          </div>
+          <div class="field">
+            <label class="mono">CATEGORY</label>
+            <select id="fCat">
+              <option value="cloud">云平台 (CLOUD)</option>
+              <option value="vps">服务器 (VPS)</option>
+              <option value="domain">域名 (DOMAIN)</option>
+              <option value="ai">AI 服务 (AI)</option>
+              <option value="other">其他 (OTHER)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="mono">CYCLE</label>
+            <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
+              <option value="free">永久免费 (FREE)</option>
+              <option value="monthly">月付 (MONTHLY)</option>
+              <option value="quarterly">季付 (QUARTERLY)</option>
+              <option value="yearly">年付 (YEARLY)</option>
+              <option value="one_time">一次性 (ONE-TIME)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="mono">AMOUNT</label>
+            <input id="fPrice" type="number" step="0.01" min="0" value="0" class="mono" />
+          </div>
+          <div class="field">
+            <label class="mono">CURRENCY</label>
+            <select id="fCur" class="mono">
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="HKD">HKD (HK$)</option>
+              <option value="JPY">JPY (¥)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="mono">NEXT DUE DATE</label>
+            <input id="fDue" type="date" class="mono" />
+          </div>
+          <div class="field">
+            <label class="mono">CONSOLE URL</label>
+            <input id="fUrl" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label class="mono">REMARKS</label>
+            <input id="fNote" placeholder="配置、账号或续费备忘" />
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="key" onclick="closeMask('editMask')">CANCEL</button>
+          <button type="submit" class="key key-orange">WRITE TO PG18</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Box -->
+  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head mono">
+        <h3>ACCESS KEY // AUTH</h3>
+        <button class="dialog-close mono" onclick="closeMask('authMask')">ESC</button>
+      </div>
+      <form onsubmit="saveAuth(event)">
+        <div class="dialog-body one">
+          <div class="field">
+            <label class="mono">ADMIN_PASS (LOCAL BROWSER STORAGE)</label>
+            <input id="authInput" type="password" autocomplete="current-password" placeholder="留空清除口令" class="mono" />
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="key" onclick="closeMask('authMask')">CANCEL</button>
+          <button type="submit" class="key key-orange">UNLOCK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Box -->
+  <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head mono">
+        <h3>CONFIRM PURGE</h3>
+        <button class="dialog-close mono" onclick="closeMask('delMask')">ESC</button>
+      </div>
+      <div class="dialog-body one">
+        <div id="delDesc" style="font-size:13px;color:var(--ink-dim);line-height:1.6;">确定删除该条目？</div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="key" onclick="closeMask('delMask')">ABORT</button>
+        <button type="button" class="key key-red" onclick="confirmDelete()">PURGE</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast"></div>
+
+  <script>
+    let allItems = [];
+    let activeCat = "all";
+    let pendingDelId = null;
+
+    const CAT_TAG = { cloud: "CLOUD", vps: "VPS", domain: "DOMAIN", ai: "AI", other: "OTHER" };
+    const CYCLE_TAG = { free: "FREE", monthly: "MO", quarterly: "QTR", yearly: "YR", one_time: "ONCE" };
+    const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
+
+    function initTheme() {
+      const t = localStorage.getItem("subtracker_hw_theme") || "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeTxt").textContent = t === "dark" ? "ALUMINUM" : "STEALTH";
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("subtracker_hw_theme", next);
+      document.getElementById("themeTxt").textContent = next === "dark" ? "ALUMINUM" : "STEALTH";
+    }
+
+    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
+    function updateAuthUI() {
+      const ok = !!getPass();
+      document.getElementById("authTxt").textContent = ok ? "ARMED" : "LOCK";
+      document.getElementById("authLed").className = "led" + (ok ? " green" : "");
+    }
+    function openAuthModal() {
+      document.getElementById("authInput").value = getPass();
+      openMask("authMask");
+      setTimeout(() => document.getElementById("authInput").focus(), 30);
+    }
+    function saveAuth(e) {
+      e.preventDefault();
+      const v = document.getElementById("authInput").value.trim();
+      if (v) localStorage.setItem("subtracker_pass", v);
+      else localStorage.removeItem("subtracker_pass");
+      updateAuthUI();
+      closeMask("authMask");
+      toast(v ? "KEY ARMED" : "KEY CLEARED");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = "▸ " + msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+    function openMask(id) { document.getElementById(id).classList.add("open"); }
+    function closeMask(id) { document.getElementById(id).classList.remove("open"); }
+    function maskClose(e, id) { if (e.target.id === id) closeMask(id); }
+
+    function openCreateModal() {
+      document.getElementById("editId").value = "";
+      document.getElementById("modalTitle").textContent = "CALIBRATE // NEW ENTRY";
+      document.getElementById("subForm").reset();
+      openMask("editMask");
+      setTimeout(() => document.getElementById("fName").focus(), 30);
+    }
+    function openEditModal(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById("editId").value = it.id;
+      document.getElementById("modalTitle").textContent = "EDIT // CH-" + String(it.id).padStart(2, "0");
+      document.getElementById("fName").value = it.name;
+      document.getElementById("fCat").value = it.category || "cloud";
+      document.getElementById("fCycle").value = it.cycle || "monthly";
+      document.getElementById("fPrice").value = it.price;
+      document.getElementById("fCur").value = it.currency || "USD";
+      document.getElementById("fDue").value = it.next_due_date || "";
+      document.getElementById("fUrl").value = it.url || "";
+      document.getElementById("fNote").value = it.note || "";
+      openMask("editMask");
+    }
+    function askDelete(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      pendingDelId = id;
+      document.getElementById("delDesc").textContent = `确认从 PostgreSQL 18 永久移除「${it.name}」？`;
+      openMask("delMask");
+    }
+    async function confirmDelete() {
+      if (!pendingDelId) return;
+      const id = pendingDelId;
+      closeMask("delMask");
+      const res = await fetch("/api/subscriptions/" + id, {
+        method: "DELETE",
+        headers: { "X-Admin-Pass": getPass() },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast("ERR: " + (data.error || res.status));
+        if (res.status === 401) openAuthModal();
+        return;
+      }
+      toast("ENTRY PURGED");
+      loadAll();
+    }
+    async function submitForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+      const body = {
+        name: document.getElementById("fName").value,
+        category: document.getElementById("fCat").value,
+        cycle: document.getElementById("fCycle").value,
+        price: parseFloat(document.getElementById("fPrice").value || "0"),
+        currency: document.getElementById("fCur").value,
+        next_due_date: document.getElementById("fDue").value,
+        url: document.getElementById("fUrl").value,
+        note: document.getElementById("fNote").value,
+      };
+      const res = await fetch(id ? "/api/subscriptions/" + id : "/api/subscriptions", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast("ERR: " + (data.error || res.status));
+        if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
+        return;
+      }
+      closeMask("editMask");
+      toast(id ? "ENTRY UPDATED" : "WRITTEN TO PG18");
+      loadAll();
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll("#catBank .sel-key").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      renderList();
+    }
+
+    function renderSegMeter(freeCnt, paidCnt) {
+      const total = freeCnt + paidCnt;
+      const cells = 18;
+      const paidRatio = total ? paidCnt / total : 0;
+      const paidCells = Math.round(paidRatio * cells);
+      const freeCells = total ? (cells - paidCells) : 0;
+      let html = "";
+      for (let i = 0; i < cells; i++) {
+        let cls = "seg-cell";
+        if (i < freeCells) cls += " on-green";
+        else if (i < freeCells + paidCells) cls += " on-orange";
+        html += `<span class="${cls}"></span>`;
+      }
+      document.getElementById("segMeter").innerHTML = html;
+      const pct = total ? Math.round(paidRatio * 100) : 0;
+      document.getElementById("scaleLabel").textContent = `SIGNAL // FREE ${100 - pct}% · PAID ${pct}%`;
+    }
+
+    function ledAndDue(it) {
+      if (!it.next_due_date) {
+        return { led: "green", html: `<span class="due-main free mono">ALWAYS-ON</span><span class="due-date mono">NO EXPIRY</span>` };
+      }
+      if (it.days_left < 0) {
+        return { led: "red", html: `<span class="due-main due mono">OVERDUE +${Math.abs(it.days_left)}D</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+      }
+      if (it.days_left === 0) {
+        return { led: "red", html: `<span class="due-main due mono">DUE TODAY</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+      }
+      if (it.days_left <= 7) {
+        return { led: "amber", html: `<span class="due-main warn mono">T-${it.days_left}D</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+      }
+      return { led: "green", html: `<span class="due-main mono">T-${it.days_left}D</span><span class="due-date mono">${esc(it.next_due_date)}</span>` };
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+      let list = allItems.filter(it => {
+        if (activeCat !== "all" && it.category !== activeCat) return false;
+        if (q && !(it.name.toLowerCase().includes(q) || (it.note || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        if (sortBy === "price_desc") return (b.monthly_usd || 0) - (a.monthly_usd || 0) || b.id - a.id;
+        if (sortBy === "newest") return b.id - a.id;
+        const da = a.days_left === null ? 999999 : a.days_left;
+        const db = b.days_left === null ? 999999 : b.days_left;
+        return da - db || b.id - a.id;
+      });
+
+      const wrap = document.getElementById("listWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty mono">NO ACTIVE CHANNELS MATCH FILTER</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((it, i) => {
+        const isFree = it.price === 0 || it.cycle === "free";
+        const sym = CUR_SYM[it.currency] || (it.currency + " ");
+        const st = ledAndDue(it);
+        const nameEl = it.url
+          ? `<a class="ch-name" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>`
+          : `<span class="ch-name">${esc(it.name)}</span>`;
+        const pVal = isFree
+          ? `<div class="p-val free mono">$0.00</div>`
+          : `<div class="p-val mono">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
+        const pSub = isFree
+          ? `<div class="p-sub mono">FREE TIER</div>`
+          : `<div class="p-sub mono">/${esc(CYCLE_TAG[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · ~$${it.monthly_usd.toFixed(2)}/MO` : ""}</div>`;
+
+        return `<div class="ch-row">
+          <div class="ch-idx mono">
+            <span class="led ${st.led}"></span>
+            <span>${String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <div class="ch-main">
+            <div class="ch-top">
+              ${nameEl}
+              <span class="ch-cat mono">${esc(CAT_TAG[it.category] || "OTHER")}</span>
+            </div>
+            ${it.note ? `<div class="ch-note">${esc(it.note)}</div>` : ""}
+          </div>
+          <div class="ch-due">${st.html}</div>
+          <div class="ch-price">${pVal}${pSub}</div>
+          <div class="ch-ops">
+            <button class="mini-key" onclick="openEditModal(${it.id})">EDIT</button>
+            <button class="mini-key del" onclick="askDelete(${it.id})">DEL</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadAll() {
+      try {
+        const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/api/subscriptions")]);
+        if (hRes.ok) {
+          const h = await hRes.json();
+          const ver = (h.postgres_version || "18").split(" ")[0];
+          document.getElementById("dbMeta").textContent = "SYS // PG-" + ver + " LINKED";
+        }
+        const data = await lRes.json();
+        allItems = data.items || [];
+        const s = data.summary || {};
+        document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
+        document.getElementById("mCny").textContent = "EST ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / MO";
+        document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
+        document.getElementById("totalCnt").textContent = String(s.count || 0).padStart(2, "0");
+        document.getElementById("splitCnt").textContent = `FREE ${s.free_count || 0} · PAID ${s.paid_count || 0}`;
+        renderSegMeter(s.free_count || 0, s.paid_count || 0);
+
+        const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
+        if (withDue.length) {
+          const f = withDue[0];
+          document.getElementById("nextName").textContent = f.name;
+          const lbl = f.days_left < 0 ? `OVERDUE +${Math.abs(f.days_left)}D` : (f.days_left === 0 ? "DUE TODAY" : `T-${f.days_left}D`);
+          document.getElementById("nextSub").textContent = `${f.next_due_date} // ${lbl}`;
+        } else {
+          document.getElementById("nextName").textContent = "STANDBY";
+          document.getElementById("nextSub").textContent = "NO PENDING RENEWAL";
+        }
+        renderList();
+      } catch (err) {
+        toast("SYNC ERROR");
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        ["editMask", "authMask", "delMask"].forEach(closeMask);
+        return;
+      }
+      if (e.key.toLowerCase() === "n" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = (document.activeElement?.tagName || "").toLowerCase();
+        if (!["input", "textarea", "select"].includes(tag) && !document.querySelector(".mask.open")) {
+          e.preventDefault();
+          openCreateModal();
+        }
+      }
+    });
+
+    initTheme();
+    updateAuthUI();
+    loadAll();
+  </script>
+</body>
+</html>

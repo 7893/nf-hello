@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="CCBot" content="noindex, nofollow" />
+  <meta name="tdm-reservation" content="1" />
+  <title>SUBLEDGER-TUI</title>
+  <style>
+    :root {
+      --bg: #080c09;
+      --bg-pane: #0d130f;
+      --bg-bar: #121c15;
+      --bg-hover: #15241a;
+      --bg-input: #070a08;
+      --border: #203828;
+      --border-hi: #346344;
+      --fg: #d7f5e1;
+      --fg-dim: #7aa388;
+      --fg-faint: #4b6c56;
+
+      --accent: #38f288;
+      --accent-dim: rgba(56, 242, 136, 0.14);
+      --cyan: #57d8ea;
+      --amber: #f5b841;
+      --amber-dim: rgba(245, 184, 65, 0.15);
+      --red: #ff5c5c;
+      --red-dim: rgba(255, 92, 92, 0.16);
+      --scanline: rgba(56, 242, 136, 0.025);
+      --glow: 0 0 10px rgba(56, 242, 136, 0.25);
+      --mask: rgba(3, 6, 4, 0.78);
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+    }
+
+    [data-theme="amber"] {
+      --bg: #0e0a05;
+      --bg-pane: #150f08;
+      --bg-bar: #1e160b;
+      --bg-hover: #261b0d;
+      --bg-input: #0b0804;
+      --border: #422e14;
+      --border-hi: #734f21;
+      --fg: #ffe6bd;
+      --fg-dim: #b58d52;
+      --fg-faint: #755830;
+
+      --accent: #ffb84d;
+      --accent-dim: rgba(255, 184, 77, 0.15);
+      --cyan: #ffd580;
+      --amber: #ff944d;
+      --amber-dim: rgba(255, 148, 77, 0.16);
+      --red: #ff5533;
+      --red-dim: rgba(255, 85, 51, 0.18);
+      --scanline: rgba(255, 184, 77, 0.028);
+      --glow: 0 0 10px rgba(255, 184, 77, 0.26);
+      --mask: rgba(8, 5, 2, 0.80);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Subtle CRT scanline sheen */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        var(--scanline) 2px,
+        var(--scanline) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .term {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* tmux Top Status Bar */
+    .tmux-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border-hi);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .tmux-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sess-tag {
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 1px 7px;
+      letter-spacing: 0.04em;
+    }
+    .blink-cur {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: var(--accent);
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: blink 1.1s steps(2, start) infinite;
+    }
+    @keyframes blink { to { opacity: 0; } }
+
+    .tmux-meta {
+      color: var(--fg-dim);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-ok { color: var(--accent); }
+    .tmux-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* TUI Buttons */
+    .tbtn {
+      background: var(--bg-pane);
+      border: 1px solid var(--border-hi);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+    }
+    .tbtn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tbtn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .tbtn.primary:hover { filter: brightness(1.1); color: var(--bg); }
+    .tbtn.danger {
+      background: var(--red-dim);
+      border-color: var(--red);
+      color: var(--red);
+      font-weight: 700;
+    }
+    .tbtn.danger:hover { background: var(--red); color: #fff; }
+    .kcap {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tbtn.primary .kcap { color: var(--bg); }
+
+    /* Titled TUI Box Frame */
+    .pane {
+      position: relative;
+      background: var(--bg-pane);
+      border: 1px solid var(--border-hi);
+      padding: 14px 14px 12px;
+    }
+    .pane-title {
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      background: var(--bg-pane);
+      padding: 0 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .pane-badge {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      background: var(--bg-pane);
+      padding: 0 7px;
+      font-size: 11px;
+      color: var(--fg-faint);
+    }
+
+    /* Telemetry Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 2px;
+    }
+    @media (max-width: 760px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .metric-cell {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .m-label {
+      font-size: 11px;
+      color: var(--fg-dim);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .m-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-val.accent { color: var(--accent); text-shadow: var(--glow); }
+    .m-val.amber { color: var(--amber); font-size: 15px; padding-top: 5px; }
+    .m-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--fg-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ASCII Ratio Meter */
+    .ascii-meter {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--fg-dim);
+    }
+    .ascii-bar {
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ascii-bar .paid-seg { color: var(--amber); }
+
+    /* CLI Prompt & Filter Pane */
+    .cli-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .flags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .prompt-prefix {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 4px;
+      user-select: none;
+    }
+    .flag-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .flag-btn:hover { border-color: var(--border-hi); color: var(--fg); }
+    .flag-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cli-inputs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .term-input, .term-select {
+      height: 28px;
+      padding: 0 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hi);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .term-input:focus, .term-select:focus {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+    .term-input::placeholder { color: var(--fg-faint); }
+    .term-select option { background: var(--bg); color: var(--fg); }
+
+    /* Process / Resource Table */
+    .tbl-wrap {
+      padding: 10px 0 4px;
+    }
+    .tbl-head {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 2.2fr) 82px 156px 136px 96px;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--bg-bar);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-hi);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fg-dim);
+      letter-spacing: 0.06em;
+    }
+    @media (max-width: 780px) { .tbl-head { display: none; } }
+
+    .trow {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 2.2fr) 82px 156px 136px 96px;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px dashed var(--border);
+      border-left: 2px solid transparent;
+      transition: background-color 0.08s ease, border-left-color 0.08s ease;
+    }
+    .trow:last-child { border-bottom: none; }
+    .trow:hover {
+      background: var(--bg-hover);
+      border-left-color: var(--accent);
+    }
+    @media (max-width: 780px) {
+      .trow {
+        grid-template-columns: 50px 1fr auto;
+        gap: 6px 10px;
+        padding: 10px 12px;
+      }
+      .c-cat { display: none; }
+      .c-due { grid-column: 2 / 3; }
+      .c-cost { grid-column: 3 / 4; grid-row: 1 / 2; }
+      .c-act { grid-column: 3 / 4; grid-row: 2 / 3; }
+    }
+
+    .c-pid {
+      color: var(--fg-faint);
+      font-size: 12px;
+    }
+    .trow:hover .c-pid { color: var(--accent); }
+
+    .c-main { min-width: 0; }
+    .c-name {
+      color: var(--fg);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    a.c-name { color: var(--cyan); }
+    a.c-name:hover { text-decoration: underline; color: var(--accent); }
+    .c-note {
+      font-size: 11.5px;
+      color: var(--fg-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .c-cat {
+      font-size: 11px;
+      color: var(--fg-dim);
+    }
+
+    .c-due { font-size: 12px; }
+    .st-ok { color: var(--accent); font-weight: 700; }
+    .st-warn { color: var(--amber); font-weight: 700; }
+    .st-due { color: var(--red); font-weight: 700; }
+    .due-ts {
+      display: block;
+      font-size: 11px;
+      color: var(--fg-faint);
+    }
+
+    .c-cost { text-align: right; }
+    .cost-v { font-weight: 700; color: var(--fg); }
+    .cost-v.free { color: var(--accent); }
+    .cost-s { font-size: 11px; color: var(--fg-faint); }
+
+    .c-act {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .act-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .act-link:hover { border-color: var(--accent); color: var(--accent); }
+    .act-link.rm:hover { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+
+    .empty {
+      padding: 36px 14px;
+      text-align: center;
+      color: var(--fg-faint);
+    }
+
+    /* Bottom htop Keybind Strip */
+    .keybar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      color: var(--fg-dim);
+    }
+    .key-hints {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kh b {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0 4px;
+      margin-right: 4px;
+      font-weight: 700;
+    }
+
+    /* TUI Modals */
+    .mask {
+      position: fixed;
+      inset: 0;
+      background: var(--mask);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .mask.open { display: grid; }
+    .dialog {
+      width: 100%;
+      max-width: 510px;
+      background: var(--bg-pane);
+      border: 2px solid var(--accent);
+      box-shadow: var(--glow), 0 24px 48px rgba(0,0,0,0.65);
+    }
+    .dialog.sm { max-width: 390px; }
+    .dialog-head {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    .dialog-close {
+      background: var(--bg);
+      color: var(--accent);
+      border: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      cursor: pointer;
+    }
+    .dialog-body {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .dialog-body.one { grid-template-columns: 1fr; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11px;
+      color: var(--fg-dim);
+      letter-spacing: 0.05em;
+    }
+    .field input, .field select {
+      height: 32px;
+      padding: 0 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hi);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+    .dialog-foot {
+      padding: 10px 14px;
+      background: var(--bg-bar);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Terminal Toast */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: var(--bg-pane);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 8px 13px;
+      font-size: 12px;
+      box-shadow: var(--glow);
+      display: none;
+      z-index: 200;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="term">
+    <!-- tmux Top Bar -->
+    <header class="tmux-bar">
+      <div class="tmux-left">
+        <span class="sess-tag">[0] SUBLEDGER-TUI</span>
+        <span>v7.0<span class="blink-cur"></span></span>
+        <div class="tmux-meta">
+          <span class="pill-ok" id="dbMeta">● PG18:SYNCING</span>
+          <span>NODE:US-CENTRAL</span>
+          <span id="clockTxt">--:--:--</span>
+        </div>
+      </div>
+      <div class="tmux-actions">
+        <button class="tbtn" id="themeBtn" onclick="toggleTheme()"><span class="kcap">[T]</span><span id="themeTxt">VT-AMBER</span></button>
+        <button class="tbtn" id="authBtn" onclick="openAuthModal()"><span class="kcap">[K]</span><span id="authTxt">AUTH:LOCKED</span></button>
+        <button class="tbtn primary" onclick="openCreateModal()"><span class="kcap">[N]</span>+ ADD</button>
+      </div>
+    </header>
+
+    <!-- Telemetry Pane -->
+    <section class="pane">
+      <span class="pane-title">TELEMETRY // SUMMARY</span>
+      <span class="pane-badge" id="syncBadge">POLL:OK</span>
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <div class="m-label">MONTHLY_BURN</div>
+          <div class="m-val accent" id="mUsd">$0.00</div>
+          <div class="m-sub" id="mCny">~¥0.00 CNY / MO</div>
+        </div>
+        <div class="metric-cell">
+          <div class="m-label">ANNUAL_RUNRATE</div>
+          <div class="m-val" id="yUsd">$0.00</div>
+          <div class="m-sub">12X NORMALIZED</div>
+        </div>
+        <div class="metric-cell">
+          <div class="m-label">ACTIVE_UNITS</div>
+          <div class="m-val" id="totalCnt">00</div>
+          <div class="m-sub" id="splitCnt">FREE:0 · PAID:0</div>
+        </div>
+        <div class="metric-cell">
+          <div class="m-label">NEXT_EXPIRY</div>
+          <div class="m-val amber" id="nextName">IDLE</div>
+          <div class="m-sub" id="nextSub">NO SCHEDULED DUE</div>
+        </div>
+      </div>
+      <div class="ascii-meter">
+        <span id="ratioTxt">ALLOCATION :: FREE 0% | PAID 0%</span>
+        <span class="ascii-bar" id="asciiBar">[░░░░░░░░░░░░░░░░░░░░]</span>
+      </div>
+    </section>
+
+    <!-- CLI Filter Pane -->
+    <section class="pane">
+      <span class="pane-title">QUERY // FILTER</span>
+      <div class="cli-row">
+        <div class="flags" id="catFlags">
+          <span class="prompt-prefix">$ ls</span>
+          <button class="flag-btn active" data-cat="all" onclick="setCat('all')">--all</button>
+          <button class="flag-btn" data-cat="cloud" onclick="setCat('cloud')">--cloud</button>
+          <button class="flag-btn" data-cat="vps" onclick="setCat('vps')">--vps</button>
+          <button class="flag-btn" data-cat="domain" onclick="setCat('domain')">--domain</button>
+          <button class="flag-btn" data-cat="ai" onclick="setCat('ai')">--ai</button>
+          <button class="flag-btn" data-cat="other" onclick="setCat('other')">--other</button>
+        </div>
+        <div class="cli-inputs">
+          <input class="term-input" id="searchInput" style="width:175px;" placeholder="/ grep name|note..." oninput="renderList()" />
+          <select class="term-select" id="sortSelect" onchange="renderList()">
+            <option value="due">--sort=due</option>
+            <option value="price_desc">--sort=cost</option>
+            <option value="newest">--sort=id_desc</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Table Pane -->
+    <section class="pane tbl-wrap">
+      <span class="pane-title">TABLE // SUBSCRIPTIONS</span>
+      <span class="pane-badge" id="rowCountBadge">ROWS:0</span>
+      <div class="tbl-head">
+        <span>ID</span>
+        <span>SERVICE &amp; NOTE</span>
+        <span>TYPE</span>
+        <span>TTL / DUE</span>
+        <span style="text-align:right;">COST</span>
+        <span style="text-align:right;">OPS</span>
+      </div>
+      <div id="listWrap">
+        <div class="empty">bootstrapping stream from postgres...</div>
+      </div>
+    </section>
+
+    <!-- Bottom Keybind Bar -->
+    <footer class="keybar">
+      <div class="key-hints">
+        <span class="kh"><b>N</b>New</span>
+        <span class="kh"><b>/</b>Grep</span>
+        <span class="kh"><b>T</b>Phosphor</span>
+        <span class="kh"><b>K</b>Auth</span>
+        <span class="kh"><b>R</b>Reload</span>
+        <span class="kh"><b>ESC</b>Close</span>
+      </div>
+      <span>GO+PG18 · ANTIBOT:4-LAYER · NOINDEX/NOAI</span>
+    </footer>
+  </div>
+
+  <!-- Write / Edit Dialog -->
+  <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <span id="modalTitle">WRITE_RECORD :: INSERT</span>
+        <button class="dialog-close" onclick="closeMask('editMask')">ESC</button>
+      </div>
+      <form id="subForm" onsubmit="submitForm(event)">
+        <input type="hidden" id="editId" />
+        <div class="dialog-body">
+          <div class="field full">
+            <label>--name *</label>
+            <input id="fName" required placeholder="Cloud App / Domain / AI Pro" />
+          </div>
+          <div class="field">
+            <label>--category</label>
+            <select id="fCat">
+              <option value="cloud">cloud (云平台)</option>
+              <option value="vps">vps (服务器)</option>
+              <option value="domain">domain (域名)</option>
+              <option value="ai">ai (AI 服务)</option>
+              <option value="other">other (其他)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>--cycle</label>
+            <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
+              <option value="free">free (永久免费)</option>
+              <option value="monthly">monthly (月付)</option>
+              <option value="quarterly">quarterly (季付)</option>
+              <option value="yearly">yearly (年付)</option>
+              <option value="one_time">one_time (一次性)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>--price</label>
+            <input id="fPrice" type="number" step="0.01" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label>--currency</label>
+            <select id="fCur">
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="HKD">HKD (HK$)</option>
+              <option value="JPY">JPY (¥)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>--next-due</label>
+            <input id="fDue" type="date" />
+          </div>
+          <div class="field">
+            <label>--url</label>
+            <input id="fUrl" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label>--note</label>
+            <input id="fNote" placeholder="规格、账号或续费备忘" />
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="tbtn" onclick="closeMask('editMask')">ABORT</button>
+          <button type="submit" class="tbtn primary">COMMIT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Dialog -->
+  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <span>AUTH_TOKEN :: X-ADMIN-PASS</span>
+        <button class="dialog-close" onclick="closeMask('authMask')">ESC</button>
+      </div>
+      <form onsubmit="saveAuth(event)">
+        <div class="dialog-body one">
+          <div class="field">
+            <label>LOCAL_STORAGE_SECRET (EMPTY TO REVOKE)</label>
+            <input id="authInput" type="password" autocomplete="current-password" placeholder="enter ADMIN_PASS..." />
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="tbtn" onclick="closeMask('authMask')">CANCEL</button>
+          <button type="submit" class="tbtn primary">APPLY</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Dialog -->
+  <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <span>CONFIRM_RM :: IRREVERSIBLE</span>
+        <button class="dialog-close" onclick="closeMask('delMask')">ESC</button>
+      </div>
+      <div class="dialog-body one">
+        <div id="delDesc" style="color:var(--fg-dim);line-height:1.6;">rm target?</div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="tbtn" onclick="closeMask('delMask')">CANCEL</button>
+        <button type="button" class="tbtn danger" onclick="confirmDelete()">EXEC RM</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let allItems = [];
+    let activeCat = "all";
+    let pendingDelId = null;
+
+    const CAT_TAG = { cloud: "CLOUD", vps: "VPS", domain: "DOMAIN", ai: "AI", other: "OTHER" };
+    const CYCLE_TAG = { free: "FREE", monthly: "MO", quarterly: "QTR", yearly: "YR", one_time: "ONCE" };
+    const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
+
+    function tickClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("clockTxt").textContent =
+        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    function initTheme() {
+      const t = localStorage.getItem("subtracker_tui_theme") || "green";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeTxt").textContent = t === "amber" ? "CRT-GREEN" : "VT-AMBER";
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "green";
+      const next = cur === "amber" ? "green" : "amber";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("subtracker_tui_theme", next);
+      document.getElementById("themeTxt").textContent = next === "amber" ? "CRT-GREEN" : "VT-AMBER";
+      toast("PHOSPHOR=" + (next === "amber" ? "VT-AMBER" : "CRT-GREEN"));
+    }
+
+    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
+    function updateAuthUI() {
+      const ok = !!getPass();
+      document.getElementById("authTxt").textContent = ok ? "AUTH:ARMED" : "AUTH:LOCKED";
+    }
+    function openAuthModal() {
+      document.getElementById("authInput").value = getPass();
+      openMask("authMask");
+      setTimeout(() => document.getElementById("authInput").focus(), 30);
+    }
+    function saveAuth(e) {
+      e.preventDefault();
+      const v = document.getElementById("authInput").value.trim();
+      if (v) localStorage.setItem("subtracker_pass", v);
+      else localStorage.removeItem("subtracker_pass");
+      updateAuthUI();
+      closeMask("authMask");
+      toast(v ? "AUTH TOKEN ARMED" : "AUTH TOKEN REVOKED");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function safeUrl(u) {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = "[SYS] " + msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+    function openMask(id) { document.getElementById(id).classList.add("open"); }
+    function closeMask(id) { document.getElementById(id).classList.remove("open"); }
+    function maskClose(e, id) { if (e.target.id === id) closeMask(id); }
+
+    function openCreateModal() {
+      document.getElementById("editId").value = "";
+      document.getElementById("modalTitle").textContent = "WRITE_RECORD :: INSERT";
+      document.getElementById("subForm").reset();
+      openMask("editMask");
+      setTimeout(() => document.getElementById("fName").focus(), 30);
+    }
+    function openEditModal(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById("editId").value = it.id;
+      document.getElementById("modalTitle").textContent = "WRITE_RECORD :: UPDATE #" + it.id;
+      document.getElementById("fName").value = it.name;
+      document.getElementById("fCat").value = it.category || "cloud";
+      document.getElementById("fCycle").value = it.cycle || "monthly";
+      document.getElementById("fPrice").value = it.price;
+      document.getElementById("fCur").value = it.currency || "USD";
+      document.getElementById("fDue").value = it.next_due_date || "";
+      document.getElementById("fUrl").value = it.url || "";
+      document.getElementById("fNote").value = it.note || "";
+      openMask("editMask");
+    }
+    function askDelete(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      pendingDelId = id;
+      document.getElementById("delDesc").textContent = `$ rm -f sub#${it.id} ("${it.name}") // 从 PostgreSQL 18 永久删除？`;
+      openMask("delMask");
+    }
+    async function confirmDelete() {
+      if (!pendingDelId) return;
+      const id = pendingDelId;
+      closeMask("delMask");
+      const res = await fetch("/api/subscriptions/" + id, {
+        method: "DELETE",
+        headers: { "X-Admin-Pass": getPass() },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast("ERR " + res.status + ": " + (data.error || "denied"));
+        if (res.status === 401) openAuthModal();
+        return;
+      }
+      toast("DELETED #" + id);
+      loadAll();
+    }
+    async function submitForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+      const body = {
+        name: document.getElementById("fName").value,
+        category: document.getElementById("fCat").value,
+        cycle: document.getElementById("fCycle").value,
+        price: parseFloat(document.getElementById("fPrice").value || "0"),
+        currency: document.getElementById("fCur").value,
+        next_due_date: document.getElementById("fDue").value,
+        url: document.getElementById("fUrl").value,
+        note: document.getElementById("fNote").value,
+      };
+      const res = await fetch(id ? "/api/subscriptions/" + id : "/api/subscriptions", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast("ERR " + res.status + ": " + (data.error || "failed"));
+        if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
+        return;
+      }
+      closeMask("editMask");
+      toast(id ? "COMMITTED UPDATE #" + id : "COMMITTED NEW RECORD");
+      loadAll();
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll("#catFlags .flag-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      renderList();
+    }
+
+    function renderAsciiBar(freeCnt, paidCnt) {
+      const total = freeCnt + paidCnt;
+      const width = 20;
+      const paidPct = total ? Math.round((paidCnt / total) * 100) : 0;
+      const freePct = total ? (100 - paidPct) : 0;
+      const paidBlocks = total ? Math.round((paidCnt / total) * width) : 0;
+      const freeBlocks = total ? (width - paidBlocks) : 0;
+      const emptyBlocks = total ? 0 : width;
+      document.getElementById("ratioTxt").textContent = `ALLOCATION :: FREE ${freePct}% | PAID ${paidPct}%`;
+      document.getElementById("asciiBar").innerHTML =
+        `[${"█".repeat(freeBlocks)}<span class="paid-seg">${"▓".repeat(paidBlocks)}</span>${"░".repeat(emptyBlocks)}]`;
+    }
+
+    function ttlHtml(it) {
+      if (!it.next_due_date) {
+        return `<span class="st-ok">[ALWAYS-ON]</span><span class="due-ts">NO EXPIRY</span>`;
+      }
+      if (it.days_left < 0) {
+        return `<span class="st-due">[OVERDUE +${Math.abs(it.days_left)}D]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
+      }
+      if (it.days_left === 0) {
+        return `<span class="st-due">[DUE TODAY]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
+      }
+      if (it.days_left <= 7) {
+        return `<span class="st-warn">[WARN T-${it.days_left}D]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
+      }
+      return `<span class="st-ok">[T-${it.days_left}D]</span><span class="due-ts">${esc(it.next_due_date)}</span>`;
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+      let list = allItems.filter(it => {
+        if (activeCat !== "all" && it.category !== activeCat) return false;
+        if (q && !(it.name.toLowerCase().includes(q) || (it.note || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        if (sortBy === "price_desc") return (b.monthly_usd || 0) - (a.monthly_usd || 0) || b.id - a.id;
+        if (sortBy === "newest") return b.id - a.id;
+        const da = a.days_left === null ? 999999 : a.days_left;
+        const db = b.days_left === null ? 999999 : b.days_left;
+        return da - db || b.id - a.id;
+      });
+
+      document.getElementById("rowCountBadge").textContent = `ROWS:${list.length}/${allItems.length}`;
+      const wrap = document.getElementById("listWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty">(0 rows matched query)</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((it) => {
+        const isFree = it.price === 0 || it.cycle === "free";
+        const sym = CUR_SYM[it.currency] || (it.currency + " ");
+        const href = safeUrl(it.url);
+        const nameEl = href
+          ? `<a class="c-name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(it.name)} ↗</a>`
+          : `<span class="c-name">${esc(it.name)}</span>`;
+        const costV = isFree
+          ? `<div class="cost-v free">$0.00</div>`
+          : `<div class="cost-v">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
+        const costS = isFree
+          ? `<div class="cost-s">FREE</div>`
+          : `<div class="cost-s">/${esc(CYCLE_TAG[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` (~$${it.monthly_usd.toFixed(2)}/m)` : ""}</div>`;
+
+        return `<div class="trow">
+          <div class="c-pid">#${String(it.id).padStart(3, "0")}</div>
+          <div class="c-main">
+            ${nameEl}
+            ${it.note ? `<div class="c-note">${esc(it.note)}</div>` : ""}
+          </div>
+          <div class="c-cat">${esc(CAT_TAG[it.category] || "OTHER")}</div>
+          <div class="c-due">${ttlHtml(it)}</div>
+          <div class="c-cost">${costV}${costS}</div>
+          <div class="c-act">
+            <button class="act-link" onclick="openEditModal(${it.id})">EDIT</button>
+            <button class="act-link rm" onclick="askDelete(${it.id})">RM</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadAll(silent = true) {
+      try {
+        const t0 = performance.now();
+        const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/api/subscriptions")]);
+        const ms = Math.round(performance.now() - t0);
+        document.getElementById("syncBadge").textContent = `RTT:${ms}MS`;
+        if (hRes.ok) {
+          const h = await hRes.json();
+          const ver = (h.postgres_version || "18").split(" ")[0];
+          document.getElementById("dbMeta").textContent = `● PG-${ver}:OK`;
+        }
+        const data = await lRes.json();
+        allItems = data.items || [];
+        const s = data.summary || {};
+        document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
+        document.getElementById("mCny").textContent = "~¥" + (s.monthly_cny_est || 0).toFixed(2) + " CNY / MO";
+        document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
+        document.getElementById("totalCnt").textContent = String(s.count || 0).padStart(2, "0");
+        document.getElementById("splitCnt").textContent = `FREE:${s.free_count || 0} · PAID:${s.paid_count || 0}`;
+        renderAsciiBar(s.free_count || 0, s.paid_count || 0);
+
+        const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
+        if (withDue.length) {
+          const f = withDue[0];
+          document.getElementById("nextName").textContent = f.name;
+          const lbl = f.days_left < 0 ? `OVERDUE +${Math.abs(f.days_left)}D` : (f.days_left === 0 ? "DUE TODAY" : `T-${f.days_left}D`);
+          document.getElementById("nextSub").textContent = `${f.next_due_date} :: ${lbl}`;
+        } else {
+          document.getElementById("nextName").textContent = "IDLE";
+          document.getElementById("nextSub").textContent = "NO SCHEDULED DUE";
+        }
+        renderList();
+        if (!silent) toast("RELOADED (" + ms + "ms)");
+      } catch (err) {
+        toast("ERR: SYNC FAILED");
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        ["editMask", "authMask", "delMask"].forEach(closeMask);
+        if (document.activeElement === document.getElementById("searchInput")) {
+          document.getElementById("searchInput").blur();
+        }
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (["input", "textarea", "select"].includes(tag) || document.querySelector(".mask.open")) return;
+      const k = e.key.toLowerCase();
+      if (k === "n") { e.preventDefault(); openCreateModal(); }
+      else if (k === "/") { e.preventDefault(); document.getElementById("searchInput").focus(); }
+      else if (k === "t") { e.preventDefault(); toggleTheme(); }
+      else if (k === "k") { e.preventDefault(); openAuthModal(); }
+      else if (k === "r") { e.preventDefault(); loadAll(false); }
+    });
+
+    tickClock();
+    setInterval(tickClock, 1000);
+    initTheme();
+    updateAuthUI();
+    loadAll(true);
+  </script>
+</body>
+</html>

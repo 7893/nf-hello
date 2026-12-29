@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="CCBot" content="noindex, nofollow" />
+  <meta name="tdm-reservation" content="1" />
+  <title>SubLedger</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --bg-hover: #f2f2f2;
+      --line: #e5e5e5;
+      --line-strong: #c8c8c8;
+      --text: #111111;
+      --muted: #666666;
+      --faint: #999999;
+      --solid-bg: #111111;
+      --solid-text: #ffffff;
+      --solid-hover: #2d2d2d;
+      --accent: #0052ff;
+      --green: #15803d;
+      --amber: #b45309;
+      --red: #dc2626;
+      --mask: rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --bg-subtle: #171717;
+      --bg-hover: #1f1f1f;
+      --line: #262626;
+      --line-strong: #404040;
+      --text: #f2f2f2;
+      --muted: #999999;
+      --faint: #666666;
+      --solid-bg: #f2f2f2;
+      --solid-text: #0f0f0f;
+      --solid-hover: #dcdcdc;
+      --accent: #4d88ff;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mask: rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    /* Flat Top Navigation */
+    .header {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Pure Flat Buttons */
+    .btn {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
+    }
+    .btn-solid {
+      background: var(--solid-bg);
+      color: var(--solid-text);
+      border-color: var(--solid-bg);
+    }
+    .btn-solid:hover {
+      background: var(--solid-hover);
+      border-color: var(--solid-hover);
+    }
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .btn-danger:hover {
+      opacity: 0.9;
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* Flat Metric Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+    .metric {
+      padding: 20px 18px 20px 0;
+      border-right: 1px solid var(--line);
+    }
+    .metric:not(:first-child) { padding-left: 18px; }
+    .metric:last-child { border-right: none; padding-right: 0; }
+    @media (max-width: 720px) {
+      .metric:nth-child(2) { border-right: none; }
+      .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .metric:nth-child(3) { padding-left: 0; }
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric-sub {
+      font-size: 12px;
+      color: var(--faint);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Flat Tabs & Search Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-top: 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .tab {
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 10px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--text);
+    }
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+    .input, .select {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--text);
+      background: var(--bg);
+    }
+    .input::placeholder { color: var(--faint); }
+
+    /* Flat List Rows */
+    .list {
+      width: 100%;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) 150px 140px 88px;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .row:hover { background: var(--bg-subtle); }
+    @media (max-width: 700px) {
+      .row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+        padding: 14px 2px;
+      }
+      .col-due { grid-column: 1 / 2; }
+      .col-price { grid-column: 2 / 3; grid-row: 1 / 2; }
+      .col-ops { grid-column: 2 / 3; grid-row: 2 / 3; }
+    }
+
+    .col-name { min-width: 0; }
+    .name-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .name-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    a.name-text:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .cat-tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 0 5px;
+      line-height: 18px;
+      flex-shrink: 0;
+    }
+    .note-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-due {
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--faint);
+      flex-shrink: 0;
+    }
+    .st-free { color: var(--green); }
+    .st-free .dot { background: var(--green); }
+    .st-warn { color: var(--amber); }
+    .st-warn .dot { background: var(--amber); }
+    .st-due  { color: var(--red); }
+    .st-due  .dot { background: var(--red); }
+    .due-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--faint);
+      margin-top: 1px;
+      padding-left: 12px;
+    }
+
+    .col-price {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-val {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .price-val.is-free { color: var(--green); }
+    .price-sub {
+      font-size: 11.5px;
+      color: var(--faint);
+      margin-top: 1px;
+    }
+
+    .col-ops {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .text-btn {
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .text-btn:hover { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .text-btn.del:hover { color: var(--red); }
+
+    .empty {
+      padding: 48px 0;
+      text-align: center;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Flat Footer */
+    .footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    /* Flat Modal (Zero Shadow, Zero Blur) */
+    .mask {
+      position: fixed;
+      inset: 0;
+      background: var(--mask);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .mask.open { display: grid; }
+    .dialog {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+    }
+    .dialog.sm { max-width: 360px; }
+    .dialog-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .dialog-body {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .dialog-body.one { grid-template-columns: 1fr; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--text);
+      background: var(--bg);
+    }
+    .dialog-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* Flat Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--solid-bg);
+      color: var(--solid-text);
+      padding: 9px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      display: none;
+      z-index: 200;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-title">SubLedger</span>
+        <span class="brand-meta" id="dbMeta">PG 18</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">深色</button>
+        <button class="btn" id="authBtn" onclick="openAuthModal()">口令</button>
+        <button class="btn btn-solid" onclick="openCreateModal()">+ 新增</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-label">月均支出</div>
+        <div class="metric-val" id="mUsd">$0.00</div>
+        <div class="metric-sub" id="mCny">≈ ¥0.00 / 月</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">年化支出</div>
+        <div class="metric-val" id="yUsd">$0.00</div>
+        <div class="metric-sub">按周期折算</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">登记数量</div>
+        <div class="metric-val" id="totalCnt">0</div>
+        <div class="metric-sub" id="splitCnt">0 免费 / 0 付费</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">最近到期</div>
+        <div class="metric-val" id="nextName" style="font-size:17px;padding-top:4px;">无</div>
+        <div class="metric-sub" id="nextSub">无待续费项</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="tabs" id="catTabs">
+        <button class="tab active" data-cat="all" onclick="setCat('all')">全部</button>
+        <button class="tab" data-cat="cloud" onclick="setCat('cloud')">云平台</button>
+        <button class="tab" data-cat="vps" onclick="setCat('vps')">VPS</button>
+        <button class="tab" data-cat="domain" onclick="setCat('domain')">域名</button>
+        <button class="tab" data-cat="ai" onclick="setCat('ai')">AI</button>
+        <button class="tab" data-cat="other" onclick="setCat('other')">其他</button>
+      </div>
+      <div class="filters">
+        <input class="input" id="searchInput" style="width:170px;" placeholder="搜索名称 / 备注" oninput="renderList()" />
+        <select class="select" id="sortSelect" onchange="renderList()">
+          <option value="due">到期优先</option>
+          <option value="price_desc">费用从高到低</option>
+          <option value="newest">最新添加</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="list" id="listWrap">
+      <div class="empty">加载中...</div>
+    </section>
+
+    <footer class="footer">
+      <span>Go + PostgreSQL 18 · Self-Hosted</span>
+      <span>按 N 新增 · 按 Esc 关闭弹窗</span>
+    </footer>
+  </div>
+
+  <!-- Edit / Create Dialog -->
+  <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <h3 id="modalTitle">新增记录</h3>
+        <button class="text-btn" onclick="closeMask('editMask')">关闭</button>
+      </div>
+      <form id="subForm" onsubmit="submitForm(event)">
+        <input type="hidden" id="editId" />
+        <div class="dialog-body">
+          <div class="field full">
+            <label>名称 *</label>
+            <input id="fName" required placeholder="例如：Cloud App / Domain / AI Pro" />
+          </div>
+          <div class="field">
+            <label>分类</label>
+            <select id="fCat">
+              <option value="cloud">云平台</option>
+              <option value="vps">VPS</option>
+              <option value="domain">域名</option>
+              <option value="ai">AI</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>周期</label>
+            <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
+              <option value="free">永久免费</option>
+              <option value="monthly">月付</option>
+              <option value="quarterly">季付</option>
+              <option value="yearly">年付</option>
+              <option value="one_time">买断</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>金额</label>
+            <input id="fPrice" type="number" step="0.01" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label>币种</label>
+            <select id="fCur">
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="HKD">HKD (HK$)</option>
+              <option value="JPY">JPY (¥)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>下次续费日</label>
+            <input id="fDue" type="date" />
+          </div>
+          <div class="field">
+            <label>网址（可选）</label>
+            <input id="fUrl" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label>备注</label>
+            <input id="fNote" placeholder="配置、账号或续费备忘" />
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn" onclick="closeMask('editMask')">取消</button>
+          <button type="submit" class="btn btn-solid">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Dialog -->
+  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <h3>管理口令</h3>
+        <button class="text-btn" onclick="closeMask('authMask')">关闭</button>
+      </div>
+      <form onsubmit="saveAuth(event)">
+        <div class="dialog-body one">
+          <div class="field">
+            <label>ADMIN_PASS（保存在当前浏览器）</label>
+            <input id="authInput" type="password" autocomplete="current-password" placeholder="留空则清除本地口令" />
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="btn" onclick="closeMask('authMask')">取消</button>
+          <button type="submit" class="btn btn-solid">确认</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Dialog -->
+  <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <h3>删除确认</h3>
+        <button class="text-btn" onclick="closeMask('delMask')">关闭</button>
+      </div>
+      <div class="dialog-body one">
+        <div id="delDesc" style="color:var(--muted);font-size:13px;">确定删除吗？</div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" onclick="closeMask('delMask')">取消</button>
+        <button type="button" class="btn btn-danger" onclick="confirmDelete()">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let allItems = [];
+    let activeCat = "all";
+    let pendingDelId = null;
+
+    const CAT_LABEL = { cloud: "云平台", vps: "VPS", domain: "域名", ai: "AI", other: "其他" };
+    const CYCLE_LABEL = { free: "免费", monthly: "月付", quarterly: "季付", yearly: "年付", one_time: "买断" };
+    const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
+
+    function initTheme() {
+      const t = localStorage.getItem("subtracker_theme") || "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "浅色" : "深色";
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("subtracker_theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "浅色" : "深色";
+    }
+
+    function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
+    function updateAuthBtn() {
+      document.getElementById("authBtn").textContent = getPass() ? "已解锁" : "口令";
+    }
+    function openAuthModal() {
+      document.getElementById("authInput").value = getPass();
+      openMask("authMask");
+      setTimeout(() => document.getElementById("authInput").focus(), 30);
+    }
+    function saveAuth(e) {
+      e.preventDefault();
+      const v = document.getElementById("authInput").value.trim();
+      if (v) localStorage.setItem("subtracker_pass", v);
+      else localStorage.removeItem("subtracker_pass");
+      updateAuthBtn();
+      closeMask("authMask");
+      toast(v ? "口令已保存" : "口令已清除");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+    function openMask(id) { document.getElementById(id).classList.add("open"); }
+    function closeMask(id) { document.getElementById(id).classList.remove("open"); }
+    function maskClose(e, id) { if (e.target.id === id) closeMask(id); }
+
+    function openCreateModal() {
+      document.getElementById("editId").value = "";
+      document.getElementById("modalTitle").textContent = "新增记录";
+      document.getElementById("subForm").reset();
+      openMask("editMask");
+      setTimeout(() => document.getElementById("fName").focus(), 30);
+    }
+    function openEditModal(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById("editId").value = it.id;
+      document.getElementById("modalTitle").textContent = "编辑 · " + it.name;
+      document.getElementById("fName").value = it.name;
+      document.getElementById("fCat").value = it.category || "cloud";
+      document.getElementById("fCycle").value = it.cycle || "monthly";
+      document.getElementById("fPrice").value = it.price;
+      document.getElementById("fCur").value = it.currency || "USD";
+      document.getElementById("fDue").value = it.next_due_date || "";
+      document.getElementById("fUrl").value = it.url || "";
+      document.getElementById("fNote").value = it.note || "";
+      openMask("editMask");
+    }
+    function askDelete(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      pendingDelId = id;
+      document.getElementById("delDesc").textContent = `确定删除「${it.name}」？此操作不可撤销。`;
+      openMask("delMask");
+    }
+    async function confirmDelete() {
+      if (!pendingDelId) return;
+      const id = pendingDelId;
+      closeMask("delMask");
+      const res = await fetch("/api/subscriptions/" + id, {
+        method: "DELETE",
+        headers: { "X-Admin-Pass": getPass() },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast(data.error || "删除失败");
+        if (res.status === 401) openAuthModal();
+        return;
+      }
+      toast("已删除");
+      loadAll();
+    }
+    async function submitForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+      const body = {
+        name: document.getElementById("fName").value,
+        category: document.getElementById("fCat").value,
+        cycle: document.getElementById("fCycle").value,
+        price: parseFloat(document.getElementById("fPrice").value || "0"),
+        currency: document.getElementById("fCur").value,
+        next_due_date: document.getElementById("fDue").value,
+        url: document.getElementById("fUrl").value,
+        note: document.getElementById("fNote").value,
+      };
+      const res = await fetch(id ? "/api/subscriptions/" + id : "/api/subscriptions", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Pass": getPass() },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast(data.error || "保存失败");
+        if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
+        return;
+      }
+      closeMask("editMask");
+      toast(id ? "已更新" : "已保存");
+      loadAll();
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll("#catTabs .tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
+      renderList();
+    }
+
+    function dueHTML(it) {
+      if (!it.next_due_date) {
+        return `<span class="status-line st-free"><span class="dot"></span>永久 / 无需续费</span>`;
+      }
+      let cls = "";
+      let txt = `${it.days_left} 天后`;
+      if (it.days_left < 0) { cls = "st-due"; txt = `已过期 ${Math.abs(it.days_left)} 天`; }
+      else if (it.days_left === 0) { cls = "st-due"; txt = "今天到期"; }
+      else if (it.days_left <= 7) { cls = "st-warn"; }
+      return `<span class="status-line ${cls}"><span class="dot"></span>${txt}</span><span class="due-sub">${esc(it.next_due_date)}</span>`;
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+      let list = allItems.filter(it => {
+        if (activeCat !== "all" && it.category !== activeCat) return false;
+        if (q && !(it.name.toLowerCase().includes(q) || (it.note || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        if (sortBy === "price_desc") return (b.monthly_usd || 0) - (a.monthly_usd || 0) || b.id - a.id;
+        if (sortBy === "newest") return b.id - a.id;
+        const da = a.days_left === null ? 999999 : a.days_left;
+        const db = b.days_left === null ? 999999 : b.days_left;
+        return da - db || b.id - a.id;
+      });
+
+      const wrap = document.getElementById("listWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty">暂无匹配记录</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(it => {
+        const isFree = it.price === 0 || it.cycle === "free";
+        const sym = CUR_SYM[it.currency] || (it.currency + " ");
+        const nameEl = it.url
+          ? `<a class="name-text" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>`
+          : `<span class="name-text">${esc(it.name)}</span>`;
+        const priceVal = isFree
+          ? `<div class="price-val is-free">$0.00</div>`
+          : `<div class="price-val">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
+        const priceSub = isFree
+          ? `<div class="price-sub">免费</div>`
+          : `<div class="price-sub">${esc(CYCLE_LABEL[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · ≈$${it.monthly_usd.toFixed(2)}/月` : ""}</div>`;
+        return `<div class="row">
+          <div class="col-name">
+            <div class="name-line">
+              ${nameEl}
+              <span class="cat-tag">${esc(CAT_LABEL[it.category] || "其他")}</span>
+            </div>
+            ${it.note ? `<div class="note-line">${esc(it.note)}</div>` : ""}
+          </div>
+          <div class="col-due">${dueHTML(it)}</div>
+          <div class="col-price">${priceVal}${priceSub}</div>
+          <div class="col-ops">
+            <button class="text-btn" onclick="openEditModal(${it.id})">编辑</button>
+            <button class="text-btn del" onclick="askDelete(${it.id})">删除</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadAll() {
+      try {
+        const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/api/subscriptions")]);
+        if (hRes.ok) {
+          const h = await hRes.json();
+          document.getElementById("dbMeta").textContent = "PG " + (h.postgres_version || "18").split(" ")[0];
+        }
+        const data = await lRes.json();
+        allItems = data.items || [];
+        const s = data.summary || {};
+        document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
+        document.getElementById("mCny").textContent = "≈ ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / 月";
+        document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
+        document.getElementById("totalCnt").textContent = s.count || 0;
+        document.getElementById("splitCnt").textContent = `${s.free_count || 0} 免费 / ${s.paid_count || 0} 付费`;
+
+        const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
+        if (withDue.length) {
+          const f = withDue[0];
+          document.getElementById("nextName").textContent = f.name;
+          const label = f.days_left < 0 ? `已过期 ${Math.abs(f.days_left)} 天` : (f.days_left === 0 ? "今天到期" : `${f.days_left} 天后`);
+          document.getElementById("nextSub").textContent = `${f.next_due_date} · ${label}`;
+        } else {
+          document.getElementById("nextName").textContent = "无";
+          document.getElementById("nextSub").textContent = "无待续费项";
+        }
+        renderList();
+      } catch (err) {
+        toast("加载失败");
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        ["editMask", "authMask", "delMask"].forEach(closeMask);
+        return;
+      }
+      if (e.key.toLowerCase() === "n" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = (document.activeElement?.tagName || "").toLowerCase();
+        if (!["input", "textarea", "select"].includes(tag) && !document.querySelector(".mask.open")) {
+          e.preventDefault();
+          openCreateModal();
+        }
+      }
+    });
+
+    initTheme();
+    updateAuthBtn();
+    loadAll();
+  </script>
+</body>
+</html>
