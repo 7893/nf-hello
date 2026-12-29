@@ -44,9 +44,9 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/assets/base.css?v=2.0.3" />
-  <link rel="stylesheet" href="/assets/skins.css?v=2.0.3" />
-  <script defer src="/assets/app.js?v=2.0.3"></script>
+  <link rel="stylesheet" href="/assets/base.css?v=2.1.0" />
+  <link rel="stylesheet" href="/assets/skins.css?v=2.1.0" />
+  <script defer src="/assets/app.js?v=2.1.0"></script>
 </head>
 <body>
   <header class="topbar">
@@ -83,7 +83,7 @@
           <button type="button" class="skin-btn" id="skinBtn" aria-haspopup="menu" aria-expanded="false" title="切换界面皮肤 ([ / ])">
             <span class="skin-dot" id="skinDot" aria-hidden="true"></span>
             <span class="skin-lbl" id="skinLbl">01 瑞士扁平</span>
-            <span class="skin-caret" aria-hidden="true">▾</span>
+            <svg class="ui-ico skin-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="skin-menu" id="skinMenu" role="menu" aria-label="选择界面皮肤">
             <div class="skin-menu-head">
@@ -95,17 +95,17 @@
         </div>
 
         <button type="button" class="icon-btn" id="modeBtn" title="切换浅色 / 深色 (T)" aria-label="切换浅色或深色模式">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="ui-ico icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="ui-ico icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
         <button type="button" class="btn btn-ghost auth-btn" id="authBtn" style="display:none" title="管理口令">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
@@ -140,7 +140,7 @@
         <article class="kpi-card is-clickable" id="kpiBalCard" data-kpi="balance" role="button" tabindex="0">
           <div class="kpi-head">
             <span class="kpi-label">现金余额总计</span>
-            <span class="kpi-arrow" aria-hidden="true">›</span>
+            <svg class="ui-ico kpi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </div>
           <div class="kpi-value mono" id="kpiBalUsd">$0.00</div>
           <div class="kpi-sub" id="kpiBalSub">≈ ¥0.00 · 0 个有余额账户</div>
@@ -149,7 +149,7 @@
         <article class="kpi-card is-cu is-clickable" id="kpiCuCard" data-kpi="cu" role="button" tabindex="0">
           <div class="kpi-head">
             <span class="kpi-label" id="kpiCuLabel">算力资源 (CU)</span>
-            <span class="kpi-arrow" aria-hidden="true">›</span>
+            <svg class="ui-ico kpi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </div>
           <div class="kpi-value mono" id="kpiCuVal">—</div>
           <div class="kpi-sub" id="kpiCuSub">加载中…</div>
@@ -160,7 +160,7 @@
         <section class="panel" id="ovTimelinePanel">
           <div class="panel-head">
             <h2 class="panel-title">近期续费时间线</h2>
-            <button type="button" class="link-btn" data-goto="subs">全部订阅 →</button>
+            <button type="button" class="link-btn" data-goto="subs"><span>全部订阅</span><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
           <div class="timeline-list" id="ovTimelineList">
             <div class="empty-state compact">正在加载订阅数据…</div>
@@ -170,7 +170,7 @@
         <section class="panel" id="ovWalletsPanel">
           <div class="panel-head">
             <h2 class="panel-title">有余额账户与算力</h2>
-            <button type="button" class="link-btn" data-goto="wallets">全部钱包 →</button>
+            <button type="button" class="link-btn" data-goto="wallets"><span>全部钱包</span><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
           <div class="wallet-mini-list" id="ovWalletList">
             <div class="empty-state compact">正在加载账户数据…</div>
@@ -206,7 +206,7 @@
           </select>
 
           <div class="search-wrap">
-            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ui-ico search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
@@ -283,7 +283,7 @@
           </select>
 
           <div class="search-wrap">
-            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ui-ico search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
@@ -322,7 +322,7 @@
           <h3 class="drawer-title" id="subDrawerTitle">新增订阅</h3>
           <div class="drawer-sub mono" id="subDrawerSub"></div>
         </div>
-        <button type="button" class="icon-btn drawer-close" data-close-drawer aria-label="关闭抽屉" title="关闭 (ESC)">✕</button>
+        <button type="button" class="icon-btn drawer-close" data-close-drawer aria-label="关闭抽屉" title="关闭 (ESC)"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <form class="drawer-body" id="subForm">
@@ -464,7 +464,7 @@
           <h3 class="drawer-title" id="balDrawerTitle">新增钱包</h3>
           <div class="drawer-sub mono" id="balDrawerSub"></div>
         </div>
-        <button type="button" class="icon-btn drawer-close" data-close-drawer aria-label="关闭抽屉" title="关闭 (ESC)">✕</button>
+        <button type="button" class="icon-btn drawer-close" data-close-drawer aria-label="关闭抽屉" title="关闭 (ESC)"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <form class="drawer-body" id="balForm">
@@ -563,7 +563,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
       <div class="modal-head">
         <h3 class="modal-title" id="authTitle">管理口令</h3>
-        <button type="button" class="icon-btn" id="authCloseBtn" aria-label="关闭">✕</button>
+        <button type="button" class="icon-btn" id="authCloseBtn" aria-label="关闭"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <form id="authForm">
         <div class="modal-body">

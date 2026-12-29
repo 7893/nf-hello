@@ -8,18 +8,22 @@
   "use strict";
 
   const SKINS = [
-    { id: "01", short: "01 瑞士扁平", name: "瑞士极简扁平", defaultMode: "light", swatches: ["#ffffff", "#f6f6f7", "#111214"] },
-    { id: "02", short: "02 无框留白", name: "无框留白极简", defaultMode: "light", swatches: ["#ffffff", "#fafafa", "#262626"] },
-    { id: "03", short: "03 柔和卡片", name: "Apple Bento 卡片", defaultMode: "light", swatches: ["#f5f5f7", "#ffffff", "#0071e3"] },
-    { id: "04", short: "04 工业仪表", name: "工业硬件 OP-05", defaultMode: "light", swatches: ["#ecebe6", "#f7f6f2", "#ff4d00"] },
-    { id: "05", short: "05 暖纸手账", name: "日系暖纸手账", defaultMode: "light", swatches: ["#f6f1e7", "#fcf9f2", "#9c4221"] },
-    { id: "06", short: "06 硬核终端", name: "硬核终端 TUI", defaultMode: "dark",  swatches: ["#080c09", "#101912", "#38f288"] },
-    { id: "07", short: "07 新粗野",   name: "新粗野主义",   defaultMode: "light", swatches: ["#fbf7eb", "#ffe14d", "#111111"] },
-    { id: "08", short: "08 流光玻璃", name: "液态流光玻璃", defaultMode: "light", swatches: ["#eef3fb", "#ffffff", "#0071e3"] },
-    { id: "09", short: "09 深空极客", name: "Linear 深空极客", defaultMode: "dark", swatches: ["#08090a", "#13151c", "#5e6ad2"] },
-    { id: "10", short: "10 复古桌面", name: "复古 90s 桌面", defaultMode: "light", swatches: ["#008080", "#c0c0c0", "#000080"] },
-    { id: "11", short: "11 现代金融", name: "现代金融控制台", defaultMode: "light", swatches: ["#f6f9fc", "#ffffff", "#635bff"] }
+    { id: "01", group: "极简网格", short: "01 瑞士扁平", name: "瑞士极简扁平", defaultMode: "light", swatches: ["#ffffff", "#f6f6f7", "#111214"] },
+    { id: "02", group: "极简网格", short: "02 无框留白", name: "无框留白极简", defaultMode: "light", swatches: ["#ffffff", "#fafafa", "#0284c7"] },
+    { id: "03", group: "质感与硬件", short: "03 柔和卡片", name: "Apple Bento 卡片", defaultMode: "light", swatches: ["#f5f5f7", "#ffffff", "#0071e3"] },
+    { id: "04", group: "质感与硬件", short: "04 工业仪表", name: "工业硬件 OP-05", defaultMode: "light", swatches: ["#e8e8e2", "#141614", "#ff4d00"] },
+    { id: "05", group: "质感与硬件", short: "05 暖纸手账", name: "日系暖纸手账", defaultMode: "light", swatches: ["#ede7da", "#fbf8f1", "#b84a39"] },
+    { id: "08", group: "质感与硬件", short: "08 霜白玻璃", name: "霜白毛玻璃", defaultMode: "light", swatches: ["#edf1f5", "#ffffff", "#0071e3"] },
+    { id: "06", group: "暗色与极客", short: "06 硬核终端", name: "硬核终端 TUI", defaultMode: "dark",  swatches: ["#080c09", "#101912", "#38f288"] },
+    { id: "09", group: "暗色与极客", short: "09 深空极客", name: "Linear 深空极客", defaultMode: "dark", swatches: ["#090a0c", "#14161b", "#4f6ef7"] },
+    { id: "07", group: "经典与个性", short: "07 新粗野",   name: "新粗野主义",   defaultMode: "light", swatches: ["#fffdf4", "#ffe500", "#111111"] },
+    { id: "10", group: "经典与个性", short: "10 复古桌面", name: "复古 90s 桌面", defaultMode: "light", swatches: ["#008080", "#c0c0c0", "#000080"] },
+    { id: "11", group: "经典与个性", short: "11 现代金融", name: "现代金融控制台", defaultMode: "light", swatches: ["#f6f9fc", "#ffffff", "#1e3a5f"] }
   ];
+
+  const ICO_EXT = `<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
+  const ICO_CHEV = `<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
+  const ICO_CHECK = `<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 
   const CAT_LBL = {
     ai: "AI",
@@ -126,15 +130,28 @@
     $("skinLbl").textContent = cur.short;
     $("skinDot").style.background = cur.swatches[2];
 
-    $("skinList").innerHTML = SKINS.map(s => {
-      const active = s.id === cur.id;
-      const dots = s.swatches.map(c => `<i style="background:${esc(c)}"></i>`).join("");
-      return `<button type="button" class="skin-item${active ? " active" : ""}" data-skin-id="${s.id}" role="menuitem">
-        <span class="skin-swatches" aria-hidden="true">${dots}</span>
-        <span class="skin-id">${s.id}</span>
-        <span class="skin-name">${esc(s.name)}</span>
-        <span class="skin-check">${active ? "✓" : ""}</span>
-      </button>`;
+    const groups = [];
+    const byGroup = new Map();
+    for (const s of SKINS) {
+      if (!byGroup.has(s.group)) {
+        byGroup.set(s.group, []);
+        groups.push(s.group);
+      }
+      byGroup.get(s.group).push(s);
+    }
+
+    $("skinList").innerHTML = groups.map(grp => {
+      const itemsHtml = byGroup.get(grp).map(s => {
+        const active = s.id === cur.id;
+        const dots = s.swatches.map(c => `<i style="background:${esc(c)}"></i>`).join("");
+        return `<button type="button" class="skin-item${active ? " active" : ""}" data-skin-id="${s.id}" role="menuitem">
+          <span class="skin-swatches" aria-hidden="true">${dots}</span>
+          <span class="skin-id">${s.id}</span>
+          <span class="skin-name">${esc(s.name)}</span>
+          <span class="skin-check">${active ? ICO_CHECK : ""}</span>
+        </button>`;
+      }).join("");
+      return `<div class="skin-group-label">${esc(grp)}</div>${itemsHtml}`;
     }).join("");
   }
 
@@ -479,7 +496,7 @@
     body.innerHTML = list.map(it => {
       const href = safeUrl(it.url);
       const extLink = href
-        ? `<a class="ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开管理网址" aria-label="打开管理网址">↗</a>`
+        ? `<a class="ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开管理网址" aria-label="打开管理网址">${ICO_EXT}</a>`
         : "";
 
       const subParts = [];
@@ -558,7 +575,7 @@
           <div class="cost-main">${costMainHtml}</div>
           ${costSubHtml}
         </div>
-        <div class="col-chev" aria-hidden="true"><span class="row-chev">›</span></div>
+        <div class="col-chev" aria-hidden="true"><span class="row-chev">${ICO_CHEV}</span></div>
       </div>`;
     }).join("");
   }
@@ -574,7 +591,7 @@
   function renderWalletRow(b, isZero) {
     const href = safeUrl(b.console_url);
     const extLink = href
-      ? `<a class="ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开控制台" aria-label="打开控制台">↗</a>`
+      ? `<a class="ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="打开控制台" aria-label="打开控制台">${ICO_EXT}</a>`
       : "";
 
     const cur = (b.currency || "USD").toUpperCase();
@@ -645,7 +662,7 @@
         <div class="cost-main${amtCls}">${esc(amtMain)}</div>
         ${amtSub ? `<div class="cost-sub">${esc(amtSub)}</div>` : ""}
       </div>
-      <div class="col-chev" aria-hidden="true"><span class="row-chev">›</span></div>
+      <div class="col-chev" aria-hidden="true"><span class="row-chev">${ICO_CHEV}</span></div>
     </div>`;
   }
 
