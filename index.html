@@ -11,826 +11,566 @@
   <title>SubTracker</title>
   <style>
     :root {
-      --bg: #f6f6f3;
-      --surface: #ffffff;
-      --surface-subtle: #fafaf8;
-      --surface-hover: #f3f3ef;
-      --border: rgba(17, 19, 24, 0.08);
-      --border-strong: rgba(17, 19, 24, 0.16);
-      --text: #111318;
-      --text-secondary: #5c606b;
-      --text-tertiary: #8d919d;
-      --btn-bg: #111318;
-      --btn-text: #ffffff;
-      --btn-hover: #262933;
-      --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.04);
-      --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.03), 0 10px 30px -16px rgba(17, 19, 24, 0.10);
-      --shadow-modal: 0 24px 64px -12px rgba(17, 19, 24, 0.24), 0 0 0 1px rgba(17, 19, 24, 0.06);
-      --backdrop: rgba(17, 19, 24, 0.36);
-
-      --green: #0f766e;
-      --green-bg: #ecfdf5;
-      --green-bd: rgba(15, 118, 110, 0.18);
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --bg-hover: #f2f2f2;
+      --line: #e5e5e5;
+      --line-strong: #c8c8c8;
+      --text: #111111;
+      --muted: #666666;
+      --faint: #999999;
+      --solid-bg: #111111;
+      --solid-text: #ffffff;
+      --solid-hover: #2d2d2d;
+      --accent: #0052ff;
+      --green: #15803d;
       --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --amber-bd: rgba(180, 83, 9, 0.20);
       --red: #dc2626;
-      --red-bg: #fef2f2;
-      --red-bd: rgba(220, 38, 38, 0.18);
-
-      --c-cloud: #2563eb;
-      --c-vps: #7c3aed;
-      --c-domain: #0d9488;
-      --c-ai: #ea580c;
-      --c-other: #64748b;
+      --mask: rgba(0, 0, 0, 0.35);
     }
 
     [data-theme="dark"] {
-      --bg: #0a0a0c;
-      --surface: #121216;
-      --surface-subtle: #16161b;
-      --surface-hover: #1b1b22;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f5f5f7;
-      --text-secondary: #9a9da8;
-      --text-tertiary: #666975;
-      --btn-bg: #f5f5f7;
-      --btn-text: #0a0a0c;
-      --btn-hover: #e2e2e7;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
-      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.10);
-      --backdrop: rgba(0, 0, 0, 0.65);
-
-      --green: #34d399;
-      --green-bg: rgba(52, 211, 153, 0.10);
-      --green-bd: rgba(52, 211, 153, 0.22);
-      --amber: #fbbf24;
-      --amber-bg: rgba(251, 191, 36, 0.10);
-      --amber-bd: rgba(251, 191, 36, 0.22);
-      --red: #f87171;
-      --red-bg: rgba(248, 113, 113, 0.10);
-      --red-bd: rgba(248, 113, 113, 0.22);
-
-      --c-cloud: #60a5fa;
-      --c-vps: #a78bfa;
-      --c-domain: #2dd4bf;
-      --c-ai: #fb923c;
-      --c-other: #94a3b8;
+      --bg: #0f0f0f;
+      --bg-subtle: #171717;
+      --bg-hover: #1f1f1f;
+      --line: #262626;
+      --line-strong: #404040;
+      --text: #f2f2f2;
+      --muted: #999999;
+      --faint: #666666;
+      --solid-bg: #f2f2f2;
+      --solid-text: #0f0f0f;
+      --solid-hover: #dcdcdc;
+      --accent: #4d88ff;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mask: rgba(0, 0, 0, 0.65);
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .container {
-      max-width: 960px;
+    .page {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 28px 20px 80px;
+      padding: 0 20px 72px;
     }
 
-    /* Top Bar */
-    .topbar {
+    /* Flat Top Navigation */
+    .header {
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
     }
     .brand {
       display: flex;
-      align-items: center;
-      gap: 11px;
+      align-items: baseline;
+      gap: 10px;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      display: grid;
-      place-items: center;
-      box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
-    }
-    .brand-name {
-      font-size: 16px;
+    .brand-title {
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: -0.025em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      letter-spacing: -0.02em;
     }
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0;
+    .brand-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .actions {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* Buttons */
+    /* Pure Flat Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg);
       color: var(--text);
       font: inherit;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.14s ease;
-      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       white-space: nowrap;
     }
     .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
     }
-    .btn:active { transform: translateY(0.5px); }
-    .btn-icon {
-      width: 36px;
-      padding: 0;
+    .btn-solid {
+      background: var(--solid-bg);
+      color: var(--solid-text);
+      border-color: var(--solid-bg);
     }
-    .btn-primary {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border-color: transparent;
-      font-weight: 600;
+    .btn-solid:hover {
+      background: var(--solid-hover);
+      border-color: var(--solid-hover);
     }
-    .btn-primary:hover {
-      background: var(--btn-hover);
-      border-color: transparent;
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
     }
-    .btn-ghost {
-      border-color: transparent;
-      background: transparent;
-      box-shadow: none;
-      color: var(--text-secondary);
-    }
-    .btn-ghost:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-      border-color: transparent;
-    }
-    .btn-danger-ghost {
-      border-color: transparent;
-      background: transparent;
-      box-shadow: none;
-      color: var(--text-tertiary);
-    }
-    .btn-danger-ghost:hover {
-      background: var(--red-bg);
-      color: var(--red);
-      border-color: var(--red-bd);
-    }
-    .kbd {
-      font-size: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      opacity: 0.65;
-      border: 1px solid currentColor;
-      border-radius: 4px;
-      padding: 0 4px;
-      line-height: 15px;
+    .btn-danger:hover {
+      opacity: 0.9;
+      background: var(--red);
+      border-color: var(--red);
     }
 
-    /* Bento Summary Grid */
-    .bento {
+    /* Flat Metric Strip */
+    .metrics {
       display: grid;
-      grid-template-columns: 1.45fr 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
     }
-    @media (max-width: 780px) {
-      .bento { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 138px;
+    .metric {
+      padding: 20px 18px 20px 0;
+      border-right: 1px solid var(--line);
     }
-    .card-label {
+    .metric:not(:first-child) { padding-left: 18px; }
+    .metric:last-child { border-right: none; padding-right: 0; }
+    @media (max-width: 720px) {
+      .metric:nth-child(2) { border-right: none; }
+      .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .metric:nth-child(3) { padding-left: 0; }
+    }
+    .metric-label {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    .money {
-      font-size: 34px;
+    .metric-val {
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      margin: 10px 0 6px;
-    }
-    .money .sym {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-right: 2px;
-      vertical-align: 4px;
-    }
-    .money .dec {
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--text-tertiary);
-    }
-    .card-meta {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* Spend distribution bar */
-    .dist-bar {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--surface-hover);
+      line-height: 1.2;
+      white-space: nowrap;
       overflow: hidden;
-      display: flex;
-      gap: 2px;
-      margin-top: 12px;
+      text-overflow: ellipsis;
     }
-    .dist-seg {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-    .dist-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .legend-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+    .metric-sub {
+      font-size: 12px;
+      color: var(--faint);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Filter & Search Bar */
-    .controls {
+    /* Flat Tabs & Search Bar */
+    .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-top: 12px;
     }
-    .pills {
+    .tabs {
       display: flex;
-      align-items: center;
       gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 12px;
       overflow-x: auto;
       max-width: 100%;
     }
-    .pill {
+    .tab {
       border: none;
+      border-bottom: 2px solid transparent;
       background: transparent;
-      color: var(--text-secondary);
+      color: var(--muted);
       font: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 8px;
+      padding: 11px 10px 10px;
       cursor: pointer;
-      transition: all 0.14s ease;
       white-space: nowrap;
     }
-    .pill:hover { color: var(--text); }
-    .pill.active {
-      background: var(--btn-bg);
-      color: var(--btn-text);
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--text);
       font-weight: 600;
+      border-bottom-color: var(--text);
     }
-    .search-group {
+    .filters {
       display: flex;
       align-items: center;
       gap: 8px;
+      padding: 6px 0;
     }
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-wrap svg {
-      position: absolute;
-      left: 11px;
-      color: var(--text-tertiary);
-      pointer-events: none;
-    }
-    .search-input {
-      height: 36px;
-      width: 200px;
-      padding: 0 12px 0 33px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .input, .select {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg-subtle);
       color: var(--text);
       font: inherit;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s ease, width 0.2s ease;
-    }
-    .search-input:focus {
-      border-color: var(--border-strong);
-      width: 230px;
-    }
-    .search-input::placeholder { color: var(--text-tertiary); }
-    .sort-select {
-      height: 36px;
-      padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font: inherit;
       font-size: 12.5px;
-      cursor: pointer;
       outline: none;
     }
-
-    /* Modern Subscription List */
-    .list-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
+    .input:focus, .select:focus {
+      border-color: var(--text);
+      background: var(--bg);
     }
-    .sub-row {
+    .input::placeholder { color: var(--faint); }
+
+    /* Flat List Rows */
+    .list {
+      width: 100%;
+    }
+    .row {
       display: grid;
-      grid-template-columns: minmax(0, 1.9fr) minmax(130px, 0.9fr) minmax(120px, 0.8fr) auto;
+      grid-template-columns: minmax(0, 2fr) 150px 140px 88px;
       align-items: center;
-      gap: 16px;
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.14s ease;
+      gap: 14px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--line);
     }
-    .sub-row:last-child { border-bottom: none; }
-    .sub-row:hover { background: var(--surface-subtle); }
-
-    @media (max-width: 720px) {
-      .sub-row {
+    .row:hover { background: var(--bg-subtle); }
+    @media (max-width: 700px) {
+      .row {
         grid-template-columns: 1fr auto;
-        gap: 10px 12px;
-        padding: 15px 16px;
+        gap: 6px 12px;
+        padding: 14px 2px;
       }
-      .row-due { grid-column: 1 / 2; }
-      .row-price { grid-column: 2 / 3; grid-row: 1 / 2; }
-      .row-ops { grid-column: 2 / 3; grid-row: 2 / 3; justify-self: end; }
+      .col-due { grid-column: 1 / 2; }
+      .col-price { grid-column: 2 / 3; grid-row: 1 / 2; }
+      .col-ops { grid-column: 2 / 3; grid-row: 2 / 3; }
     }
 
-    .row-main {
+    .col-name { min-width: 0; }
+    .name-line {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 8px;
       min-width: 0;
     }
-    .cat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-    }
-    .row-text { min-width: 0; }
-    .row-title {
-      font-size: 14.5px;
+    .name-text {
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--text);
+      text-decoration: none;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .row-title a {
-      color: inherit;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    a.name-text:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    .row-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .row-title .ext-arrow {
-      opacity: 0.45;
+    .cat-tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 0 5px;
+      line-height: 18px;
       flex-shrink: 0;
     }
-    .row-note {
+    .note-line {
       font-size: 12.5px;
-      color: var(--text-secondary);
+      color: var(--muted);
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Badges */
-    .badge {
+    .col-due {
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-line {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
+      gap: 6px;
       font-weight: 500;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-      white-space: nowrap;
     }
-    .badge.free { color: var(--green); background: var(--green-bg); border-color: var(--green-bd); }
-    .badge.warn { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-bd); }
-    .badge.due  { color: var(--red); background: var(--red-bg); border-color: var(--red-bd); }
-
-    .row-due {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--faint);
+      flex-shrink: 0;
     }
-    .due-date {
-      font-size: 12px;
-      color: var(--text-tertiary);
-      font-variant-numeric: tabular-nums;
-      padding-left: 2px;
+    .st-free { color: var(--green); }
+    .st-free .dot { background: var(--green); }
+    .st-warn { color: var(--amber); }
+    .st-warn .dot { background: var(--amber); }
+    .st-due  { color: var(--red); }
+    .st-due  .dot { background: var(--red); }
+    .due-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--faint);
+      margin-top: 1px;
+      padding-left: 12px;
     }
 
-    .row-price {
+    .col-price {
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
-    .price-main {
-      font-size: 15px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
+    .price-val {
+      font-size: 14px;
+      font-weight: 600;
     }
+    .price-val.is-free { color: var(--green); }
     .price-sub {
       font-size: 11.5px;
-      color: var(--text-tertiary);
-      margin-top: 2px;
+      color: var(--faint);
+      margin-top: 1px;
     }
 
-    .row-ops {
+    .col-ops {
       display: flex;
-      align-items: center;
-      gap: 4px;
+      justify-content: flex-end;
+      gap: 10px;
     }
-    .icon-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid transparent;
+    .text-btn {
+      border: none;
       background: transparent;
-      color: var(--text-tertiary);
-      display: grid;
-      place-items: center;
+      padding: 2px 0;
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--muted);
       cursor: pointer;
-      transition: all 0.14s ease;
     }
-    .icon-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .icon-btn.del:hover {
-      background: var(--red-bg);
-      color: var(--red);
-      border-color: var(--red-bd);
-    }
+    .text-btn:hover { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .text-btn.del:hover { color: var(--red); }
 
-    /* Empty state */
     .empty {
-      padding: 56px 24px;
+      padding: 48px 0;
       text-align: center;
-      color: var(--text-secondary);
-    }
-    .empty-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .empty-desc {
-      font-size: 13px;
-      margin-bottom: 18px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
     }
 
-    /* Modal */
-    .modal-backdrop {
+    /* Flat Footer */
+    .footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    /* Flat Modal (Zero Shadow, Zero Blur) */
+    .mask {
       position: fixed;
       inset: 0;
-      background: var(--backdrop);
-      backdrop-filter: blur(6px);
+      background: var(--mask);
       display: none;
       place-items: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 100;
-      animation: fadeIn 0.15s ease;
     }
-    .modal-backdrop.open { display: grid; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
-
-    .modal {
+    .mask.open { display: grid; }
+    .dialog {
       width: 100%;
-      max-width: 520px;
-      background: var(--surface);
-      border-radius: 18px;
-      box-shadow: var(--shadow-modal);
-      overflow: hidden;
-      animation: popIn 0.18s ease;
+      max-width: 480px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
     }
-    .modal.sm { max-width: 390px; }
-    .modal-head {
-      padding: 18px 22px 14px;
-      border-bottom: 1px solid var(--border);
+    .dialog.sm { max-width: 360px; }
+    .dialog-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .modal-head h3 {
+    .dialog-head h3 {
       margin: 0;
-      font-size: 16px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
+      font-size: 15px;
+      font-weight: 600;
     }
-    .modal-body {
-      padding: 18px 22px;
+    .dialog-body {
+      padding: 16px 18px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
-    .modal-body.single { grid-template-columns: 1fr; }
+    .dialog-body.one { grid-template-columns: 1fr; }
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .field.full { grid-column: 1 / -1; }
     .field label {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
+      color: var(--muted);
     }
     .field input, .field select {
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg-subtle);
       color: var(--text);
       font: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .field input:focus, .field select:focus {
-      border-color: var(--border-strong);
-      background: var(--surface);
+      border-color: var(--text);
+      background: var(--bg);
     }
-    .modal-foot {
-      padding: 14px 22px 18px;
-      border-top: 1px solid var(--border);
+    .dialog-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-subtle);
       display: flex;
-      align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      background: var(--surface-subtle);
+      border-radius: 0 0 6px 6px;
     }
 
-    /* Toast */
+    /* Flat Toast */
     .toast {
       position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(16px);
-      opacity: 0;
-      pointer-events: none;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      padding: 10px 16px;
-      border-radius: 12px;
+      right: 20px;
+      bottom: 20px;
+      background: var(--solid-bg);
+      color: var(--solid-text);
+      padding: 9px 14px;
+      border-radius: 4px;
       font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-      transition: all 0.2s ease;
+      display: none;
       z-index: 200;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .footer {
-      margin-top: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-tertiary);
-    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <div class="page">
+    <header class="header">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="6" rx="2"/>
-            <rect x="3" y="14" width="18" height="6" rx="2"/>
-            <circle cx="7" cy="7" r="1" fill="currentColor" stroke="none"/>
-            <circle cx="7" cy="17" r="1" fill="currentColor" stroke="none"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-name">
-            SubTracker
-            <span class="status-chip" id="dbBadge"><span class="status-dot"></span><span>PG 18</span></span>
-          </div>
-        </div>
+        <span class="brand-title">SubTracker</span>
+        <span class="brand-meta" id="dbMeta">PG 18</span>
       </div>
-
-      <div class="actions">
-        <button class="btn btn-icon" id="themeBtn" title="切换亮/暗主题" onclick="toggleTheme()">
-          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-        </button>
-        <button class="btn" id="authBtn" onclick="openAuthModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span id="authLabel">口令</span>
-        </button>
-        <button class="btn btn-primary" onclick="openCreateModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span>新增</span>
-          <span class="kbd">N</span>
-        </button>
+      <div class="header-actions">
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">深色</button>
+        <button class="btn" id="authBtn" onclick="openAuthModal()">口令</button>
+        <button class="btn btn-solid" onclick="openCreateModal()">+ 新增</button>
       </div>
     </header>
 
-    <section class="bento">
-      <div class="card">
-        <div class="card-label">
-          <span>月均预估支出</span>
-          <span id="mCny" style="font-variant-numeric:tabular-nums;">约 ¥0.00 / 月</span>
-        </div>
-        <div class="money" id="mUsd"><span class="sym">$</span>0<span class="dec">.00</span></div>
-        <div>
-          <div class="dist-bar" id="distBar"></div>
-          <div class="dist-legend" id="distLegend"></div>
-        </div>
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-label">月均支出</div>
+        <div class="metric-val" id="mUsd">$0.00</div>
+        <div class="metric-sub" id="mCny">≈ ¥0.00 / 月</div>
       </div>
-
-      <div class="card">
-        <div class="card-label"><span>年化总支出</span></div>
-        <div class="money" id="yUsd"><span class="sym">$</span>0<span class="dec">.00</span></div>
-        <div class="card-meta">
-          <span id="splitCnt">免费 0 · 付费 0</span>
-          <span id="totalCnt">共 0 项</span>
-        </div>
+      <div class="metric">
+        <div class="metric-label">年化支出</div>
+        <div class="metric-val" id="yUsd">$0.00</div>
+        <div class="metric-sub">按周期折算</div>
       </div>
-
-      <div class="card">
-        <div class="card-label"><span>最近续费提醒</span></div>
-        <div id="nextDueBox" style="margin: 10px 0 6px;">
-          <div style="font-size:18px;font-weight:650;letter-spacing:-0.02em;">暂无待续费项</div>
-        </div>
-        <div class="card-meta" id="nextDueMeta">所有资源状态良好</div>
+      <div class="metric">
+        <div class="metric-label">登记数量</div>
+        <div class="metric-val" id="totalCnt">0</div>
+        <div class="metric-sub" id="splitCnt">0 免费 / 0 付费</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">最近到期</div>
+        <div class="metric-val" id="nextName" style="font-size:17px;padding-top:4px;">无</div>
+        <div class="metric-sub" id="nextSub">无待续费项</div>
       </div>
     </section>
 
-    <section class="controls">
-      <div class="pills" id="catPills">
-        <button class="pill active" data-cat="all" onclick="setCategory('all')">全部</button>
-        <button class="pill" data-cat="cloud" onclick="setCategory('cloud')">云平台</button>
-        <button class="pill" data-cat="vps" onclick="setCategory('vps')">VPS</button>
-        <button class="pill" data-cat="domain" onclick="setCategory('domain')">域名</button>
-        <button class="pill" data-cat="ai" onclick="setCategory('ai')">AI</button>
-        <button class="pill" data-cat="other" onclick="setCategory('other')">其他</button>
+    <section class="toolbar">
+      <div class="tabs" id="catTabs">
+        <button class="tab active" data-cat="all" onclick="setCat('all')">全部</button>
+        <button class="tab" data-cat="cloud" onclick="setCat('cloud')">云平台</button>
+        <button class="tab" data-cat="vps" onclick="setCat('vps')">VPS</button>
+        <button class="tab" data-cat="domain" onclick="setCat('domain')">域名</button>
+        <button class="tab" data-cat="ai" onclick="setCat('ai')">AI</button>
+        <button class="tab" data-cat="other" onclick="setCat('other')">其他</button>
       </div>
-      <div class="search-group">
-        <div class="search-wrap">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input class="search-input" id="searchInput" placeholder="搜索名称或备注..." oninput="renderList()" />
-        </div>
-        <select class="sort-select" id="sortSelect" onchange="renderList()">
-          <option value="due">按到期时间</option>
-          <option value="price_desc">按月费从高到低</option>
-          <option value="newest">按最新添加</option>
+      <div class="filters">
+        <input class="input" id="searchInput" style="width:170px;" placeholder="搜索名称 / 备注" oninput="renderList()" />
+        <select class="select" id="sortSelect" onchange="renderList()">
+          <option value="due">到期优先</option>
+          <option value="price_desc">费用从高到低</option>
+          <option value="newest">最新添加</option>
         </select>
       </div>
     </section>
 
-    <section class="list-card" id="listWrap">
-      <div class="empty"><div class="empty-desc">加载中...</div></div>
+    <section class="list" id="listWrap">
+      <div class="empty">加载中...</div>
     </section>
 
     <footer class="footer">
-      <span>Go + PostgreSQL 18 · Northflank Sandbox</span>
-      <span>快捷键：按 <code>N</code> 新增，按 <code>Esc</code> 关闭弹窗</span>
+      <span>Go + PostgreSQL 18 · Northflank</span>
+      <span>按 N 新增 · 按 Esc 关闭弹窗</span>
     </footer>
   </div>
 
-  <!-- Create / Edit Modal -->
-  <div class="modal-backdrop" id="editModal" onclick="backdropClose(event, 'editModal')">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h3 id="modalTitle">新增服务 / 订阅</h3>
-        <button class="icon-btn" onclick="closeModal('editModal')" aria-label="关闭">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+  <!-- Edit / Create Dialog -->
+  <div class="mask" id="editMask" onclick="maskClose(event, 'editMask')">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <h3 id="modalTitle">新增记录</h3>
+        <button class="text-btn" onclick="closeMask('editMask')">关闭</button>
       </div>
       <form id="subForm" onsubmit="submitForm(event)">
         <input type="hidden" id="editId" />
-        <div class="modal-body">
+        <div class="dialog-body">
           <div class="field full">
             <label>名称 *</label>
-            <input id="fName" required placeholder="例如：Fly.io / 域名 example.com / ChatGPT" />
+            <input id="fName" required placeholder="例如：Fly.io / 域名 / ChatGPT" />
           </div>
           <div class="field">
             <label>分类</label>
             <select id="fCat">
-              <option value="cloud">云平台 (Cloud)</option>
-              <option value="vps">服务器 (VPS)</option>
-              <option value="domain">域名 (Domain)</option>
-              <option value="ai">AI 服务</option>
+              <option value="cloud">云平台</option>
+              <option value="vps">VPS</option>
+              <option value="domain">域名</option>
+              <option value="ai">AI</option>
               <option value="other">其他</option>
             </select>
           </div>
           <div class="field">
-            <label>计费周期</label>
-            <select id="fCycle" onchange="onCycleChange()">
+            <label>周期</label>
+            <select id="fCycle" onchange="if(this.value==='free')document.getElementById('fPrice').value='0'">
               <option value="free">永久免费</option>
-              <option value="monthly">按月 (Monthly)</option>
-              <option value="quarterly">按季 (Quarterly)</option>
-              <option value="yearly">按年 (Yearly)</option>
-              <option value="one_time">一次性买断</option>
+              <option value="monthly">月付</option>
+              <option value="quarterly">季付</option>
+              <option value="yearly">年付</option>
+              <option value="one_time">买断</option>
             </select>
           </div>
           <div class="field">
@@ -848,65 +588,61 @@
             </select>
           </div>
           <div class="field">
-            <label>下次续费日（可选）</label>
+            <label>下次续费日</label>
             <input id="fDue" type="date" />
           </div>
           <div class="field">
-            <label>控制台链接（可选）</label>
+            <label>网址（可选）</label>
             <input id="fUrl" placeholder="https://..." />
           </div>
           <div class="field full">
             <label>备注</label>
-            <input id="fNote" placeholder="配置、账号、绑卡方式或避坑备忘" />
+            <input id="fNote" placeholder="配置、账号或续费备忘" />
           </div>
         </div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn-ghost" onclick="closeModal('editModal')">取消</button>
-          <button type="submit" class="btn btn-primary" id="saveBtn">保存</button>
+        <div class="dialog-foot">
+          <button type="button" class="btn" onclick="closeMask('editMask')">取消</button>
+          <button type="submit" class="btn btn-solid">保存</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Auth Modal -->
-  <div class="modal-backdrop" id="authModal" onclick="backdropClose(event, 'authModal')">
-    <div class="modal sm" role="dialog" aria-modal="true">
-      <div class="modal-head">
+  <!-- Auth Dialog -->
+  <div class="mask" id="authMask" onclick="maskClose(event, 'authMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
         <h3>管理口令</h3>
-        <button class="icon-btn" onclick="closeModal('authModal')" aria-label="关闭">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+        <button class="text-btn" onclick="closeMask('authMask')">关闭</button>
       </div>
       <form onsubmit="saveAuth(event)">
-        <div class="modal-body single">
+        <div class="dialog-body one">
           <div class="field">
-            <label>输入 ADMIN_PASS（仅保存在当前浏览器）</label>
+            <label>ADMIN_PASS（保存在当前浏览器）</label>
             <input id="authInput" type="password" autocomplete="current-password" placeholder="留空则清除本地口令" />
           </div>
         </div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn-ghost" onclick="closeModal('authModal')">取消</button>
-          <button type="submit" class="btn btn-primary">确认</button>
+        <div class="dialog-foot">
+          <button type="button" class="btn" onclick="closeMask('authMask')">取消</button>
+          <button type="submit" class="btn btn-solid">确认</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Delete Confirm Modal -->
-  <div class="modal-backdrop" id="delModal" onclick="backdropClose(event, 'delModal')">
-    <div class="modal sm" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h3>确认删除</h3>
-        <button class="icon-btn" onclick="closeModal('delModal')" aria-label="关闭">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+  <!-- Delete Dialog -->
+  <div class="mask" id="delMask" onclick="maskClose(event, 'delMask')">
+    <div class="dialog sm" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <h3>删除确认</h3>
+        <button class="text-btn" onclick="closeMask('delMask')">关闭</button>
       </div>
-      <div class="modal-body single">
-        <div style="font-size:13.5px;color:var(--text-secondary);line-height:1.6;" id="delDesc">确定删除该条记录吗？</div>
+      <div class="dialog-body one">
+        <div id="delDesc" style="color:var(--muted);font-size:13px;">确定删除吗？</div>
       </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('delModal')">取消</button>
-        <button type="button" class="btn" style="background:var(--red);color:#fff;border:none;" onclick="confirmDelete()">确认删除</button>
+      <div class="dialog-foot">
+        <button type="button" class="btn" onclick="closeMask('delMask')">取消</button>
+        <button type="button" class="btn btn-danger" onclick="confirmDelete()">删除</button>
       </div>
     </div>
   </div>
@@ -918,90 +654,63 @@
     let activeCat = "all";
     let pendingDelId = null;
 
-    const CATS = {
-      cloud:  { label: "云平台", color: "var(--c-cloud)",  svg: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>' },
-      vps:    { label: "VPS",    color: "var(--c-vps)",    svg: '<rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/>' },
-      domain: { label: "域名",   color: "var(--c-domain)", svg: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>' },
-      ai:     { label: "AI",     color: "var(--c-ai)",     svg: '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/>' },
-      other:  { label: "其他",   color: "var(--c-other)",  svg: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>' },
-    };
-    const CYCLES = { free: "永久免费", monthly: "月付", quarterly: "季付", yearly: "年付", one_time: "买断" };
+    const CAT_LABEL = { cloud: "云平台", vps: "VPS", domain: "域名", ai: "AI", other: "其他" };
+    const CYCLE_LABEL = { free: "免费", monthly: "月付", quarterly: "季付", yearly: "年付", one_time: "买断" };
     const CUR_SYM = { USD: "$", CNY: "¥", EUR: "€", GBP: "£", HKD: "HK$", JPY: "¥" };
 
-    /* Theme */
     function initTheme() {
-      const saved = localStorage.getItem("subtracker_theme");
-      const theme = saved || "light";
-      document.documentElement.setAttribute("data-theme", theme);
-      renderThemeIcon(theme);
+      const t = localStorage.getItem("subtracker_theme") || "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "浅色" : "深色";
     }
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("subtracker_theme", next);
-      renderThemeIcon(next);
-    }
-    function renderThemeIcon(theme) {
-      document.getElementById("themeIcon").innerHTML = theme === "dark"
-        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
-        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      document.getElementById("themeBtn").textContent = next === "dark" ? "浅色" : "深色";
     }
 
-    /* Auth */
     function getPass() { return localStorage.getItem("subtracker_pass") || ""; }
-    function updateAuthUI() {
-      const has = !!getPass();
-      document.getElementById("authLabel").textContent = has ? "已解锁" : "口令";
+    function updateAuthBtn() {
+      document.getElementById("authBtn").textContent = getPass() ? "已解锁" : "口令";
     }
     function openAuthModal() {
       document.getElementById("authInput").value = getPass();
-      openModal("authModal");
-      setTimeout(() => document.getElementById("authInput").focus(), 40);
+      openMask("authMask");
+      setTimeout(() => document.getElementById("authInput").focus(), 30);
     }
     function saveAuth(e) {
       e.preventDefault();
-      const val = document.getElementById("authInput").value.trim();
-      if (val) localStorage.setItem("subtracker_pass", val);
+      const v = document.getElementById("authInput").value.trim();
+      if (v) localStorage.setItem("subtracker_pass", v);
       else localStorage.removeItem("subtracker_pass");
-      updateAuthUI();
-      closeModal("authModal");
-      toast(val ? "管理口令已保存" : "已清除本地口令");
+      updateAuthBtn();
+      closeMask("authMask");
+      toast(v ? "口令已保存" : "口令已清除");
     }
 
-    /* Helpers */
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-    function formatMoneyHTML(num) {
-      const parts = Number(num || 0).toFixed(2).split(".");
-      return `<span class="sym">$</span>${Number(parts[0]).toLocaleString()}<span class="dec">.${parts[1]}</span>`;
     }
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2500);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
-
-    function onCycleChange() {
-      if (document.getElementById("fCycle").value === "free") {
-        document.getElementById("fPrice").value = "0";
-      }
-    }
+    function openMask(id) { document.getElementById(id).classList.add("open"); }
+    function closeMask(id) { document.getElementById(id).classList.remove("open"); }
+    function maskClose(e, id) { if (e.target.id === id) closeMask(id); }
 
     function openCreateModal() {
       document.getElementById("editId").value = "";
-      document.getElementById("modalTitle").textContent = "新增服务 / 订阅";
+      document.getElementById("modalTitle").textContent = "新增记录";
       document.getElementById("subForm").reset();
-      openModal("editModal");
-      setTimeout(() => document.getElementById("fName").focus(), 40);
+      openMask("editMask");
+      setTimeout(() => document.getElementById("fName").focus(), 30);
     }
-
     function openEditModal(id) {
       const it = allItems.find(x => x.id === id);
       if (!it) return;
@@ -1015,21 +724,19 @@
       document.getElementById("fDue").value = it.next_due_date || "";
       document.getElementById("fUrl").value = it.url || "";
       document.getElementById("fNote").value = it.note || "";
-      openModal("editModal");
+      openMask("editMask");
     }
-
     function askDelete(id) {
       const it = allItems.find(x => x.id === id);
       if (!it) return;
       pendingDelId = id;
-      document.getElementById("delDesc").innerHTML = `确定永久删除 <strong>${esc(it.name)}</strong>？该操作会直接从 PostgreSQL 18 中移除记录。`;
-      openModal("delModal");
+      document.getElementById("delDesc").textContent = `确定删除「${it.name}」？此操作不可撤销。`;
+      openMask("delMask");
     }
-
     async function confirmDelete() {
       if (!pendingDelId) return;
       const id = pendingDelId;
-      closeModal("delModal");
+      closeMask("delMask");
       const res = await fetch("/api/subscriptions/" + id, {
         method: "DELETE",
         headers: { "X-Admin-Pass": getPass() },
@@ -1043,7 +750,6 @@
       toast("已删除");
       loadAll();
     }
-
     async function submitForm(e) {
       e.preventDefault();
       const id = document.getElementById("editId").value;
@@ -1065,92 +771,40 @@
       const data = await res.json();
       if (!res.ok) {
         toast(data.error || "保存失败");
-        if (res.status === 401) {
-          closeModal("editModal");
-          openAuthModal();
-        }
+        if (res.status === 401) { closeMask("editMask"); openAuthModal(); }
         return;
       }
-      closeModal("editModal");
-      toast(id ? "已更新" : "已新增到数据库");
+      closeMask("editMask");
+      toast(id ? "已更新" : "已保存");
       loadAll();
     }
 
-    function setCategory(cat) {
+    function setCat(cat) {
       activeCat = cat;
-      document.querySelectorAll("#catPills .pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
-      });
+      document.querySelectorAll("#catTabs .tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
       renderList();
     }
 
-    function renderDistribution(items) {
-      const totals = {};
-      let sum = 0;
-      for (const it of items) {
-        if (it.monthly_usd > 0) {
-          const c = CATS[it.category] ? it.category : "other";
-          totals[c] = (totals[c] || 0) + it.monthly_usd;
-          sum += it.monthly_usd;
-        }
-      }
-      const bar = document.getElementById("distBar");
-      const leg = document.getElementById("distLegend");
-      if (sum <= 0) {
-        bar.innerHTML = `<div class="dist-seg" style="width:100%;background:var(--green);opacity:0.45;"></div>`;
-        leg.innerHTML = `<span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>当前全部为免费资源 ($0)</span>`;
-        return;
-      }
-      const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-      bar.innerHTML = entries.map(([k, v]) =>
-        `<div class="dist-seg" style="width:${Math.max(4, (v / sum) * 100)}%;background:${CATS[k].color}"></div>`
-      ).join("");
-      leg.innerHTML = entries.map(([k, v]) =>
-        `<span class="legend-item"><span class="legend-dot" style="background:${CATS[k].color}"></span>${CATS[k].label} $${v.toFixed(2)}</span>`
-      ).join("");
-    }
-
-    function renderNextDue(items) {
-      const withDue = items.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
-      const box = document.getElementById("nextDueBox");
-      const meta = document.getElementById("nextDueMeta");
-      if (!withDue.length) {
-        box.innerHTML = `<div style="font-size:20px;font-weight:650;letter-spacing:-0.02em;color:var(--green);">全部无续费压力</div>`;
-        meta.textContent = "目前没有设置到期日期的条目";
-        return;
-      }
-      const first = withDue[0];
-      let badgeCls = "badge";
-      let text = `${first.days_left} 天后`;
-      if (first.days_left < 0) { badgeCls = "badge due"; text = `已逾期 ${Math.abs(first.days_left)} 天`; }
-      else if (first.days_left === 0) { badgeCls = "badge due"; text = "今天到期"; }
-      else if (first.days_left <= 7) { badgeCls = "badge warn"; }
-      box.innerHTML = `<div style="font-size:18px;font-weight:650;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(first.name)}</div>`;
-      meta.innerHTML = `<span>${esc(first.next_due_date)}</span><span class="${badgeCls}">${text}</span>`;
-    }
-
-    function renderDueHTML(it) {
+    function dueHTML(it) {
       if (!it.next_due_date) {
-        return `<span class="badge free">长期有效</span>`;
+        return `<span class="status-line st-free"><span class="dot"></span>永久 / 无需续费</span>`;
       }
-      let cls = "badge";
-      let label = `${it.days_left} 天后`;
-      if (it.days_left < 0) { cls = "badge due"; label = `已过期 ${Math.abs(it.days_left)} 天`; }
-      else if (it.days_left === 0) { cls = "badge due"; label = "今天到期"; }
-      else if (it.days_left <= 7) { cls = "badge warn"; }
-      return `<span class="${cls}">${label}</span><span class="due-date">${esc(it.next_due_date)}</span>`;
+      let cls = "";
+      let txt = `${it.days_left} 天后`;
+      if (it.days_left < 0) { cls = "st-due"; txt = `已过期 ${Math.abs(it.days_left)} 天`; }
+      else if (it.days_left === 0) { cls = "st-due"; txt = "今天到期"; }
+      else if (it.days_left <= 7) { cls = "st-warn"; }
+      return `<span class="status-line ${cls}"><span class="dot"></span>${txt}</span><span class="due-sub">${esc(it.next_due_date)}</span>`;
     }
 
     function renderList() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const sortBy = document.getElementById("sortSelect").value;
-
       let list = allItems.filter(it => {
         if (activeCat !== "all" && it.category !== activeCat) return false;
         if (q && !(it.name.toLowerCase().includes(q) || (it.note || "").toLowerCase().includes(q))) return false;
         return true;
       });
-
       list.sort((a, b) => {
         if (sortBy === "price_desc") return (b.monthly_usd || 0) - (a.monthly_usd || 0) || b.id - a.id;
         if (sortBy === "newest") return b.id - a.id;
@@ -1161,47 +815,35 @@
 
       const wrap = document.getElementById("listWrap");
       if (!list.length) {
-        wrap.innerHTML = `<div class="empty">
-          <div class="empty-title">没有匹配的记录</div>
-          <div class="empty-desc">试试切换分类筛选，或点击右上角新增一条云服务 / 订阅。</div>
-          <button class="btn btn-primary" onclick="openCreateModal()">+ 新增一条</button>
-        </div>`;
+        wrap.innerHTML = `<div class="empty">暂无匹配记录</div>`;
         return;
       }
 
       wrap.innerHTML = list.map(it => {
-        const cat = CATS[it.category] || CATS.other;
         const isFree = it.price === 0 || it.cycle === "free";
         const sym = CUR_SYM[it.currency] || (it.currency + " ");
-        const priceMain = isFree
-          ? `<span class="badge free">FREE</span>`
-          : `<div class="price-main">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
+        const nameEl = it.url
+          ? `<a class="name-text" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>`
+          : `<span class="name-text">${esc(it.name)}</span>`;
+        const priceVal = isFree
+          ? `<div class="price-val is-free">$0.00</div>`
+          : `<div class="price-val">${esc(sym)}${Number(it.price).toFixed(2)}</div>`;
         const priceSub = isFree
-          ? `<div class="price-sub">$0.00 / 月</div>`
-          : `<div class="price-sub">${esc(CYCLES[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · ≈ $${it.monthly_usd.toFixed(2)}/月` : ""}</div>`;
-        const titleHTML = it.url
-          ? `<a href="${esc(it.url)}" target="_blank" rel="noopener"><span>${esc(it.name)}</span><svg class="ext-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>`
-          : `<span>${esc(it.name)}</span>`;
-
-        return `<div class="sub-row">
-          <div class="row-main">
-            <div class="cat-icon" style="color:${cat.color}">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${cat.svg}</svg>
+          ? `<div class="price-sub">免费</div>`
+          : `<div class="price-sub">${esc(CYCLE_LABEL[it.cycle] || it.cycle)}${it.monthly_usd > 0 ? ` · ≈$${it.monthly_usd.toFixed(2)}/月` : ""}</div>`;
+        return `<div class="row">
+          <div class="col-name">
+            <div class="name-line">
+              ${nameEl}
+              <span class="cat-tag">${esc(CAT_LABEL[it.category] || "其他")}</span>
             </div>
-            <div class="row-text">
-              <div class="row-title">${titleHTML}</div>
-              <div class="row-note">${esc(cat.label)}${it.note ? " · " + esc(it.note) : ""}</div>
-            </div>
+            ${it.note ? `<div class="note-line">${esc(it.note)}</div>` : ""}
           </div>
-          <div class="row-due">${renderDueHTML(it)}</div>
-          <div class="row-price">${priceMain}${priceSub}</div>
-          <div class="row-ops">
-            <button class="icon-btn" title="编辑" onclick="openEditModal(${it.id})">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            </button>
-            <button class="icon-btn del" title="删除" onclick="askDelete(${it.id})">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            </button>
+          <div class="col-due">${dueHTML(it)}</div>
+          <div class="col-price">${priceVal}${priceSub}</div>
+          <div class="col-ops">
+            <button class="text-btn" onclick="openEditModal(${it.id})">编辑</button>
+            <button class="text-btn del" onclick="askDelete(${it.id})">删除</button>
           </div>
         </div>`;
       }).join("");
@@ -1212,34 +854,41 @@
         const [hRes, lRes] = await Promise.all([fetch("/health"), fetch("/api/subscriptions")]);
         if (hRes.ok) {
           const h = await hRes.json();
-          const ver = (h.postgres_version || "18").split(" ")[0];
-          document.getElementById("dbBadge").innerHTML = `<span class="status-dot"></span><span>PG ${esc(ver)}</span>`;
+          document.getElementById("dbMeta").textContent = "PG " + (h.postgres_version || "18").split(" ")[0];
         }
         const data = await lRes.json();
         allItems = data.items || [];
         const s = data.summary || {};
-        document.getElementById("mUsd").innerHTML = formatMoneyHTML(s.monthly_usd || 0);
-        document.getElementById("mCny").textContent = `约 ¥${(s.monthly_cny_est || 0).toFixed(2)} / 月`;
-        document.getElementById("yUsd").innerHTML = formatMoneyHTML(s.yearly_usd || 0);
-        document.getElementById("totalCnt").textContent = `共 ${s.count || 0} 项`;
-        document.getElementById("splitCnt").textContent = `免费 ${s.free_count || 0} · 付费 ${s.paid_count || 0}`;
-        renderDistribution(allItems);
-        renderNextDue(allItems);
+        document.getElementById("mUsd").textContent = "$" + (s.monthly_usd || 0).toFixed(2);
+        document.getElementById("mCny").textContent = "≈ ¥" + (s.monthly_cny_est || 0).toFixed(2) + " / 月";
+        document.getElementById("yUsd").textContent = "$" + (s.yearly_usd || 0).toFixed(2);
+        document.getElementById("totalCnt").textContent = s.count || 0;
+        document.getElementById("splitCnt").textContent = `${s.free_count || 0} 免费 / ${s.paid_count || 0} 付费`;
+
+        const withDue = allItems.filter(x => x.next_due_date && x.days_left !== null).sort((a, b) => a.days_left - b.days_left);
+        if (withDue.length) {
+          const f = withDue[0];
+          document.getElementById("nextName").textContent = f.name;
+          const label = f.days_left < 0 ? `已过期 ${Math.abs(f.days_left)} 天` : (f.days_left === 0 ? "今天到期" : `${f.days_left} 天后`);
+          document.getElementById("nextSub").textContent = `${f.next_due_date} · ${label}`;
+        } else {
+          document.getElementById("nextName").textContent = "无";
+          document.getElementById("nextSub").textContent = "无待续费项";
+        }
         renderList();
       } catch (err) {
-        toast("加载失败：" + err.message);
+        toast("加载失败");
       }
     }
 
-    /* Keyboard shortcuts */
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        ["editModal", "authModal", "delModal"].forEach(closeModal);
+        ["editMask", "authMask", "delMask"].forEach(closeMask);
         return;
       }
       if (e.key.toLowerCase() === "n" && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const tag = (document.activeElement?.tagName || "").toLowerCase();
-        if (!["input", "textarea", "select"].includes(tag) && !document.querySelector(".modal-backdrop.open")) {
+        if (!["input", "textarea", "select"].includes(tag) && !document.querySelector(".mask.open")) {
           e.preventDefault();
           openCreateModal();
         }
@@ -1247,7 +896,7 @@
     });
 
     initTheme();
-    updateAuthUI();
+    updateAuthBtn();
     loadAll();
   </script>
 </body>
