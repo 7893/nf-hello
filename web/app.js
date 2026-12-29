@@ -65,8 +65,6 @@
     balScope: "all",
     balCat: "all",
     balQuery: "",
-    zeroUserToggled: false,
-    zeroExpanded: true,
     delTimers: { sub: null, bal: null }
   };
 
@@ -675,7 +673,6 @@
     const syncRel = fmtRelativeTime(bSum.last_checked_at);
     $("walKpiSync").textContent = `${allBals.length} 个`;
     $("walKpiSyncSub").textContent = `${bSum.api_count || 0} 自动 · ${bSum.manual_count || 0} 手动 · ${syncRel}`;
-    $("balLastSync").textContent = "上次同步：" + syncRel;
 
     const q = state.balQuery.trim().toLowerCase();
     const filtered = allBals.filter(b => {
@@ -690,39 +687,33 @@
       return true;
     });
 
-    const activeList = filtered.filter(isActiveWallet);
-    const otherList = filtered.filter(b => !isActiveWallet(b));
-
-    const fundedSec = $("fundedSection");
-    const fundedGrid = $("fundedGrid");
-    const box = $("zeroCollapseBox");
-
-    if (state.balScope === "zero" || state.balScope === "manual") {
-      fundedSec.style.display = "none";
-    } else {
-      fundedSec.style.display = "";
-      $("fundedCount").textContent = activeList.length;
-      if (!activeList.length) {
-        fundedGrid.innerHTML = `<div class="empty-state compact">当前筛选下暂无有余额或活跃额度账户</div>`;
-      } else {
-        fundedGrid.innerHTML = activeList.map(b => renderWalletRow(b, false)).join("");
-      }
+    // Natural single-list order: fiat balance DESC -> CU -> free quota / promo -> $0 -> console/manual
+    function walletRank(b) {
+      if (hasPositiveBalance(b) && (b.currency || "").toUpperCase() !== "CU") return 0;
+      if (hasPositiveBalance(b)) return 1;
+      if (b.granted_balance !== null && b.granted_balance !== undefined && Number(b.granted_balance) > 0) return 2;
+      if (b.source === "api" && b.status === "ok" && (b.balance === null || b.balance === undefined)) return 3;
+      if (b.balance !== null && b.balance !== undefined) return 4;
+      return 5;
     }
 
-    if (!otherList.length) {
-      box.style.display = "none";
+    const sorted = filtered.slice().sort((a, b) => {
+      const ra = walletRank(a);
+      const rb = walletRank(b);
+      if (ra !== rb) return ra - rb;
+      if (ra === 0) return Number(b.balance_usd || 0) - Number(a.balance_usd || 0);
+      if (ra === 1) return Number(b.balance || 0) - Number(a.balance || 0);
+      if (ra === 2) return Number(b.granted_balance || 0) - Number(a.granted_balance || 0);
+      return a.id - b.id;
+    });
+
+    const body = $("walletLedgerBody");
+    if (!sorted.length) {
+      body.innerHTML = `<div class="empty-state">当前筛选条件下暂无钱包记录</div>`;
       return;
     }
 
-    box.style.display = "";
-    $("zeroCount").textContent = otherList.length;
-
-    const forceOpen = q.length > 0 || activeList.length === 0 || state.balScope !== "all";
-    const shouldExpand = forceOpen || state.zeroExpanded;
-    box.classList.toggle("open", shouldExpand);
-    $("zeroCollapseBtn").setAttribute("aria-expanded", String(shouldExpand));
-
-    $("zeroList").innerHTML = otherList.map(b => renderWalletRow(b, true)).join("");
+    body.innerHTML = sorted.map(b => renderWalletRow(b, !isActiveWallet(b))).join("");
   }
 
   // --- Right Slide-Over Drawers & Inline 2-Click Delete ---
@@ -1101,14 +1092,6 @@
       state.balQuery = e.target.value;
       renderWallets();
     });
-    $("zeroCollapseBtn").addEventListener("click", () => {
-      const box = $("zeroCollapseBox");
-      const next = !box.classList.contains("open");
-      state.zeroUserToggled = true;
-      state.zeroExpanded = next;
-      box.classList.toggle("open", next);
-      $("zeroCollapseBtn").setAttribute("aria-expanded", String(next));
-    });
 
     // Delegated row/card clicks -> open right slide-over drawer
     function handleDelegatedClick(e) {
@@ -1128,7 +1111,7 @@
       if (balEl) { e.preventDefault(); openBalDrawer(Number(balEl.dataset.balId)); }
     }
 
-    ["ovTimelineList", "ovWalletList", "subLedgerBody", "fundedGrid", "zeroList"].forEach(id => {
+    ["ovTimelineList", "ovWalletList", "subLedgerBody", "walletLedgerBody"].forEach(id => {
       const el = $(id);
       el.addEventListener("click", handleDelegatedClick);
       el.addEventListener("keydown", handleDelegatedKey);
