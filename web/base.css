@@ -1145,6 +1145,146 @@ a {
   width: 224px;
 }
 
+/* Payment Method Breakdown Strip (Subscriptions Page) */
+.pay-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pay-chip {
+  appearance: none;
+  background: var(--surface);
+  border: 1px var(--line-style) var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+  text-align: left;
+}
+
+.pay-chip:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.pay-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.pay-chip-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pay-chip-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.pay-chip-amt {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pay-chip-cnt {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* Low-Balance Warning & Expiry Memo Tags (Icon + Text + Color, Rule 21) */
+.warn-tag,
+.exp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 2px 6px;
+  border-radius: var(--radius-tag);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.warn-tag {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.exp-tag {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+/* Drawer 30-Day History Sparkline */
+.form-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px var(--line-style) var(--border);
+}
+
+.form-section-head .form-section-title {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.spark-delta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.spark-delta.is-up { color: var(--green); }
+.spark-delta.is-down { color: var(--amber); }
+
+.spark-box {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spark-svg {
+  width: 100%;
+  height: 72px;
+  display: block;
+  overflow: visible;
+}
+
+.spark-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.spark-empty {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
 /* ==========================================================================
    Unified Ledger Table (Page 2 Subscriptions & Page 3 Wallets)
    ========================================================================== */

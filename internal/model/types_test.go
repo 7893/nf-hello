@@ -111,3 +111,44 @@ func TestStylesCatalogAndNormalization(t *testing.T) {
 		t.Fatalf("expected '12' to be rejected")
 	}
 }
+
+func TestDynamicFXAndBalanceValidation(t *testing.T) {
+	fx := DefaultFXTable()
+	fx.ToUSD["CNY"] = 1.0 / 7.0
+	fx.USDToCNY = 7.0
+
+	// 70 CNY monthly -> 10.0 USD with live rate 7.0
+	m := ToMonthlyUSDWithFX(70, "CNY", "monthly", fx)
+	if math.Abs(m-10.0) > 1e-9 {
+		t.Fatalf("expected 10.0 USD at 7.0 CNY/USD, got %v", m)
+	}
+	cny := 70.0
+	bUSD := ComputeBalanceUSDWithFX(&cny, "RMB", fx)
+	if bUSD == nil || math.Abs(*bUSD-10.0) > 1e-9 {
+		t.Fatalf("expected 10.0 USD balance at 7.0 CNY/USD, got %v", bUSD)
+	}
+
+	// Negative low_threshold rejected
+	neg := -1.0
+	in := BalanceInput{
+		DisplayName:  "Test",
+		LowThreshold: FlexFloat{Val: &neg},
+	}
+	if _, err := SanitizeBalanceInput(&in, false); err == nil {
+		t.Fatalf("expected negative low_threshold to fail validation")
+	}
+
+	// Valid low_threshold + expires_note accepted
+	pos := 5.0
+	in2 := BalanceInput{
+		DisplayName:  "Test Wallet",
+		LowThreshold: FlexFloat{Val: &pos},
+		ExpiresNote:  "  90 天滚动过期  ",
+	}
+	if _, err := SanitizeBalanceInput(&in2, false); err != nil {
+		t.Fatalf("expected valid balance input, got %v", err)
+	}
+	if in2.ExpiresNote != "90 天滚动过期" {
+		t.Fatalf("expected trimmed expires_note, got %q", in2.ExpiresNote)
+	}
+}

@@ -44,9 +44,9 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/assets/base.css?v=2.1.0" />
-  <link rel="stylesheet" href="/assets/skins.css?v=2.1.0" />
-  <script defer src="/assets/app.js?v=2.1.0"></script>
+  <link rel="stylesheet" href="/assets/base.css?v=2.2.0" />
+  <link rel="stylesheet" href="/assets/skins.css?v=2.2.0" />
+  <script defer src="/assets/app.js?v=2.2.0"></script>
 </head>
 <body>
   <header class="topbar">
@@ -220,6 +220,8 @@
           </select>
         </div>
       </div>
+
+      <div class="pay-strip" id="subPayStrip" style="display:none" aria-label="按付款方式月均分摊"></div>
 
       <div class="panel flush">
         <div class="ledger-table" id="subLedgerTable">
@@ -470,6 +472,16 @@
       <form class="drawer-body" id="balForm">
         <input type="hidden" id="bEditId" />
 
+        <div class="form-section" id="balHistorySec" style="display:none">
+          <div class="form-section-head">
+            <span class="form-section-title">最近 30 天变动</span>
+            <span class="spark-delta mono" id="balHistoryDelta"></span>
+          </div>
+          <div class="spark-box" id="balHistoryBox">
+            <div class="spark-empty">正在加载历史快照…</div>
+          </div>
+        </div>
+
         <div class="form-section">
           <div class="form-section-title">平台信息</div>
           <div class="form-grid">
@@ -536,8 +548,18 @@
         </div>
 
         <div class="form-section">
-          <div class="form-section-title">补充说明</div>
+          <div class="form-section-title">预警与补充说明</div>
           <div class="form-grid">
+            <div class="field">
+              <label for="bLow">低余额预警线</label>
+              <input class="input mono" id="bLow" type="number" step="any" min="0" placeholder="例如 5（留空不预警）" />
+            </div>
+
+            <div class="field">
+              <label for="bExp">过期 / 到期备忘</label>
+              <input class="input" id="bExp" maxlength="120" placeholder="例如 90 天滚动过期" />
+            </div>
+
             <div class="field span-2">
               <label for="bDetail">说明 / 赠金明细</label>
               <textarea class="textarea" id="bDetail" rows="2" placeholder="可选：赠金、待扣费或账户备注"></textarea>

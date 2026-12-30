@@ -21,7 +21,7 @@ const subSelectColumns = `
 	created_at, updated_at
 `
 
-func scanSubscription(row pgx.Row, today time.Time) (model.Subscription, error) {
+func scanSubscription(row pgx.Row, today time.Time, fx model.FXTable) (model.Subscription, error) {
 	var s model.Subscription
 	var created, updated time.Time
 	err := row.Scan(
@@ -34,15 +34,16 @@ func scanSubscription(row pgx.Row, today time.Time) (model.Subscription, error) 
 	if err != nil {
 		return s, err
 	}
-	model.EnrichSubscription(&s, today)
+	model.EnrichSubscriptionWithFX(&s, today, fx)
 	s.CreatedAt = created.UTC().Format(time.RFC3339)
 	s.UpdatedAt = updated.UTC().Format(time.RFC3339)
 	return s, nil
 }
 
 // ListSubscriptions returns all enriched subscriptions sorted by active due date
-// alongside financial and status summary metrics.
+// alongside financial, payment-method breakdown, and status summary metrics.
 func (s *Store) ListSubscriptions(ctx context.Context) ([]model.Subscription, model.SubSummary, error) {
+	fx := s.LoadFXTable(ctx)
 	rows, err := s.pool.Query(ctx, `
 		SELECT `+subSelectColumns+`
 		FROM subscriptions
@@ -56,9 +57,10 @@ func (s *Store) ListSubscriptions(ctx context.Context) ([]model.Subscription, mo
 	today := model.TodayCSTAsUTC()
 	items := make([]model.Subscription, 0)
 	var summary model.SubSummary
+	payMap := make(map[string]*model.PaymentBreakdownItem)
 
 	for rows.Next() {
-		item, err := scanSubscription(rows, today)
+		item, err := scanSubscription(rows, today, fx)
 		if err != nil {
 			return nil, model.SubSummary{}, err
 		}
@@ -80,6 +82,22 @@ func (s *Store) ListSubscriptions(ctx context.Context) ([]model.Subscription, mo
 				summary.FreeCount++
 			} else {
 				summary.PaidCount++
+			}
+			// Aggregate payment-method monthly burn across active items (bundle child $0 items still count once under their channel)
+			pm := strings.TrimSpace(item.PaymentMethod)
+			if pm == "" {
+				pm = "未填写付款方式"
+			}
+			entry, ok := payMap[pm]
+			if !ok {
+				entry = &model.PaymentBreakdownItem{PaymentMethod: pm}
+				payMap[pm] = entry
+			}
+			entry.Count++
+			entry.MonthlyUSD += item.MonthlyUSD
+			if item.Status == "auto_renew" {
+				entry.AutoRenewCount++
+				entry.AutoRenewMonthlyUSD += item.MonthlyUSD
 			}
 		}
 		items = append(items, item)
@@ -106,18 +124,38 @@ func (s *Store) ListSubscriptions(ctx context.Context) ([]model.Subscription, mo
 		return items[i].ID < items[j].ID
 	})
 
+	breakdown := make([]model.PaymentBreakdownItem, 0, len(payMap))
+	for _, entry := range payMap {
+		entry.MonthlyCNYEst = entry.MonthlyUSD * fx.USDToCNY
+		breakdown = append(breakdown, *entry)
+	}
+	sort.Slice(breakdown, func(i, j int) bool {
+		if breakdown[i].MonthlyUSD != breakdown[j].MonthlyUSD {
+			return breakdown[i].MonthlyUSD > breakdown[j].MonthlyUSD
+		}
+		if breakdown[i].AutoRenewMonthlyUSD != breakdown[j].AutoRenewMonthlyUSD {
+			return breakdown[i].AutoRenewMonthlyUSD > breakdown[j].AutoRenewMonthlyUSD
+		}
+		return breakdown[i].PaymentMethod < breakdown[j].PaymentMethod
+	})
+
 	summary.Count = len(items)
-	summary.AutoRenewCNYEst = summary.AutoRenewMonthlyUSD * model.USDToCNYRate
+	summary.USDToCNY = fx.USDToCNY
+	summary.FXUpdatedAt = fx.UpdatedAt
+	summary.AutoRenewCNYEst = summary.AutoRenewMonthlyUSD * fx.USDToCNY
 	summary.YearlyUSD = summary.MonthlyUSD * 12
-	summary.MonthlyCNYEst = summary.MonthlyUSD * model.USDToCNYRate
+	summary.MonthlyCNYEst = summary.MonthlyUSD * fx.USDToCNY
+	summary.PaymentBreakdown = breakdown
 	return items, summary, nil
 }
 
 // GetSubscription fetches a single subscription by ID.
 func (s *Store) GetSubscription(ctx context.Context, id int64) (model.Subscription, error) {
+	fx := s.LoadFXTable(ctx)
 	item, err := scanSubscription(
 		s.pool.QueryRow(ctx, `SELECT `+subSelectColumns+` FROM subscriptions WHERE id=$1`, id),
 		model.TodayCSTAsUTC(),
+		fx,
 	)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return model.Subscription{}, ErrNotFound

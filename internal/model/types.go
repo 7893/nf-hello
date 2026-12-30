@@ -243,21 +243,58 @@ type SubInput struct {
 	Note          string    `json:"note"`
 }
 
+// PaymentBreakdownItem aggregates active recurring monthly spend by payment method / card.
+type PaymentBreakdownItem struct {
+	PaymentMethod       string  `json:"payment_method"`
+	Count               int     `json:"count"`
+	AutoRenewCount      int     `json:"auto_renew_count"`
+	MonthlyUSD          float64 `json:"monthly_usd"`
+	AutoRenewMonthlyUSD float64 `json:"auto_renew_monthly_usd"`
+	MonthlyCNYEst       float64 `json:"monthly_cny_est"`
+}
+
 // SubSummary aggregates subscription counts and recurring spend estimates.
 type SubSummary struct {
-	Count               int     `json:"count"`
-	ActiveCount         int     `json:"active_count"`
-	AutoRenewCount      int     `json:"auto_renew_count"`
-	ExpiringCount       int     `json:"expiring_count"`
-	InactiveCount       int     `json:"inactive_count"`
-	FreeCount           int     `json:"free_count"`
-	PaidCount           int     `json:"paid_count"`
-	AutoRenewMonthlyUSD float64 `json:"auto_renew_monthly_usd"`
-	AutoRenewCNYEst     float64 `json:"auto_renew_cny_est"`
-	MonthlyUSD          float64 `json:"monthly_usd"`
-	YearlyUSD           float64 `json:"yearly_usd"`
-	MonthlyCNYEst       float64 `json:"monthly_cny_est"`
-	AuthRequired        bool    `json:"auth_required"`
+	Count               int                    `json:"count"`
+	ActiveCount         int                    `json:"active_count"`
+	AutoRenewCount      int                    `json:"auto_renew_count"`
+	ExpiringCount       int                    `json:"expiring_count"`
+	InactiveCount       int                    `json:"inactive_count"`
+	FreeCount           int                    `json:"free_count"`
+	PaidCount           int                    `json:"paid_count"`
+	AutoRenewMonthlyUSD float64                `json:"auto_renew_monthly_usd"`
+	AutoRenewCNYEst     float64                `json:"auto_renew_cny_est"`
+	MonthlyUSD          float64                `json:"monthly_usd"`
+	YearlyUSD           float64                `json:"yearly_usd"`
+	MonthlyCNYEst       float64                `json:"monthly_cny_est"`
+	USDToCNY            float64                `json:"usd_to_cny"`
+	FXUpdatedAt         string                 `json:"fx_updated_at,omitempty"`
+	PaymentBreakdown    []PaymentBreakdownItem `json:"payment_breakdown"`
+	AuthRequired        bool                   `json:"auth_required"`
+}
+
+// BalanceSnapshot represents a single daily historical point for a wallet/account.
+type BalanceSnapshot struct {
+	Date       string   `json:"date"`
+	Balance    *float64 `json:"balance"`
+	Currency   string   `json:"currency"`
+	BalanceUSD *float64 `json:"balance_usd"`
+}
+
+// FXTable holds dynamic FX conversion multipliers (1 unit of currency -> USD).
+type FXTable struct {
+	ToUSD     map[string]float64
+	USDToCNY  float64
+	UpdatedAt string
+}
+
+// DefaultFXTable returns the fallback static FX table when live DB rates are unavailable.
+func DefaultFXTable() FXTable {
+	m := make(map[string]float64, len(FxToUSD))
+	for k, v := range FxToUSD {
+		m[k] = v
+	}
+	return FXTable{ToUSD: m, USDToCNY: USDToCNYRate}
 }
 
 // AccountBalance represents a prepaid wallet or non-fiat compute-unit balance snapshot.
@@ -272,6 +309,9 @@ type AccountBalance struct {
 	GrantedBalance  *float64 `json:"granted_balance"`
 	ToppedUpBalance *float64 `json:"topped_up_balance"`
 	PendingCharges  *float64 `json:"pending_charges"`
+	LowThreshold    *float64 `json:"low_threshold"`
+	IsLow           bool     `json:"is_low"`
+	ExpiresNote     string   `json:"expires_note"`
 	Source          string   `json:"source"`
 	Status          string   `json:"status"`
 	Detail          string   `json:"detail"`
@@ -290,6 +330,8 @@ type BalanceInput struct {
 	GrantedBalance  FlexFloat `json:"granted_balance"`
 	ToppedUpBalance FlexFloat `json:"topped_up_balance"`
 	PendingCharges  FlexFloat `json:"pending_charges"`
+	LowThreshold    FlexFloat `json:"low_threshold"`
+	ExpiresNote     string    `json:"expires_note"`
 	Source          string    `json:"source"`
 	Status          string    `json:"status"`
 	Detail          string    `json:"detail"`
@@ -302,8 +344,11 @@ type BalanceSummary struct {
 	Count         int     `json:"count"`
 	APICount      int     `json:"api_count"`
 	ManualCount   int     `json:"manual_count"`
+	LowCount      int     `json:"low_count"`
 	TotalUSD      float64 `json:"total_usd"`
 	TotalCNYEst   float64 `json:"total_cny_est"`
+	USDToCNY      float64 `json:"usd_to_cny"`
+	FXUpdatedAt   string  `json:"fx_updated_at,omitempty"`
 	LastCheckedAt string  `json:"last_checked_at"`
 	AuthRequired  bool    `json:"auth_required"`
 }
@@ -373,9 +418,18 @@ func NormalizeBalanceCategory(cat, fallback string) string {
 	return "other"
 }
 
-// ToMonthlyUSD converts a recurring subscription price into monthly USD.
+// ToMonthlyUSD converts a recurring subscription price into monthly USD using default FX rates.
 func ToMonthlyUSD(price float64, currency, cycle string) float64 {
-	rate, ok := FxToUSD[NormalizeCurrency(currency)]
+	return ToMonthlyUSDWithFX(price, currency, cycle, DefaultFXTable())
+}
+
+// ToMonthlyUSDWithFX converts a recurring subscription price into monthly USD using a supplied FXTable.
+func ToMonthlyUSDWithFX(price float64, currency, cycle string, fx FXTable) float64 {
+	rates := fx.ToUSD
+	if len(rates) == 0 {
+		rates = FxToUSD
+	}
+	rate, ok := rates[NormalizeCurrency(currency)]
 	if !ok {
 		rate = 1.0
 	}
@@ -396,10 +450,19 @@ func ToMonthlyUSD(price float64, currency, cycle string) float64 {
 // Non-fiat resource units (e.g., "CU") strictly return nil so they are never
 // summed into fiat USD totals.
 func ComputeBalanceUSD(balance *float64, currency string) *float64 {
+	return ComputeBalanceUSDWithFX(balance, currency, DefaultFXTable())
+}
+
+// ComputeBalanceUSDWithFX converts ONLY recognized fiat currencies in fx to USD.
+func ComputeBalanceUSDWithFX(balance *float64, currency string, fx FXTable) *float64 {
 	if balance == nil {
 		return nil
 	}
-	rate, ok := FxToUSD[NormalizeCurrency(currency)]
+	rates := fx.ToUSD
+	if len(rates) == 0 {
+		rates = FxToUSD
+	}
+	rate, ok := rates[NormalizeCurrency(currency)]
 	if !ok {
 		return nil
 	}
@@ -481,8 +544,14 @@ func ComputeDaysLeft(due *string, today time.Time) *int {
 }
 
 // EnrichSubscription normalizes status/currency and populates effective due date,
-// days left, and normalized monthly USD spend.
+// days left, and normalized monthly USD spend using default FX rates.
 func EnrichSubscription(s *Subscription, today time.Time) {
+	EnrichSubscriptionWithFX(s, today, DefaultFXTable())
+}
+
+// EnrichSubscriptionWithFX normalizes status/currency and populates effective due date,
+// days left, and normalized monthly USD spend using dynamic FX rates.
+func EnrichSubscriptionWithFX(s *Subscription, today time.Time, fx FXTable) {
 	s.Currency = NormalizeCurrency(s.Currency)
 	s.Status = strings.ToLower(strings.TrimSpace(s.Status))
 	if !allowedStatuses[s.Status] {
@@ -508,7 +577,7 @@ func EnrichSubscription(s *Subscription, today time.Time) {
 	}
 
 	s.DaysLeft = ComputeDaysLeft(s.EffectiveDueDate, today)
-	s.MonthlyUSD = ToMonthlyUSD(s.Price, s.Currency, s.Cycle)
+	s.MonthlyUSD = ToMonthlyUSDWithFX(s.Price, s.Currency, s.Cycle, fx)
 }
 
 // SanitizeSubInput validates and normalizes incoming subscription write payloads.
@@ -648,6 +717,13 @@ func SanitizeBalanceInput(in *BalanceInput, requireProviderOrGenerate bool) (*ti
 
 	in.Detail = strings.TrimSpace(in.Detail)
 	in.ConsoleURL = strings.TrimSpace(in.ConsoleURL)
+	in.ExpiresNote = strings.TrimSpace(in.ExpiresNote)
+	if len([]rune(in.ExpiresNote)) > 120 {
+		return nil, errors.New("过期备忘不能超过 120 字")
+	}
+	if in.LowThreshold.Val != nil && *in.LowThreshold.Val < 0 {
+		return nil, errors.New("低余额预警线不能为负数")
+	}
 
 	checkedAt, err := parseOptionalTimestamp(in.CheckedAt)
 	if err != nil {

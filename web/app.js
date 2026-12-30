@@ -24,6 +24,8 @@
   const ICO_EXT = `<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
   const ICO_CHEV = `<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
   const ICO_CHECK = `<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+  const ICO_WARN = `<svg class="ui-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`;
+  const ICO_CLOCK = `<svg class="ui-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
 
   const CAT_LBL = {
     ai: "AI",
@@ -64,6 +66,7 @@
     balSummary: {},
     subStatus: "active",
     subCat: "all",
+    subPay: "all",
     subSort: "due",
     subQuery: "",
     balScope: "all",
@@ -400,7 +403,10 @@
 
     // Right Panel: Funded Accounts & Compute Units ONLY
     const walEl = $("ovWalletList");
-    $("ovLastSync").textContent = "上次同步：" + fmtRelativeTime(b.last_checked_at);
+    const fxNote = b.usd_to_cny && b.fx_updated_at
+      ? ` · 汇率 1 USD = ${Number(b.usd_to_cny).toFixed(2)} CNY`
+      : "";
+    $("ovLastSync").textContent = "上次同步：" + fmtRelativeTime(b.last_checked_at) + fxNote;
 
     if (!funded.length) {
       walEl.innerHTML = `<div class="empty-state compact">暂无有余额账户或算力资源</div>`;
@@ -441,7 +447,7 @@
 
         return `<div class="wallet-mini-row${isCU || hasGrant || isPromo ? " is-cu" : ""}" data-bal-id="${it.id}" role="button" tabindex="0">
           <div class="wm-top">
-            <span class="wm-name">${esc(it.display_name)}</span>
+            <span class="wm-name">${esc(it.display_name)}${it.is_low ? ` <span class="warn-tag">${ICO_WARN}低余额</span>` : ""}</span>
             <span class="wm-amt">${esc(amtText)}</span>
           </div>
           <div class="wm-bottom">${bottomHtml}</div>
@@ -450,8 +456,30 @@
     }
   }
 
-  // --- Rendering: Page 2 Subscriptions Ledger ---
+  // --- Rendering: Page 2 Subscriptions Ledger & Payment Breakdown ---
+  function renderPaymentStrip() {
+    const strip = $("subPayStrip");
+    const list = (state.subSummary && state.subSummary.payment_breakdown) || [];
+    if (!list.length) {
+      strip.style.display = "none";
+      return;
+    }
+    strip.style.display = "";
+    strip.innerHTML = list.map(p => {
+      const active = state.subPay === p.payment_method;
+      const amtStr = p.monthly_usd > 0 ? `$${fmtMoney(p.monthly_usd)}/月` : "免费 / 含打包";
+      return `<button type="button" class="pay-chip${active ? " active" : ""}" data-pay-method="${esc(p.payment_method)}" title="点击筛选该付款方式下的订阅">
+        <span class="pay-chip-name">${esc(p.payment_method)}</span>
+        <span class="pay-chip-meta">
+          <span class="pay-chip-amt">${esc(amtStr)}</span>
+          <span class="pay-chip-cnt">${p.count} 项</span>
+        </span>
+      </button>`;
+    }).join("");
+  }
+
   function renderSubs() {
+    renderPaymentStrip();
     const q = state.subQuery.trim().toLowerCase();
     const list = state.subs.filter(it => {
       if (state.subStatus === "active") {
@@ -464,6 +492,11 @@
         if (it.category !== "cloud" && it.category !== "vps") return false;
       } else if (state.subCat !== "all" && it.category !== state.subCat) {
         return false;
+      }
+
+      if (state.subPay !== "all") {
+        const pm = (it.payment_method || "").trim() || "未填写付款方式";
+        if (pm !== state.subPay) return false;
       }
 
       if (q) {
@@ -643,11 +676,19 @@
 
     const detailText = b.detail || "";
     const catText = CAT_LBL[b.category] || b.category || "其他";
+    const warnBadge = b.is_low
+      ? `<span class="warn-tag" title="当前余额已低于预警线 ${esc(String(b.low_threshold))}">${ICO_WARN}低余额</span>`
+      : "";
+    const expBadge = b.expires_note
+      ? `<span class="exp-tag" title="${esc(b.expires_note)}">${ICO_CLOCK}${esc(b.expires_note)}</span>`
+      : "";
 
     return `<div class="ledger-row${isZero ? " is-zero" : ""}" data-bal-id="${b.id}" role="button" tabindex="0">
       <div class="col-service">
         <div class="svc-title-line">
           <span class="svc-name">${esc(b.display_name)}</span>
+          ${warnBadge}
+          ${expBadge}
           ${extLink}
         </div>
         ${detailText ? `<div class="svc-sub" title="${esc(detailText)}">${esc(detailText)}</div>` : ""}
@@ -688,8 +729,10 @@
     }
 
     const syncRel = fmtRelativeTime(bSum.last_checked_at);
+    const fxTail = bSum.usd_to_cny && bSum.fx_updated_at ? ` · 1 USD = ${Number(bSum.usd_to_cny).toFixed(2)} CNY` : "";
+    const lowTail = bSum.low_count > 0 ? ` · ${bSum.low_count} 项低余额` : "";
     $("walKpiSync").textContent = `${allBals.length} 个`;
-    $("walKpiSyncSub").textContent = `${bSum.api_count || 0} 自动 · ${bSum.manual_count || 0} 手动 · ${syncRel}`;
+    $("walKpiSyncSub").textContent = `${bSum.api_count || 0} 自动 · ${bSum.manual_count || 0} 手动${lowTail}${fxTail} · ${syncRel}`;
 
     const q = state.balQuery.trim().toLowerCase();
     const filtered = allBals.filter(b => {
@@ -801,6 +844,86 @@
     setTimeout(() => $("sName").focus(), 40);
   }
 
+  async function loadBalanceSparkline(id, currency) {
+    const sec = $("balHistorySec");
+    const box = $("balHistoryBox");
+    const deltaEl = $("balHistoryDelta");
+    sec.style.display = "";
+    deltaEl.textContent = "";
+    deltaEl.className = "spark-delta mono";
+    box.innerHTML = `<div class="spark-empty">正在加载历史快照…</div>`;
+
+    try {
+      const res = await fetch(`/api/balances/${id}/history?days=30`, { cache: "no-store" });
+      if (!res.ok) {
+        box.innerHTML = `<div class="spark-empty">暂未获取到历史快照</div>`;
+        return;
+      }
+      const data = await res.json();
+      const pts = (data.points || []).filter(p => p.balance !== null && p.balance !== undefined);
+      const cur = (currency || data.currency || "USD").toUpperCase();
+      const isCU = cur === "CU";
+      const sym = isCU ? "" : (CUR_SYM[cur] || (cur + " "));
+      const unit = isCU ? " CU" : "";
+      const fmtVal = v => `${sym}${fmtMoney(v)}${unit}`;
+
+      if (!pts.length) {
+        box.innerHTML = `<div class="spark-empty">暂无历史快照，有数值的余额将在每日 03:00 自动同步或保存后留存记录</div>`;
+        return;
+      }
+
+      if (pts.length === 1) {
+        const p = pts[0];
+        deltaEl.textContent = "已记录 1 天";
+        box.innerHTML = `<div class="spark-foot"><span class="mono">${esc(p.date)}</span><span class="mono">${esc(fmtVal(p.balance))}</span></div>
+          <div class="spark-empty">已建立今日基线，每日 03:00 自动记录快照，累计 2 天起显示趋势折线</div>`;
+        return;
+      }
+
+      const vals = pts.map(p => Number(p.balance));
+      const firstV = vals[0];
+      const lastV = vals[vals.length - 1];
+      const diff = lastV - firstV;
+      if (Math.abs(diff) < 0.005) {
+        deltaEl.textContent = "30天无变化";
+      } else {
+        const sign = diff > 0 ? "+" : "-";
+        deltaEl.textContent = `${sign}${fmtVal(Math.abs(diff))}`;
+        deltaEl.classList.add(diff > 0 ? "is-up" : "is-down");
+      }
+
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const span = maxV - minV || Math.max(1, Math.abs(maxV) * 0.1);
+      const W = 360, H = 72, padX = 6, padY = 8;
+      const coords = vals.map((v, i) => {
+        const x = padX + (i / (vals.length - 1)) * (W - padX * 2);
+        const norm = (maxV === minV) ? 0.5 : (v - minV) / span;
+        const y = H - padY - norm * (H - padY * 2);
+        return [x, y];
+      });
+
+      const linePts = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+      const areaPts = `${coords[0][0].toFixed(1)},${(H - padY).toFixed(1)} ${linePts} ${coords[coords.length - 1][0].toFixed(1)},${(H - padY).toFixed(1)}`;
+      const strokeVar = isCU ? "var(--cyan)" : "var(--accent)";
+      const [lx, ly] = coords[coords.length - 1];
+
+      box.innerHTML = `
+        <svg class="spark-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="余额变动趋势">
+          <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="var(--border)" stroke-width="1" />
+          <polygon points="${areaPts}" fill="${strokeVar}" opacity="0.10" />
+          <polyline points="${linePts}" fill="none" stroke="${strokeVar}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.5" fill="${strokeVar}" />
+        </svg>
+        <div class="spark-foot mono">
+          <span>${esc(pts[0].date.slice(5))} · ${esc(fmtVal(firstV))}</span>
+          <span>${esc(pts[pts.length - 1].date.slice(5))} · ${esc(fmtVal(lastV))}</span>
+        </div>`;
+    } catch {
+      box.innerHTML = `<div class="spark-empty">历史快照加载失败</div>`;
+    }
+  }
+
   function openBalDrawer(id) {
     closeDrawers();
     const form = $("balForm");
@@ -811,6 +934,7 @@
       $("bEditId").value = "";
       $("balDrawerTitle").textContent = "新增钱包 / 算力";
       $("balDrawerSub").textContent = "";
+      $("balHistorySec").style.display = "none";
       $("bCat").value = "ai";
       $("bCur").value = "USD";
       $("bSrc").value = "manual";
@@ -828,8 +952,11 @@
       $("bCur").value = b.currency || "USD";
       $("bSrc").value = b.source || "manual";
       $("bUrl").value = b.console_url || "";
+      $("bLow").value = b.low_threshold !== null && b.low_threshold !== undefined ? String(b.low_threshold) : "";
+      $("bExp").value = b.expires_note || "";
       $("bDetail").value = b.detail || "";
       delBtn.style.display = "inline-flex";
+      loadBalanceSparkline(b.id, b.currency);
     }
 
     const mask = $("balDrawerMask");
@@ -889,6 +1016,7 @@
     const id = $("bEditId").value;
     const existing = id ? state.bals.find(x => x.id === Number(id)) : null;
     const amtRaw = $("bAmt").value.trim();
+    const lowRaw = $("bLow").value.trim();
     const body = {
       display_name: $("bName").value,
       provider: $("bProv").value.trim(),
@@ -898,6 +1026,8 @@
       granted_balance: existing ? existing.granted_balance : null,
       topped_up_balance: existing ? existing.topped_up_balance : null,
       pending_charges: existing ? existing.pending_charges : null,
+      low_threshold: lowRaw === "" ? null : parseFloat(lowRaw),
+      expires_note: $("bExp").value.trim(),
       source: $("bSrc").value,
       status: amtRaw === "" ? (existing && existing.status === "unsupported" ? "unsupported" : "manual") : "ok",
       console_url: $("bUrl").value,
@@ -1086,6 +1216,13 @@
     });
     $("subSearch").addEventListener("input", e => {
       state.subQuery = e.target.value;
+      renderSubs();
+    });
+    $("subPayStrip").addEventListener("click", e => {
+      const btn = e.target.closest("[data-pay-method]");
+      if (!btn) return;
+      const pm = btn.dataset.payMethod;
+      state.subPay = state.subPay === pm ? "all" : pm;
       renderSubs();
     });
 

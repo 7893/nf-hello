@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"strconv"
 	"time"
 
 	"subledger/internal/model"
@@ -150,4 +151,39 @@ func (h *Handler) handleBalanceDelete(w http.ResponseWriter, r *http.Request, id
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"id": id, "deleted": true})
+}
+
+func (h *Handler) handleBalanceHistory(w http.ResponseWriter, r *http.Request) {
+	id, ok := parsePathID(r)
+	if !ok {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效的 ID"})
+		return
+	}
+	days := 30
+	if raw := r.URL.Query().Get("days"); raw != "" {
+		if d, err := strconv.Atoi(raw); err == nil && d > 0 {
+			days = d
+		}
+	}
+
+	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+	defer cancel()
+
+	bal, points, err := h.store.ListBalanceHistory(ctx, id, days)
+	if errors.Is(err, store.ErrNotFound) {
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "记录不存在"})
+		return
+	}
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"id":           bal.ID,
+		"provider":     bal.Provider,
+		"display_name": bal.DisplayName,
+		"currency":     bal.Currency,
+		"days":         days,
+		"points":       points,
+	})
 }

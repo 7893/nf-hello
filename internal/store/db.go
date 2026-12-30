@@ -113,13 +113,37 @@ CREATE TABLE IF NOT EXISTS account_balances (
     granted_balance DOUBLE PRECISION,
     topped_up_balance DOUBLE PRECISION,
     pending_charges DOUBLE PRECISION,
+    low_threshold DOUBLE PRECISION,
+    expires_note TEXT NOT NULL DEFAULT '',
     source TEXT NOT NULL DEFAULT 'manual',
     status TEXT NOT NULL DEFAULT 'ok',
     detail TEXT NOT NULL DEFAULT '',
     console_url TEXT NOT NULL DEFAULT '',
     checked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);`
+);
+ALTER TABLE account_balances ADD COLUMN IF NOT EXISTS low_threshold DOUBLE PRECISION;
+ALTER TABLE account_balances ADD COLUMN IF NOT EXISTS expires_note TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS fx_rates (
+    currency TEXT PRIMARY KEY,
+    rate_per_usd DOUBLE PRECISION NOT NULL,
+    source TEXT NOT NULL DEFAULT 'default',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS balance_snapshots (
+    id BIGSERIAL PRIMARY KEY,
+    provider TEXT NOT NULL,
+    snapshot_date DATE NOT NULL,
+    balance DOUBLE PRECISION,
+    currency TEXT NOT NULL DEFAULT 'USD',
+    balance_usd DOUBLE PRECISION,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (provider, snapshot_date)
+);
+CREATE INDEX IF NOT EXISTS idx_balance_snapshots_provider_date
+    ON balance_snapshots (provider, snapshot_date DESC);`
 
 	if _, err := s.pool.Exec(ctx, schema); err != nil {
 		return err

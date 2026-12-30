@@ -40,6 +40,7 @@ func NewHandler(st *store.Store, adminPass string, webFS fs.FS) http.Handler {
 
 	mux.HandleFunc("/api/balances", h.handleBalancesCollection)
 	mux.HandleFunc("/api/balances/{id}", h.handleBalanceItem)
+	mux.HandleFunc("GET /api/balances/{id}/history", h.handleBalanceHistory)
 
 	mux.HandleFunc("GET /assets/base.css", h.serveEmbeddedAsset("base.css", "text/css; charset=utf-8"))
 	mux.HandleFunc("GET /assets/app.js", h.serveEmbeddedAsset("app.js", "application/javascript; charset=utf-8"))
